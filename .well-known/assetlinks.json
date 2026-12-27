@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.mathmckay.botanica",
+      "sha256_cert_fingerprints": [
+        "4F:C0:1F:ED:2F:87:E1:E3:B0:8C:5E:F7:61:8C:AF:F2:F6:57:88:67:8C:29:21:FE:B7:61:FA:CF:11:CD:39:46"
+      ]
+    }
+  }
+]

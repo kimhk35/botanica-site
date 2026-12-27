@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOTANICA 받기</title>
+<meta name="description" content="BOTANICA 식물 게임 — Windows · Mac · 안드로이드 앱 받기, 아이폰은 홈 화면에 추가">
+<link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#173b2e">
+<style>
+  :root { --pine:#173b2e; --deep:#102a20; --leaf:#9fd37c; --cream:#fffdf6; --ink:#1d3029; --muted:#6f8276; --line:#e3eae2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 'Pretendard Variable','Noto Sans KR','Apple SD Gothic Neo','Segoe UI',sans-serif; color: var(--ink); background: #f6f8f1; word-break: keep-all; }
+  a { color: inherit; }
+  header { background: radial-gradient(circle at 75% 120%, #2f6a4a, var(--deep) 70%); color: #fff; padding: 34px max(16px, env(safe-area-inset-left)) 40px; }
+  .in { max-width: 980px; margin: 0 auto; }
+  .top { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  .top img { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 10px 30px #0005; }
+  .logo { font-size: clamp(34px, 7vw, 54px); font-weight: 900; letter-spacing: 5px; line-height: 1; } .logo span { color: var(--leaf); }
+  .tag { color: #c8e2c8; margin: 8px 0 0; }
+  .intro { max-width: 760px; margin: 20px 0 0; color: #e4f1e4; font-size: 16.5px; line-height: 1.8; }
+  .play { display: inline-block; margin-top: 18px; background: var(--leaf); color: #12301f; text-decoration: none; font-weight: 900; border-radius: 14px; padding: 12px 20px; }
+  main { padding: 0 max(16px, env(safe-area-inset-left)) 60px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: 0 8px 24px #1a3a2a14; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .card.mine { outline: 3px solid var(--leaf); }
+  .card h2 { margin: 0; font-size: 21px; } .card .mine-tag { display: none; font-size: 12px; font-weight: 800; color: #3f7a4a; background: #e3f3dc; border-radius: 999px; padding: 1px 10px; width: fit-content; }
+  .card.mine .mine-tag { display: inline-block; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 850; border-radius: 12px; padding: 12px 14px; background: var(--pine); color: #fff; }
+  .btn.sub { background: #f3f6f1; color: var(--pine); border: 1px solid var(--line); }
+  details { border-top: 1px dashed var(--line); padding-top: 8px; font-size: 14.5px; } summary { cursor: pointer; font-weight: 800; color: #3f6a4f; }
+  details ol { margin: 6px 0 0; padding-left: 20px; } details li { margin: 3px 0; }
+  .qr { display: grid; grid-template-columns: 200px 1fr; gap: 18px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px; margin-top: 14px; }
+  .qr .code { background: #fff; border-radius: 14px; padding: 8px; border: 1px solid var(--line); } .qr .code svg { width: 100%; height: auto; display: block; }
+  .qr h2 { margin: 0 0 6px; font-size: 21px; } .qr p { margin: 4px 0; color: var(--muted); }
+  .upd { background: #fff8e3; border: 2px solid #f2c94c; border-radius: 20px; padding: 18px; margin-top: -22px; margin-bottom: 14px; position: relative; display: grid; grid-template-columns: 1fr auto; gap: 10px 18px; align-items: center; }
+  .upd h2 { margin: 0; font-size: 21px; } .upd p { margin: 0; color: #6b5a2a; font-size: 15px; } .upd .btns { display: flex; flex-direction: column; gap: 8px; min-width: 220px; }
+  .upd ol { margin: 4px 0 0; padding-left: 20px; font-size: 14.5px; color: #5a4a1a; }
+  @media (max-width: 640px) { .upd { grid-template-columns: 1fr; } }
+  .note { margin-top: 14px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 560px) { .qr { grid-template-columns: 1fr; } .qr .code { max-width: 240px; margin: 0 auto; } }
+</style></head>
+<body>
+<header><div class="in"><div class="top"><img src="icons/icon-512.png" alt=""><div><div class="logo">BOTANICA<span>.</span></div><p class="tag">할머니의 낡은 온실에서 시작하는 식물·동물 이야기 · 버전 2.11.0</p></div></div>
+<p class="intro">BOTANICA는 할머니의 낡은 온실에서 시작하는 식물·동물 육성 게임이에요. 씨앗을 심어 꽃을 피우고, 두 식물을 섞어 세상에 하나뿐인 품종을 만들 수 있어요. 키운 식물은 시장과 경매장에서 팔거나 식물원에 전시해요. 동물마을에서는 강아지, 토끼, 소, 양 같은 친구들을 돌보며 사계절 축제와 산책, 목장 이야기를 즐겨요. 가족과 함께하는 주사위 판 놀이 「보태니카 마블」도 있어요. 하루 놀이 시간을 20분으로 정해 두어 아이들도 안심하고 할 수 있고, 가족이 각자 자기 정원을 가질 수 있어요. Windows, Mac, 안드로이드, 아이폰 어디서나 무료로 할 수 있고 광고는 없어요.</p>
+<a class="play" href="./">▶ 설치 없이 지금 바로 하기</a></div></header>
+<main><div class="in">
+  <section class="upd" id="update"><div><h2>🔄 이미 BOTANICA 앱이 있나요? 업데이트 받기</h2>
+    <p>새 판을 받아 설치하면 <b>원래 게임에 그대로 덮어쓰기</b>돼요. 지우고 다시 깔 필요 없고, <b>정원 기록도 그대로</b>예요. 어느 컴퓨터에서든 똑같이 하면 돼요.</p>
+    <ol><li>오른쪽 버튼으로 받아요.</li><li>받은 파일을 눌러 설치해요(파란 창이 뜨면 <b>추가 정보 → 실행</b>).</li><li>끝! 그다음부터는 앱을 켤 때 새 판이 있으면 <b>저절로</b> 바뀌어요(Windows 2.6부터 · Mac 2.11부터).</li></ol></div>
+    <div class="btns"><a class="btn" id="updWin" href="https://github.com/kimhk35/botanica-download/releases/latest/download/BOTANICA-Windows-Setup.exe">⬇ Windows 업데이트 받기</a><a class="btn sub" id="updMac" href="https://github.com/kimhk35/botanica-download/releases/latest/download/BOTANICA-Mac.dmg">⬇ Mac 업데이트 받기</a></div></section>
+  <div class="grid">
+    <section class="card" id="android"><span class="mine-tag">이 기기에 추천</span><h2>🤖 안드로이드</h2><p>폰에 앱으로 설치해요(약 2MB). 인터넷으로 한 번 연 뒤에는 인터넷 없이도 켜져요.</p>
+      <a class="btn" href="BOTANICA-Android.apk" download>📲 안드로이드 앱 받기</a>
+      <details><summary>설치 방법</summary><ol><li>받은 <b>BOTANICA-Android.apk</b>를 눌러요.</li><li>"출처를 알 수 없는 앱" 안내가 나오면 <b>설정 → 이 출처 허용</b>을 켜고 돌아와 <b>설치</b>.</li><li>"Play 프로텍트" 안내가 나오면 <b>세부정보 → 무시하고 설치</b>. (스토어를 거치지 않은 앱이라 나오는 안내예요)</li></ol></details></section>
+    <section class="card" id="ios"><span class="mine-tag">이 기기에 추천</span><h2>🍎 아이폰 · 아이패드</h2><p>사파리에서 홈 화면에 추가하면 앱처럼 아이콘이 생기고, 인터넷 없이도 켜져요.</p>
+      <a class="btn" href="./">사파리로 게임 열기</a>
+      <details open><summary>홈 화면에 추가하는 법</summary><ol><li>사파리로 이 사이트를 열어요.</li><li>아래 가운데 <b>공유 버튼(□↑)</b>을 눌러요.</li><li><b>홈 화면에 추가</b> → <b>추가</b>.</li></ol></details></section>
+    <section class="card" id="windows"><span class="mine-tag">이 기기에 추천</span><h2>🪟 Windows</h2><p>바탕화면·시작 메뉴에 아이콘이 생기는 설치형을 추천해요(약 92MB).</p>
+      <a class="btn" href="https://github.com/kimhk35/botanica-download/releases/latest/download/BOTANICA-Windows-Setup.exe">⬇ 설치형 받기</a><a class="btn sub" href="https://github.com/kimhk35/botanica-download/releases/latest/download/BOTANICA-Windows-Portable.exe">포터블 받기 (설치 없이 바로 켜기)</a>
+      <details><summary>처음 켤 때 파란 창이 뜨면</summary><ol><li>「Windows의 PC 보호」 창에서 <b>추가 정보</b> 글자를 눌러요.</li><li><b>실행</b>을 눌러요. 한 번만 하면 다음부터는 안 떠요.</li></ol></details></section>
+    <section class="card" id="mac"><span class="mine-tag">이 기기에 추천</span><h2>💻 Mac</h2><p>인텔 Mac · 애플 칩 Mac 모두 돼요(약 192MB).</p>
+      <a class="btn" href="https://github.com/kimhk35/botanica-download/releases/latest/download/BOTANICA-Mac.dmg">⬇ Mac 앱 받기</a>
+      <details><summary>설치 · 처음 켜는 법</summary><ol><li>받은 dmg를 열고 BOTANICA를 <b>응용 프로그램</b> 폴더로 끌어다 놓아요.</li><li>처음 켤 때 안내가 뜨면 응용 프로그램 폴더에서 BOTANICA를 <b>오른쪽 클릭 → 열기 → 열기</b>.</li><li>그래도 안 열리면 <b>시스템 설정 → 개인정보 보호 및 보안</b> 맨 아래 <b>「그래도 열기」</b>.</li></ol></details></section>
+  </div>
+  <section class="qr"><div class="code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#173b2e" d="M1 1.5h7m2 0h2m1 0h1m3 0h1m1 0h3m1 0h7M1 2.5h1m5 0h1m3 0h2m3 0h4m1 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m3 0h5m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m3 0h1m1 0h2m1 0h2m3 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m1 0h3m2 0h2M1 9.5h1m1 0h5m2 0h3m5 0h1m1 0h1m2 0h5M2 10.5h1m3 0h1m1 0h1m4 0h2m2 0h1m1 0h7m3 0h1M2 11.5h7m1 0h1m3 0h3m2 0h1m3 0h3M1 12.5h2m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h3m1 0h2m1 0h1M1 13.5h1m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m4 0h2M3 14.5h1m1 0h2m1 0h6m3 0h2m1 0h6m3 0h1M1 15.5h1m1 0h1m3 0h2m1 0h4m2 0h2m1 0h1m1 0h3m1 0h3M2 16.5h2m1 0h1m4 0h1m1 0h2m1 0h1m1 0h1m6 0h2m2 0h1M3 17.5h1m1 0h1m1 0h3m2 0h2m2 0h4m4 0h1m1 0h2M1 18.5h6m3 0h3m1 0h2m1 0h9m1 0h1m1 0h1M1 19.5h1m2 0h2m1 0h1m1 0h2m3 0h5m2 0h2m1 0h1m2 0h1M1 20.5h1m1 0h3m4 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h2m3 0h1M1 21.5h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h1m2 0h1m1 0h6m1 0h3M9 22.5h1m1 0h2m4 0h3m1 0h1m3 0h5M1 23.5h7m4 0h2m2 0h1m1 0h4m1 0h1m1 0h3M1 24.5h1m5 0h1m1 0h2m2 0h1m1 0h3m2 0h2m3 0h1m2 0h2M1 25.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m2 0h5m1 0h1M1 26.5h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h1m3 0h1m4 0h4M1 27.5h1m1 0h3m1 0h1m1 0h2m4 0h14M1 28.5h1m5 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h2m3 0h1m1 0h1M1 29.5h7m1 0h2m1 0h1m1 0h1m3 0h2m5 0h1m1 0h1"/></svg>
+</div><div><h2>📷 휴대폰으로 찍어서 받기</h2><p>휴대폰 카메라로 QR 코드를 찍으면 이 페이지가 열려요.</p><p>안드로이드는 <b>「안드로이드 앱 받기」</b>, 아이폰은 <b>홈 화면에 추가</b>를 하면 돼요.</p><p style="font-weight:800;color:var(--pine)">botanica.mathmckay.kr/download</p></div></section>
+  <p class="note">저장은 기기마다 따로예요. 옮기고 싶으면 게임 안 「저장 파일 내보내기 → 가져오기」를 써요. · 모든 버전 무료 · 광고 없음</p>
+</div></main>
+<script>
+  // 지금 기기에 맞는 카드를 먼저, 눈에 띄게
+  const ua = navigator.userAgent, plat = /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Mac/i.test(ua) ? 'mac' : /Win/i.test(ua) ? 'windows' : '';
+  const card = plat && document.getElementById(plat);
+  if (card) { card.classList.add('mine'); card.parentElement.prepend(card); }
+  // 업데이트 칸: 휴대폰이면 숨기고(앱은 사이트를 열어 늘 최신), Mac이면 Mac 버튼을 먼저
+  const upd = document.getElementById('update');
+  if (plat === 'android' || plat === 'ios') upd.remove(); else if (plat === 'mac') { const m = document.getElementById('updMac'); m.className = 'btn'; document.getElementById('updWin').className = 'btn sub'; m.parentElement.prepend(m); }
+  else if (plat === 'windows') document.getElementById('updMac').remove();
+</script>
+</body></html>
