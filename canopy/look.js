@@ -1,58 +1,179 @@
-// A closer view of each occupied pot. The only past frames available are recorded growth values.
-export function installViewer({state,plants,art,esc,show,openPot,stage}) {
-  const root=document.getElementById('modalRoot');
-  let selected=0;
-  const collection=()=>state().plots.map((p,i)=>({p,i})).filter(x=>x.p);
-  function display(step=0,initial=false) {
-    const pots=collection();
-    if(!pots.length)return;
-    selected=initial?0:(selected+step+pots.length)%pots.length;
-    if(initial)show('<div class="observation"></div>',{className:'observe-modal'});
-    const panel=root.querySelector('.observation');
-    const {p,i}=pots[selected], plant=plants[p.speciesId];
-    const marks=(p.album||[]).filter(frame=>Number.isFinite(frame.progress)&&frame.day<state().day)
-      .concat({day:state().day,progress:p.progress});
-    const now=marks.length-1;
-    const many=pots.length>1;
-    panel.parentElement.setAttribute('aria-label','온실 관찰하기');
-    panel.innerHTML=`<div class="observatory">
-      <div class="observe-title"><span>온실 관찰하기　 ${selected+1} / ${pots.length}</span>
-        <button type="button" class="modal-close" aria-label="닫기" data-action="close-modal">×</button></div>
-      <div class="observe-plant"></div>
-      ${many?'<button type="button" data-turn="-1" aria-label="이전 화분">‹</button><button type="button" data-turn="1" aria-label="다음 화분">›</button>':''}
-      </div><div class="observe-body"><div class="observe-header"><div aria-live="polite"><small>${i+1}번 화분</small>
-      <h2>${esc(plant.name)}</h2></div><button class="primary-btn" data-inspect="${i}">${p.progress>=100?'수확 전 확인':'돌보기'}</button></div>
-      <div class="observe-today"><div class="observe-stats">${[['수분',p.water],['영양',p.nutrition],['건강',p.health]].map(([k,n])=>`<div>${k}<b>${Math.round(n)}%</b><i><em style="width:${n}%"></em></i></div>`).join('')}</div><div class="observe-then"></div></div>
-      <div class="observe-age"><b>성장 기록</b><output></output></div>
-      ${now?`<input type="range" min="0" max="${now}" step="1" value="${now}" aria-label="기록 날짜 선택">
-      <div class="observe-dates"><span>DAY ${marks[0].day}</span><span>오늘</span></div>`:'<p>하루를 보내면 이전 모습과 비교할 수 있어요.</p>'}</div>`;
-    function update(pos) {
-      const frame=marks[pos], isToday=pos===now;
-      panel.querySelector('.observe-plant').innerHTML=art(plant,frame.progress,isToday?{plot:p}:{});
-      const value='DAY '+frame.day+'　'+stage({progress:frame.progress,health:100})+' '+Math.round(frame.progress)+'%';
-      panel.querySelector('output').textContent=value;
-      panel.querySelector('input')?.setAttribute('aria-valuetext',value);
-      panel.querySelector('.observe-stats').setAttribute('aria-label','현재 상태');
-      panel.querySelector('.observe-stats').setAttribute('aria-hidden',String(!isToday));
-      panel.querySelector('[data-inspect]').disabled=!isToday;
-      panel.classList.toggle('past',!isToday);
-      if(!isToday) {
-        const change=Math.round(p.progress)-Math.round(frame.progress);
-        panel.querySelector('.observe-then').textContent=change>0?'이날부터 오늘까지 '+change+'%p 자랐어요.':change===0?'오늘과 성장률이 같아요.':'오늘 성장률은 '+Math.round(p.progress)+'%예요.';
-      }
-    }
-    const slider=panel.querySelector('input');
-    slider?.addEventListener('input',()=>update(+slider.value));
-    update(now);
-    const target=step?panel.querySelector('[data-turn="'+step+'"]'):panel.querySelector('.modal-close');
-    target?.focus({preventScroll:true});
-  }
+import {phase} from './growth.js?v=215';
+const samples=[0,18,44,74,100];
+const icons={
+ play:'M7 4v16l13-8z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',again:'M4 11a8 8 0 1 1 2 6M4 11V4M4 11h7',
+ zoom:'M15 15l6 6M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M6 10h8M10 6v8',
+ wide:'M15 15l6 6M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M6 10h8',
+ back:'M4 10l6-6m-6 6l6 6M5 10h9a5 5 0 0 1 0 10h-2'
+};
+const glyph=id=>`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="${['play','pause'].includes(id)?'currentColor':'none'}" d="${icons[id]}"/></svg>`;
+const arc=`<svg class="ob-arc" viewBox="-115 -115 230 230" aria-hidden="true">
+ <circle r="100" stroke="#ffecb590" stroke-width=".6" fill="#fffade19"/>
+ <path d="M-79 66a103 103 0 1 1 158 0" stroke="#fff3bd77" stroke-width="3" fill="none"/>
+ <path class="ob-trace" pathLength="100" d="M-79 66a103 103 0 1 1 158 0" stroke="#ffe19c" stroke-width="2.5" stroke-linecap="round" fill="none" stroke-dasharray="100" stroke-dashoffset="100"/>
+ ${Array.from({length:41},(_,i)=>`<path d="M0 -106v${i%5===0?-6:-2}" stroke="#fff7ce" stroke-width="${i%5===0?1.6:.85}" transform="rotate(${(i-20)*6.5})"/>`).join('')}
+ <g class="ob-pin"><path d="M0-109l4.5 6-4.5 6-4.5-6z" fill="#fff8e0" stroke="#ba8136" stroke-width="1.1"/></g>
+</svg>`;
+export function installViewer({state,plants,art,esc,show,openPot}){
+ const root=document.getElementById('modalRoot');
+ const collection=()=>state().plots.map((p,i)=>({p,i})).filter(x=>x.p);
+ let selected=0, dispose=()=>{};
+ function display(step=0,initial=false){
+   const pots=collection();
+   if(!pots.length)return;
+   dispose();
+   selected=initial?0:(selected+step+pots.length)%pots.length;
+   if(initial)show('<div class="observation"></div>',{className:'observe-modal',onClose:()=>dispose()});
+   const panel=root.querySelector('.observation');
+   if(!panel)return;
+   const {p,i}=pots[selected],plant=plants[p.speciesId];
+   const marks=(p.album||[]).filter(f=>Number.isFinite(f.progress)&&f.day<state().day).concat({day:state().day,progress:p.progress});
+   const now=marks.length-1,many=pots.length>1;
+   const label=n=>phase(plant,n);
+   panel.className='observation';
+   panel.parentElement.setAttribute('aria-label','온실 관찰하기');
+   panel.innerHTML=`<div class="observatory">
+     <div class="observe-title"><span>온실 관찰하기　${selected+1} / ${pots.length}</span><div>
+       <button type="button" class="ob-zoom" aria-label="식물 확대" aria-pressed="false">${glyph('zoom')}</button>
+       <button type="button" class="modal-close" aria-label="닫기" data-action="close-modal">×</button></div>
+     </div>
+     <div class="ob-mode"></div>
+     <div class="ob-halo">${arc}</div>
+     <div class="observe-plant"></div>
+     ${many?'<button type="button" data-turn="-1" aria-label="이전 화분">‹</button><button type="button" data-turn="1" aria-label="다음 화분">›</button>':''}
+   </div>
+   <div class="observe-body">
+     <div class="observe-header"><div aria-live="polite"><small>${i+1}번 화분</small><h2>${esc(plant.name)}</h2><i>${esc(plant.scientific||'')}</i></div>
+      <button class="primary-btn" type="button" data-inspect="${i}">${p.progress>=100?'수확 전 확인':'돌보기'}</button>
+      <button class="ob-return" type="button">${glyph('back')}오늘로</button></div>
+     <div class="observe-today"><div class="observe-stats" aria-label="현재 상태">${[['수분',p.water],['영양',p.nutrition],['건강',p.health]].map(([k,n])=>`<div>${k}<b>${Math.round(n)}%</b><i><em style="width:${n}%"></em></i></div>`).join('')}</div><div class="observe-then"></div></div>
+     <section class="ob-record">
+       <div class="observe-age"><b>내 성장 기록</b><output></output></div>
+       ${now?`<input class="ob-days" type="range" min="0" max="${now}" step="1" value="${now}" aria-label="기록 날짜 선택"><div class="observe-dates"><span>DAY ${marks[0].day}</span><span>오늘</span></div>`:'<p>하루를 보내면 이곳에서 지난 모습을 볼 수 있어요.</p>'}
+     </section>
+     <section class="ob-film" aria-label="성장 미리보기">
+       <div class="ob-controls"><div><strong>성장 미리보기</strong><span class="ob-value"></span></div>
+        <button type="button" data-ob-play></button></div>
+       <input class="ob-progress" type="range" min="0" max="100" step="1" value="0" aria-label="미리 볼 성장률" />
+       <div class="ob-frames">${samples.map(n=>`<button type="button" data-ob-frame="${n}" aria-label="${n}% ${esc(label(n))} 미리보기" aria-pressed="false"><span aria-hidden="true">${art(plant,n)}</span><b>${n}%</b></button>`).join('')}</div>
+     </section>
+   </div>`;
+   const q=sel=>panel.querySelector(sel);
+   const frame=q('.observe-plant'),clock=q('.ob-progress'),days=q('.ob-days'),button=q('[data-ob-play]'),zoom=q('.ob-zoom'),inspector=q('[data-inspect]'),back=q('.ob-return');
+   const cells=Array.from(panel.querySelectorAll('[data-ob-frame]'));
+   let raf=0,pos=0,preview=false,expanded=false,previous=now;
+   function playbackLabel(){
+     button.innerHTML=raf?glyph('pause')+'멈춤':pos===100?glyph('again')+'다시 보기':glyph('play')+(pos?'계속 보기':'재생');
+   }
+   function stop(){
+     if(raf)cancelAnimationFrame(raf);
+     raf=0;
+     playbackLabel();
+   }
+   function pauseHidden(){if(document.hidden)stop()}
+   function setZoom(on){
+     expanded=on;
+     panel.classList.toggle('ob-expanded',on);
+     zoom.setAttribute('aria-pressed',String(on));
+     zoom.setAttribute('aria-label',on?'전체 모습':'식물 확대');
+     zoom.innerHTML=glyph(on?'wide':'zoom');
+   }
+   function notes(){
+     const note=q('.tr-note:not(.tr-note-grown)');
+     if(note)note.textContent=preview?'성장 예시':'선택한 날';
+   }
+   function paint(n,source){
+     frame.innerHTML=source;
+     const progress=Math.max(0,Math.min(100,n));
+     panel.style.setProperty('--ob-focus',(75-32*(progress/100))+'%');
+     q('.ob-trace').setAttribute('stroke-dashoffset',100-progress);
+     q('.ob-pin').setAttribute('transform','rotate('+(progress*2.60-130)+')');
+     q('.ob-mode').textContent=(preview?'예시':previous===now?'오늘':'기록')+'　'+label(n)+' '+Math.round(n)+'%';
+     notes();
+   }
+   function nav(mode){
+     panel.classList.toggle('ob-preview',preview);
+     panel.classList.toggle('past',mode==='past');
+     inspector.disabled=mode!=='today';
+     q('.observe-stats').setAttribute('aria-hidden',String(inspector.disabled));
+     const then=q('.observe-then');
+     if(preview)then.textContent='오늘은 '+Math.round(p.progress)+'% 자랐어요. 미리보기에서는 시간이 흐르지 않아요.';
+     else if(mode==='past'){
+       const delta=Math.round(p.progress)-Math.round(marks[previous].progress);
+       then.textContent=delta>0?'이날부터 오늘까지 '+delta+'%p 자랐어요.':delta===0?'오늘과 성장률이 같아요.':'오늘 성장률은 '+Math.round(p.progress)+'%예요.';
+     }
+   }
+   function scrub(n){
+     pos=n;clock.value=n;
+     clock.style.setProperty('--played',n+'%');
+     clock.setAttribute('aria-valuetext',label(n)+' '+n+'%');
+     q('.ob-value').textContent=preview?label(n)+' '+n+'%':label(0)+'부터 다 자랄 때까지';
+     const nearest=samples.reduce((a,b)=>Math.abs(a-n)<=Math.abs(b-n)?a:b);
+     cells.forEach(el=>el.setAttribute('aria-pressed',String(preview&&+el.dataset.obFrame===nearest)));
+   }
+   function record(k){
+     stop();previous=k;preview=false;
+     nav(k===now?'today':'past');
+     const mark=marks[k];
+     if(days)days.value=k;
+     paint(mark.progress,art(plant,mark.progress,k===now?{plot:p}:{}));
+     const labelText='DAY '+mark.day+'　'+label(mark.progress)+' '+Math.round(mark.progress)+'%';
+     q('.observe-age output').textContent=labelText;
+     days?.setAttribute('aria-valuetext',labelText);
+     scrub(0);playbackLabel();
+   }
+   function simulate(n){
+     if(!preview){preview=true;nav('preview')}
+     scrub(n);paint(n,art(plant,n));
+     if(!raf)playbackLabel();
+   }
+   function play(){
+     if(raf)return stop();
+     if(pos===100||!preview)simulate(0);
+     const base=pos,startTime=performance.now();
+     const tick=t=>{
+       if(!frame.isConnected||document.hidden)return stop();
+       const n=Math.min(100,base+Math.floor(Math.max(0,t-startTime)/78));
+       if(n!==pos)simulate(n);
+       if(n===100)return stop();
+       raf=requestAnimationFrame(tick);
+     };
+     raf=requestAnimationFrame(tick);playbackLabel();
+   }
+   dispose=()=>{
+     cancelAnimationFrame(raf);raf=0;
+     document.removeEventListener('visibilitychange',pauseHidden);
+     dispose=()=>{};
+   };
+   document.addEventListener('visibilitychange',pauseHidden);
+   zoom.onclick=()=>{
+     if(q('.tr-compare'))q('[data-tr-compare]').click();
+     setZoom(!expanded);
+   };
+   q('.observatory').addEventListener('click',e=>{
+     if(!e.target.closest('[data-tr-compare]'))return;
+     if(expanded)setZoom(false);
+     notes();
+   });
+   days?.addEventListener('input',()=>record(+days.value));
+   days?.addEventListener('pointerdown',()=>{if(preview)record(+days.value)});
+   clock.addEventListener('input',()=>{stop();simulate(+clock.value)});
+   clock.addEventListener('pointerdown',()=>{
+     if(raf)stop();
+     if(!preview)simulate(+clock.value);
+   });
+   cells.forEach(el=>el.onclick=()=>{stop();simulate(+el.dataset.obFrame)});
+   button.onclick=play;
+   back.onclick=()=>{record(now);inspector.focus({preventScroll:true})};
+   record(now);
+   (step?q('[data-turn="'+step+'"]'):q('.modal-close'))?.focus({preventScroll:true});
+ }
   document.getElementById('view').addEventListener('click',e=>{if(e.target.closest('[data-observe]'))display(0,true)});
   root.addEventListener('click',e=>{
     const el=e.target.closest('[data-turn],[data-inspect]');
     if(!el)return;
     if(el.dataset.turn)display(+el.dataset.turn);
-    else openPot(+el.dataset.inspect);
+    else {dispose();openPot(+el.dataset.inspect)}
   });
   root.addEventListener('keydown',e=>{
     if(!e.target.closest('.observation')||e.target.type==='range'||collection().length<2)return;

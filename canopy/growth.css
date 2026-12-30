@@ -1,0 +1,16 @@
+.tr-stage .gs-replay{display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:6px 11px;min-height:34px;border:1px solid #e6d1a87a;border-radius:30px;background:#295644;color:#ffe8b4;font:inherit;font-weight:700;cursor:pointer}
+.gs-replay:before{content:'↻';font:19px/1 sans-serif}
+.gs-replay:hover,.gs-replay:focus-visible{background:#446d51;outline:2px solid #ffdda3}
+#view .tr-stage .plot .plant-art>svg{animation:none}
+#view .tr-stage .plot[data-plot]:not(:hover,:focus-visible) .plant-art{filter:drop-shadow(0 2px 1.5px #112f2499) drop-shadow(0 -1px 1px #fff4ba91)}
+#view .tr-stage .gs-playing .plant-art:before{content:'';position:absolute;inset:12% 2% 0;z-index:-1;background:radial-gradient(ellipse,#fff7ca9e,transparent 69%)}
+#view .gs-playing .growth-track i{transition:none}
+#view .tr-stage .plot .plot-status{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.reduce-motion) #view .tr-stage .plot:not(.gs-playing) .gs-canopy{transform-box:view-box;transform-origin:50% 77.48%;animation:gs-wind var(--sway,5s) ease-in-out var(--swd,0s) infinite alternate}
+}
+@keyframes gs-wind{from{transform:rotate(-1.35deg) skewX(-.3deg)}to{transform:rotate(1.15deg) skewX(.6deg)}}
+@media(max-width:520px){.tr-capacity .gs-replay{order:3;width:100%;min-height:38px}.tr-capacity .tr-open{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.gs-replay{display:none!important}}
+body.reduce-motion .gs-replay{display:none}
+

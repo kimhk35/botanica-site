@@ -1,0 +1,101 @@
+/* Observation station. The marked ring measures the frame and has no time controls. */
+#modalRoot .modal-wrap.observe-modal{width:min(990px,96vw);max-height:96dvh}
+#modalRoot .observation{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(370px,1fr);color:#1a4436}
+#modalRoot .observation .observatory{height:100%;min-height:462px}
+#modalRoot .observation .observatory:before{background:linear-gradient(#031b18b8,#0a302c4d 28%,#06231845),radial-gradient(ellipse at 50% 62%,#ffffb674,transparent 64%);backdrop-filter:blur(4px)}
+#modalRoot .observation .observe-title{padding:11px 15px;align-items:flex-start;font-size:14px}
+#modalRoot .observation .observe-title>span{padding-top:6px}
+#modalRoot .observation .observe-title>div{display:flex;gap:7px}
+#modalRoot .observation .observe-title button{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;padding:0;border:1px solid #fff9cb77}
+.ob-zoom{color:#fff8cf;background:#123e34c2}
+.ob-zoom[aria-pressed=true]{color:#193a30;background:#ffdc86}
+.ob-mode{position:absolute;left:14px;top:44px;background:#0b362ede;color:#fff5da;border:1px solid #fbe3ac7d;border-radius:16px;font-size:12px;font-weight:700;padding:4px 10px;z-index:2;line-height:1.36;pointer-events:none}
+.ob-preview .ob-mode{background:#ffdf92;color:#412f16;border-color:#ffeebb}
+.ob-halo{position:absolute;inset:8% 5% 9%;pointer-events:none;display:flex;justify-content:center}
+.ob-arc{width:100%;height:100%;filter:drop-shadow(0 2px 3px #26331359)}
+.tr-compare .ob-halo,.ob-expanded .ob-halo{display:none}
+#modalRoot .observation .observatory:not(.tr-compare) .observe-plant{top:13%;bottom:12%}
+#modalRoot .ob-expanded .observe-plant>svg{transform-origin:50% var(--ob-focus);transform:scale(1.65);pointer-events:none}
+#modalRoot .observation .observe-body{min-width:0;align-self:center;padding:22px 24px}
+#modalRoot .observation .observe-header i{display:block;font:italic 14px/1.4 Georgia,serif;color:#587261;margin-top:3px;overflow-wrap:anywhere}
+#modalRoot .observation .observe-header h2{font-size:clamp(20px,2vw,26px);letter-spacing:-.03em}
+#modalRoot .observation .observe-header small{font-size:12px;font-weight:740;color:#54745a}
+#modalRoot .observation .observe-stats{margin:14px 0;gap:12px}
+#modalRoot .observation .observe-today{min-height:38px}
+.observation .ob-return{display:none;border:1px solid #abc6ac;background:#e6f2dc;color:#1a573f;gap:4px;font-size:14px;font-weight:750}
+.observation:is(.past,.ob-preview) .ob-return{display:flex;align-items:center}
+.observation:is(.past,.ob-preview) [data-inspect]{display:none}
+.observation:is(.past,.ob-preview) .observe-stats{visibility:hidden}
+#modalRoot .observation:is(.past,.ob-preview) .observe-then{position:absolute;inset:0;display:flex;align-items:center;font-size:13px;line-height:1.42;color:#315745;word-break:keep-all}
+.ob-record .observe-age{gap:4px;flex-wrap:wrap;font-size:14px;padding-top:10px}
+.ob-record p{margin:4px 0 0;line-height:1.42}
+.ob-record .observe-dates{font-size:11px}
+#modalRoot .ob-film{margin-top:16px;padding:14px 14px 12px;border-radius:17px;background:radial-gradient(ellipse at right top,#37694e,transparent 59%),linear-gradient(155deg,#134836,#0e362d);color:#ffffe9;box-shadow:inset 0 0 0 1px #123523,inset 0 0 0 4px #ffe4a412,0 5px 12px #55360d19}
+.ob-controls,.ob-controls button,.ob-return{display:flex;align-items:center}
+.ob-controls{justify-content:space-between;gap:5px}
+.ob-controls strong,.ob-controls span{display:block}
+.ob-controls strong{font-size:16px;font-weight:780}
+.ob-controls span{color:#e3efd9;font-size:12px;margin-top:2px}
+.ob-controls button,.ob-return{font-size:13px;line-height:1.1;min-height:40px;font-weight:800;border-radius:23px;padding:8px 13px;gap:5px;flex:none}
+.ob-controls button{background:linear-gradient(#fff3ca,#ffdc8c);color:#273d28;box-shadow:inset 0 -2px #daab59,0 2px 4px #12221866}
+.ob-controls button:hover{background:#fff1b9}
+#modalRoot .observation .observe-body input{display:block;height:31px;margin:0;padding:0;touch-action:pan-y}
+#modalRoot .observation .observe-body .ob-progress{background:linear-gradient(to right,#f7d483 var(--played),#b2d5ac5c var(--played)) center / 100% 4px no-repeat;appearance:none;-webkit-appearance:none;cursor:pointer}
+.ob-progress::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;box-shadow:0 1px 3px #16302199;height:17px;width:17px;background:#faf0bd;border:3px solid #d7a85a;border-radius:50%}
+.ob-progress::-moz-range-thumb{height:13px;width:13px;background:#faf0bd;border:3px solid #d7a85a;border-radius:50%}
+.ob-frames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ob-film .ob-frames button{border-radius:11px;min-width:0;padding:0;border:2px solid transparent;color:#fffde8;background:#ffffff15;overflow:hidden;box-shadow:0 2px 3px #19342b69}
+.ob-frames button span,.ob-frames button b{display:block}
+.ob-frames button span{background:radial-gradient(ellipse at 50% 43%,#fcf7dc 30%,#bcdfb8);border-radius:9px 9px 3px 3px}
+.ob-frames button svg{display:block;width:100%;aspect-ratio:160/151}
+.ob-frames button b{font-size:12px;font-weight:750;line-height:1.6}
+.ob-film .ob-frames button[aria-pressed=true]{color:#163b32;background:#ffe19b;border-color:#ffe19b}
+.ob-film .ob-frames button:hover,.ob-film .ob-frames button:focus-visible{border-color:#ffe8b5}
+@media(max-width:780px) and (orientation:portrait), (max-width:620px){
+ #modalRoot .observation{display:block}
+ #modalRoot .modal-wrap.observe-modal{width:min(490px,95vw)}
+ #modalRoot .observation .observatory{height:clamp(222px,40svh,420px);min-height:0}
+ #modalRoot .observation .observatory:not(.tr-compare) .observe-plant{bottom:16%;top:12%}
+ #modalRoot .observation .ob-halo{inset:9% 4% 12%}
+ #modalRoot .observation .observe-title{padding:8px 11px;font-size:13px}
+ #modalRoot .ob-mode{left:10px;top:38px;font-size:11px;padding:3px 7px}
+ #modalRoot .observation .observe-body{padding:12px 14px 14px}
+ #modalRoot .observation .observe-header h2{font-size:19px}
+ #modalRoot .observation .observe-header i{font-size:12px}
+ #modalRoot .observation .observe-stats{margin:10px 0;gap:10px;font-size:12px}
+ #modalRoot .observation .observe-today{min-height:32px}
+ #modalRoot .observation .observe-age{padding-top:8px;font-size:13px}
+ #modalRoot .observation .ob-record p{font-size:12px}
+ #modalRoot .ob-film{margin-top:10px;padding:10px}
+ .ob-frames{gap:4px}
+ .ob-frames button b{font-size:11px}
+ .ob-controls strong{font-size:14px}
+ .ob-controls span{font-size:11px}
+ #modalRoot .observation .observe-body input{height:27px}
+ #modalRoot .observation:is(.past,.ob-preview) .observe-then{font-size:12px}
+ #modalRoot .observation .observe-title button{width:37px;height:37px}
+}
+@media(max-width:380px),(max-height:735px){
+ #modalRoot .observation .observe-header i{display:none}
+ #modalRoot .observation .observe-body{padding:9px 11px}
+ #modalRoot .observation .observe-header button,.ob-controls button{font-size:12px;padding:7px 10px}
+ #modalRoot .observation .observe-today{min-height:35px}
+ #modalRoot .observation .observe-stats{margin:7px 0}
+ #modalRoot .observation .ob-frames button svg{height:44px}
+ #modalRoot .observation .ob-record p{font-size:11px}
+}
+@media(min-width:621px) and (max-height:560px){
+ #modalRoot .observation{grid-template-columns:1fr minmax(326px,46%)}
+ #modalRoot .observation .observatory{height:calc(96dvh - 2px);min-height:280px;position:sticky;top:0}
+ #modalRoot .observation .observatory:not(.tr-compare) .observe-plant{bottom:max(15%,46px)}
+ #modalRoot .ob-film{margin-top:8px;padding:9px}
+ #modalRoot .observation .observe-body input{height:27px}
+}
+@media(max-width:620px) and (max-height:640px){
+ #modalRoot .observation .observatory{height:clamp(189px,36svh,222px)}
+ #modalRoot .observation .observatory:not(.tr-compare) .observe-plant{bottom:20%}
+ #modalRoot .observation .observe-age{padding-top:4px}
+ #modalRoot .ob-film{margin-top:7px;padding-block:6px}
+ #modalRoot .observation .observe-stats{margin:4px 0}
+ #modalRoot .observation .observe-body{padding-block:7px}
+}

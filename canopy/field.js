@@ -84,7 +84,7 @@ export function installField({state,ui,weather,season,seasonDay,esc,fieldTile,cr
       if(t.crop){
         const sz=()=>packed ? .7 : Math.min(1.45,(b[0]-a[0])/115);
         const filt=t.rot?'fd-rot':d==='drought'?'fd-dry':'';
-        out+=`<g ${filt?'filter="url(#'+filt+')"':''}>${cropPatch(core,t.crop,stage(t),sz,r,d==='typhoon'?(state().field.defense?.windbreak?-8:-34):0)}</g>`;
+        out+=`<g ${filt?'filter="url(#'+filt+')"':''}>${cropPatch(core,t.crop,{progress:t.progress},sz,r,d==='typhoon'?(state().field.defense?.windbreak?-8:-34):0)}</g>`;
         if(t.rot)out+=rotArt(core,sz);
         if(t.weeds)out+=weedsArt(core,t.weeds,sz);
         if(t.pest)out+=pestArt(t.pest,core,sz);

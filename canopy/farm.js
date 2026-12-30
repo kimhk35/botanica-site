@@ -71,7 +71,7 @@ export function installFarm({state,ui,weather,season,seasonDay,esc,navigate,plan
       const slices=all.map((tile,i)=>{
         const cx=33+(i+.5)*276/all.length;
         return `<g transform="translate(${cx} 0)"><path d="M0 0v56" stroke="${wet?'#bce2d4':'#89512e'}" stroke-width="6"/>
-         ${tile.crop?repeat(Math.max(1,Math.floor(7/all.length)),k=>`<g transform="translate(${(k-(Math.max(1,Math.floor(7/all.length))-1)/2)*34} 44) scale(.85)">${cropArt(tile.crop,cropStage(tile))}</g>`):''}</g>`;
+         ${tile.crop?repeat(Math.max(1,Math.floor(7/all.length)),k=>`<g transform="translate(${(k-(Math.max(1,Math.floor(7/all.length))-1)/2)*34} 44) scale(.85)">${cropArt(tile.crop,{progress:tile.progress})}</g>`):''}</g>`;
       }).join('');
       return `<g transform="translate(0 ${y})"><path d="M28 2h286l-10 67H18Z" fill="url(#estate-wood)" stroke="#693e1d" stroke-width="3"/><path d="M28 0h286l-10 56H18Z" fill="${wet?'url(#estate-pond)':'url(#estate-soil)'}" stroke="#e1b374" stroke-width="5"/>${slices}</g>`;
     };

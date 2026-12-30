@@ -159,7 +159,7 @@ function fir(e,fruit){
      path('M1-17L8-8L6-9L19 0L7-4L9-1L1-6Z','#09292854')+line('M-14-5L-18-3M-6-9L-8-7M0-12L-1-7M7-7L10-5','#e4fdb978',1.2));
   }
  }
- if(e.g>=.85)for(const x of [72,89])out+=fruit(x,117-H*.5,'cone','#8a5a32',3,e.g===1?1:.35);
+ if(e.g>=.85)for(const x of [72,89])out+=fruit(x,117-H*.5,'cone','#8a5a32',3*easeCone(e.g),easeCone(e.g));
  return {back:out};
 }
 
@@ -182,7 +182,7 @@ function prickly(e,bloom){
   return group(x,y,size,size,l+children,angle);
  }
  const drift=e.droop*.45;
- const bud=e.g>=.82?bloom(0,-35,t.fl[0],e.fc,10,e.g===1?1:.42):'';
+ const bud=e.g>=.82?bloom(0,-35,t.fl[0],e.fc,10*phase(.82,.93),phase(.83,.995)):'';
  const top=pad(2,-30,16+drift,.8*phase(.6,.8),3,bud);
  const right=pad(7,-25,41+drift,.8*phase(.5,.72),2,'');
  const left=pad(-6,-27,-26-drift,.92*phase(.39,.63),1,top);
@@ -252,3 +252,5 @@ function branchLeaves(e){
  }
  return leaflets;
 }
+
+function easeCone(g){return Math.max(0,Math.min(1,(g-.85)/.15))}

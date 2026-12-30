@@ -1,0 +1,32 @@
+/* The live plot and its cutaway specimen share the same above-ground growth. */
+#modalRoot .fd-care .grain-portrait {
+  display:block;
+  width:clamp(96px,22vw,127px);
+  height:auto;
+  aspect-ratio:50/68;
+  border-radius:46% 46% 13px 13px / 31% 31% 13px 13px;
+  border:2px solid #fff9dd;
+  box-shadow:0 0 0 1px #caa569,0 5px 10px #4d301923;
+  background:linear-gradient(157deg,#98d6df 2%,#fbeebe 65%);
+  overflow:hidden;
+}
+@media(max-width:480px){
+  #modalRoot .fd-care {gap:9px}
+  #modalRoot .fd-care>div {min-width:0}
+  #modalRoot .fd-care .grain-portrait {width:clamp(67px,20vw,96px)}
+  #modalRoot .fd-care .fd-bar {grid-template-columns:auto minmax(23px,1fr) auto;gap:4px;font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.reduce-motion) :is(.fld-bed,.grain-portrait,.estate-hit) .grain-sway {
+    transform-box:fill-box;
+    transform-origin:50% 100%;
+    animation:grain15 4.6s ease-in-out var(--grain-lag,0s) infinite;
+  }
+}
+@keyframes grain15 {
+  0%,100% {transform:skewX(.7deg)}
+  21% {transform:skewX(-2.8deg)}
+  42% {transform:skewX(1.4deg)}
+  61% {transform:skewX(-1deg)}
+  78% {transform:skewX(.4deg)}
+}

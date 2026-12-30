@@ -1,5 +1,5 @@
 // BOTANICA web release. Validate the HTML before replacing a complete offline copy.
-const CACHE = 'botanica-2.14.0-web1';
+const CACHE = 'botanica-2.15.0-web1';
 const PRE = [
   "index.html",
   "manifest.webmanifest",
@@ -33,50 +33,50 @@ const PRE = [
   "sfx/unlock.mp3",
   "sfx/water.mp3",
   "canopy/biomes.webp",
-  "canopy/catalog.css?v=214",
-  "canopy/catalog.js?v=214",
-  "canopy/characters.css?v=214",
-  "canopy/characters.js?v=214",
+  "canopy/catalog.css?v=215",
+  "canopy/catalog.js?v=215",
+  "canopy/characters.css?v=215",
+  "canopy/characters.js?v=215",
   "canopy/districts.webp",
-  "canopy/entry.css?v=214",
-  "canopy/entry.js?v=214",
-  "canopy/farm.css?v=214",
-  "canopy/farm.js?v=214",
-  "canopy/field.css?v=214",
-  "canopy/field.js?v=214",
-  "canopy/flora.js?v=214",
-  "canopy/furniture.js?v=214",
-  "canopy/gallery.css?v=214",
-  "canopy/gallery.js?v=214",
-  "canopy/gifts.js?v=214",
-  "canopy/glass.css?v=214",
-  "canopy/glass.js?v=214",
+  "canopy/entry.css?v=215",
+  "canopy/entry.js?v=215",
+  "canopy/farm.css?v=215",
+  "canopy/farm.js?v=215",
+  "canopy/field.css?v=215",
+  "canopy/field.js?v=215",
+  "canopy/flora.js?v=215",
+  "canopy/furniture.js?v=215",
+  "canopy/gallery.css?v=215",
+  "canopy/gallery.js?v=215",
+  "canopy/gifts.js?v=215",
+  "canopy/glass.css?v=215",
+  "canopy/glass.js?v=215",
   "canopy/glasshouse.webp",
-  "canopy/greenhouse.css?v=214",
-  "canopy/greenhouse.js?v=214",
+  "canopy/greenhouse.css?v=215",
+  "canopy/greenhouse.js?v=215",
   "canopy/house14.webp",
   "canopy/island.webp",
   "canopy/items.webp",
-  "canopy/look.js?v=214",
+  "canopy/look.js?v=215",
   "canopy/meadow14.webp",
-  "canopy/mobile.css?v=214",
-  "canopy/museum.css?v=214",
-  "canopy/museum.js?v=214",
+  "canopy/mobile.css?v=215",
+  "canopy/museum.css?v=215",
+  "canopy/museum.js?v=215",
   "canopy/orchard14.webp",
-  "canopy/press.css?v=214",
-  "canopy/press.js?v=214",
-  "canopy/tabletop.css?v=214",
-  "canopy/tabletop.js?v=214",
-  "canopy/terrace.css?v=214",
-  "canopy/terrace.js?v=214",
-  "canopy/toolshed.css?v=214",
-  "canopy/toolshed.js?v=214",
-  "canopy/trail.css?v=214",
-  "canopy/trail.js?v=214",
-  "canopy/village.css?v=214",
-  "canopy/village.js?v=214",
-  "canopy/water.css?v=214",
-  "canopy/water.js?v=214",
+  "canopy/press.css?v=215",
+  "canopy/press.js?v=215",
+  "canopy/tabletop.css?v=215",
+  "canopy/tabletop.js?v=215",
+  "canopy/terrace.css?v=215",
+  "canopy/terrace.js?v=215",
+  "canopy/toolshed.css?v=215",
+  "canopy/toolshed.js?v=215",
+  "canopy/trail.css?v=215",
+  "canopy/trail.js?v=215",
+  "canopy/village.css?v=215",
+  "canopy/village.js?v=215",
+  "canopy/water.css?v=215",
+  "canopy/water.js?v=215",
   "merchants/harbor.webp",
   "merchants/in-happy.webp",
   "merchants/in.webp",
@@ -104,7 +104,14 @@ const PRE = [
   "merchants/stall-pe.webp",
   "merchants/stall-th.webp",
   "merchants/th-happy.webp",
-  "merchants/th.webp"
+  "merchants/th.webp",
+  "canopy/crop.css?v=215",
+  "canopy/crop.js?v=215",
+  "canopy/growth.css?v=215",
+  "canopy/growth.js?v=215",
+  "canopy/observation.css?v=215",
+  "canopy/roots.css?v=215",
+  "canopy/roots.js?v=215"
 ];
 const page = 'index.html';
 
@@ -112,7 +119,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   const cache = await caches.open(CACHE);
   await cache.addAll(PRE.map(path => new Request(path, {cache:'reload'})));
   const html = await cache.match(page);
-  if (!html || !(await html.text()).includes('canopy/entry.js?v=214')) {
+  if (!html || !(await html.text()).includes('canopy/entry.js?v=215')) {
     throw Error('Web release not yet available');
   }
   await self.skipWaiting();
@@ -138,7 +145,7 @@ self.addEventListener('fetch', e => {
         if (response.ok) {
           const copy = response.clone();
           // During a rolling deployment keep the HTML in sync with the installed bundle.
-          if (!game || (await response.clone().text()).includes('canopy/entry.js?v=214')) {
+          if (!game || (await response.clone().text()).includes('canopy/entry.js?v=215')) {
             await cache.put(key,copy).catch(()=>{});
           }
         } else if (response.status >= 500) {
