@@ -1,0 +1,60 @@
+/* Picnic letters */
+.trail-row,.trail-dialog{word-break:keep-all;overflow-wrap:anywhere;color:#193e32}
+.trail-row{
+  display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:14px;
+  padding:12px 18px 13px 12px;margin:16px 0 0;position:relative;border:1px solid #dacb9f;
+  border-radius:18px;background:linear-gradient(107deg,#faedc8,#fffaf0 56%,#fff6de);
+  box-shadow:inset 0 2px 1px #fff9e8,0 3px #d6b77922,0 10px 28px #44372009
+}
+.trail-row:before{content:'';position:absolute;inset:5px;pointer-events:none;border-radius:13px;border:1px dashed #c6a56685}
+.trail-row small,.trail-gift{color:#83551f;font-size:12px;font-weight:700}
+.trail-row h3{margin:0;font-size:18px;color:#234b37;line-height:1.32}
+.trail-row p{margin:2px 0 0;color:#5e5743;font-size:13px;line-height:1.44}
+.trail-emblem{padding:5px;border-radius:50%;background:radial-gradient(ellipse at 48% 38%,#fffef1 15%,#f8d284);border:1px solid #ecc679;box-shadow:0 2px 6px #73532125;transform:rotate(-6deg)}
+.trail-basket{display:block;width:100%;height:auto;filter:drop-shadow(1px 2px 1px #65420b20)}
+.trail-row button{position:relative;display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:8px 16px;color:#65461f;background:#fffdf4;border:1px solid #d1b470;border-radius:12px;font-size:14px;font-weight:800;box-shadow:0 2px #a67b3430}
+.trail-row button span{font-size:18px;line-height:1}
+.trail-row.ready button{color:#fffbea;background:#16523d;border-color:#194231;box-shadow:0 3px #0a3927}
+.trail-row button:hover{filter:brightness(.95)}
+.trail-dialog{width:min(480px,calc(100vw - 24px));padding:21px;background:#fffcf3;max-height:92dvh;overscroll-behavior:contain}
+.trail-dialog .modal-top{align-items:center}
+.trail-dialog .modal-top h2{font-size:20px}
+.trail-line{font-size:15px;line-height:1.6;color:#304b36;margin:10px 0 16px}
+.trail-line b{color:#854722;font-size:13px;margin-right:10px}
+.trail-brief{padding:12px 14px;border-radius:13px;background:#ecf1df;border:1px solid #dfe6ce;color:#204c31;font-size:15px}
+.trail-brief small{display:block;font-size:13px;color:#425b40;line-height:1.6;margin-top:3px}
+.trail-path{margin:14px 0;padding:0;list-style:none}
+.trail-path li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:5px 9px;color:#737367;border-radius:12px;font-size:14px}
+.trail-path li span{display:grid;place-items:center;border:1px solid #dedac9;border-radius:50%;font-size:13px;font-weight:750;height:28px;background:#f6f5ea}
+.trail-path li small{font-size:12px}
+.trail-path .current{color:#693c0a;background:#ffefc2}
+.trail-path .current span{background:#ffd477;border-color:#dfa34d}
+.trail-path .stamped{color:#2d6342}
+.trail-path .stamped span{color:white;background:#316a4c;border-color:#225a43}
+.trail-gift{font-size:13px;text-align:center;padding:10px 0;border-top:1px dashed #d8bd81;line-height:1.6}
+.trail-buttons{display:flex;gap:8px}
+.trail-buttons button{min-height:44px;padding:10px 13px}
+.trail-buttons button:first-child{flex-shrink:0}
+.trail-buttons .primary-btn{flex:1}
+.trail-stock{border:none;min-width:0;padding:0;margin:12px 0 0}
+.trail-stock legend{font-size:13px;font-weight:700;color:#80521c;margin-bottom:4px}
+.trail-stock label{display:grid;grid-template-columns:21px 32px minmax(0,1fr) auto;align-items:center;gap:7px;border:1px solid #e2ddc8;min-height:48px;border-radius:12px;background:#fff;margin:5px 0;padding:6px 10px;cursor:pointer;font-size:14px}
+.trail-stock label:has(input:checked){background:#e8f5db;border:1px solid #317353}
+.trail-stock .fd-ico{width:30px;height:36px}
+.trail-stock input{width:19px;height:19px;accent-color:#1c513b}
+.trail-stock span{font-size:13px;color:#5e674e}
+.trail-keepsake{border:1px solid #ece3ce;background:#fffef8;padding:7px 7px 13px;text-align:center;box-shadow:0 4px 14px #61480b16;margin:8px 0 18px;transform:rotate(-1deg);border-radius:8px}
+.trail-meadow{position:relative;display:flex;align-items:end;justify-content:center;aspect-ratio:2.2;margin:0 0 10px;border-radius:5px;background:#99ba69 url('./pasture.webp') center 61%/cover}
+.trail-meadow span{position:absolute;top:8px;left:8px;padding:4px 10px;background:#133a31e0;color:#fff5cd;border-radius:8px;font-size:12px;font-weight:700}
+.trail-meadow div{display:flex;align-items:end;justify-content:center;width:98%;height:80%;padding-bottom:4%}
+.trail-meadow div svg{min-width:0;width:31%;height:auto;max-height:100%;filter:drop-shadow(0 5px 2px #46371355)}
+.trail-meadow .trail-basket{position:absolute;bottom:2%;width:16%}
+.trail-keepsake p{margin:4px 4px 0;font-size:13px;color:#60512f}
+@media(max-width:620px){
+  .trail-row{grid-template-columns:52px minmax(0,1fr);gap:9px 13px;padding:14px}
+  .trail-row button{grid-column:1/-1}
+  .trail-row h3{font-size:17px}
+  .trail-dialog{padding:15px}
+  .trail-path li{font-size:13px;gap:7px;padding:4px 6px}
+  .trail-buttons button{font-size:14px}
+}

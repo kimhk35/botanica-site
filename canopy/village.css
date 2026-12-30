@@ -1,0 +1,198 @@
+/* Animal Village. Keep time, weather, visitors, treasure, and movable props independent. */
+.vale {--paper:#fffdf5; --moss:#1a533f; --fern:#3e6d53; --honey:#ffe6a7; --ridge:0 3px 0 #34442310,0 12px 32px #1232220a;word-break:keep-all;overflow-wrap:anywhere}
+.vale .page-heading {margin-bottom:14px; flex-wrap:wrap; align-items:center}
+.vale .page-heading>div:first-child {flex:1 1 405px}
+.vale .page-desc {color:#54705b; font-size:14px}
+.vale .page-aside {flex-wrap:wrap;gap:5px}
+.vale .tale-bar {gap:8px;padding:9px 13px;background:linear-gradient(110deg,#fff6d7,#fff9ed);border:1px solid #e7d8b5}
+.vale .tale-bar .grow {min-width:0}
+.vale .tale-bar .link-btn {min-height:40px; padding:6px 12px; border-radius:10px; background:#fffaf0; border:1px solid #dfcea9; color:#70501a; flex:none}
+.vale .tab-row {display:flex;flex-wrap:wrap; padding:5px;gap:4px;background:#e9eee2;border:1px solid #dbe4d6;box-shadow:inset 0 2px 4px #2946260c;border-radius:16px;margin:12px 0 15px}
+.vale .tab-row .tab {flex:1 1 auto;padding:7px 9px; min-height:42px;font-size:14px;border-radius:11px; border:none;color:#405e46; font-weight:700;white-space:nowrap}
+.vale .tab-row .tab:hover {background:#f7fbf4}
+.vale .tab-row .tab.active {background:linear-gradient(#285e49,#154332);color:#fff3ca;box-shadow:0 2px 0 #0b3223,0 4px 9px #27473730}
+.vale .tab-row .tab.active:after {display:none}
+.vale :is(.v-world-card,.v-care,.play-grid>.panel,.goods-card,.dex-card,.decor-card,.cafe-card,.v-barn,.mailbox) {min-width:0;background:var(--paper);border:1px solid #dfe6d6;box-shadow:var(--ridge);border-radius:18px}
+.vale .v-world-card, .vale .v-care {scroll-margin-top:92px}
+.vale .v-zones {gap:5px;padding:10px}
+.vale .v-zone {min-height:40px;padding:5px 13px;font-size:14px; line-height:1.35}
+.vale .v-zone.on {background:var(--moss);color:#fffde8;box-shadow:0 2px 4px #08291926}
+.vale .v-zone.lock {color:#646856;background:#f3f3e9;border:1px dashed #cfd5bd;opacity:1;cursor:pointer}
+.vale .v-zone.lock[aria-expanded=true] {color:#684a20;background:#fff0c9;border-color:#c9994a}
+.vale .pasture-need {font-size:13px;color:#695929;background:#fff5d9;padding:8px 15px}
+.vale .v-world {isolation:isolate;touch-action:pan-y;aspect-ratio:1.7; background:linear-gradient(#8cbcb4,#b1c881)}
+.vale .v-world:after {content:'';position:absolute;inset:0;z-index:201;pointer-events:none;box-shadow:inset 0 4px 7px #152c2230,inset 0 -4px 13px #20351a44}
+.vale .v-world .vale-painting,.vale .v-world .vale-scene {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vale .vale-loaded :is(.v-landscape,.vale-painting+.v-layer),.vale .v-sign {display:none}
+.vale .season-summer .vale-painting {filter:saturate(1.15) brightness(1.03)}
+.vale .season-autumn .vale-painting {filter:sepia(.22) hue-rotate(-19deg) saturate(1.3)}
+.vale .season-winter .vale-painting {filter:saturate(.52) brightness(1.13)}
+.vale .v-tint {z-index:1;opacity:.8}
+.vale .v-world.tod-night .v-tint {background:linear-gradient(#25346f66,#293c6488 38%,#233966bb)!important}
+.vale .v-bfly {font-size:clamp(12px,1.4vw,20px);z-index:2}
+.vale .v-tod,.vale .v-tcount {display:block;position:absolute;top:9px;pointer-events:none;background:#123628e8;color:#fff8d9;box-shadow:0 3px 6px #253a2540;border:1px solid #fff9d390;padding:4px 10px;font-size:12px;line-height:1.4}
+.vale .v-treasure {display:grid;place-items:center;z-index:112;min-height:32px;min-width:32px;opacity:.72;filter:drop-shadow(0 1px 2px #2f3818a1);line-height:1}
+.vale .v-treasure:focus-visible,.vale .v-treasure:hover {opacity:1;outline-offset:1px}
+.vale .vdecor {z-index:3;touch-action:none}
+.vale .vdecor.dragging {z-index:126}
+.vale .vdecor:before,.vale .vwalk:before {content:'';position:absolute;inset:auto 14% 3%;height:15%;z-index:-1;background:radial-gradient(ellipse,#2c290b83,#34281031 54%,transparent 71%);transform:skewX(-32deg);pointer-events:none}
+.vale .vdecor svg,.vale .vwild svg {filter:drop-shadow(2px 5px 3px #1e1d104d)}
+.vale .vanimal {animation:none;filter:none;aspect-ratio:1;touch-action:manipulation}
+.vale .vanimal .vwalk {position:relative;animation-name:vale-amble;animation-timing-function:ease-in-out}
+@keyframes vale-amble {0%,11% {transform:translateX(-3%)} 37%,60% {transform:translateX(6%)} 89%,100% {transform:translateX(-6%)}}
+.vale .vwalk svg {filter:drop-shadow(0 1px 1px #fff5ccae) drop-shadow(1px 4px 2px #35231158)}
+.vale .vanimal.sel .vwalk:before {inset:auto 9% 3%;height:17%;border-radius:50%;box-shadow:0 0 0 2px #fff3b3,0 2px 12px #ffd05ad4;background:radial-gradient(ellipse,#3e381289,#fff99c5e 65%,transparent 72%)}
+.vale .vanimal.sel .vname {background:#144934;color:#fff3c8;border-color:#fbe1a2}
+.vale .vanimal .vname,.vale .vwild .vname {bottom:-5px;max-width:115%;padding:2px 7px;font-size:clamp(11px,1vw,14px);background:#fffdf1f7;color:#224834;line-height:1.25;border:1px solid #fffbf4;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 4px #18382940}
+.vale .vanimal.m-sad:not(.sel) .vname {color:#913e21;background:#ffe2ba}
+.vale .vanimal .vwish {bottom:93%;margin:0;left:50%;translate:-50% 0;max-width:147%;overflow:hidden;text-overflow:ellipsis}
+.vale .vanimal:not(.sel) .vwish,.vale .vale-busy .vanimal :is(.vwish,.vgreet,.vbub),.vale .vale-busy .vanimal:not(.sel) .vname {display:none}
+.vale .vanimal .vgreet,.vale .vanimal .vbub {pointer-events:none}
+.vale .vwild {left:89%;top:45%;z-index:109}
+.vale .vwild .vname {max-width:134%}
+.vale .vwild .vwish {right:42%;padding:3px 6px;line-height:1.3}
+.vale .vale-empty {position:absolute;top:72%;left:50%;translate:-50% -50%;font-size:13px;line-height:1.45;text-align:center;width:max-content;max-width:88%;padding:9px 15px;background:#153f33d9;border-radius:14px;color:white;z-index:5;pointer-events:none}
+.vale .v-world-card>.v-walkcard {position:static;max-width:100%;flex-wrap:wrap;justify-content:center;border-radius:0;border-top:1px solid #ede5d1}
+.vale .vale-tools {display:flex;align-items:center;gap:7px;padding:8px 11px;border-bottom:1px solid #dfdfc7;background:#f8f4e8;box-shadow:inset 0 2px #fff}
+.vale .vale-friends {position:relative;display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;align-items:stretch;scrollbar-width:thin;scrollbar-color:#98b29e transparent;padding:2px}
+.vale .vale-pal {display:flex;align-items:center;gap:6px;flex:none;text-align:left;padding:6px 10px 6px 4px;border:1px solid #dedfce;border-radius:13px;color:#254337;background:#fffef8;box-shadow:0 2px 0 #65411912}
+.vale .vale-pal svg {width:46px;height:46px;filter:drop-shadow(1px 2px 1px #47351e38)}
+.vale .vale-pal b {display:block;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.vale .vale-pal small {display:block;font-size:11.5px;color:#496d56}
+.vale .vale-pal.sad small {color:#993c27}
+.vale .vale-pal[aria-pressed=true] {background:#e7f1dc;border-color:#2c6b49;box-shadow:0 0 0 1px #2c6b49}
+.vale .vale-pal:focus-visible {outline-offset:-3px}
+.vale .vale-tools .primary-btn {flex:none;font-size:13px;min-height:44px;padding:6px 11px}
+.vale .v-world-foot {display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px}
+.vale .v-world-foot .muted {display:block;font-size:12px;color:#596b52}
+.vale .v-tourists {position:static;display:flex;gap:3px;font-size:14px;pointer-events:none;flex-wrap:wrap}
+.vale .v-tourists small {color:#586546;background:none}
+.vale .v-foot-btns .outlined-btn {min-height:44px;padding:8px 9px;font-size:13px}
+.vale .v-care {gap:8px; padding:14px;grid-template-columns:minmax(0,1fr)}
+.vale .v-portrait {height:124px;position:relative;background:radial-gradient(ellipse at 50% 100%,#fff7cc,#e6edcf 66%,#c4dbc5);box-shadow:inset 0 2px 6px #27381918;overflow:hidden}
+.vale .v-portrait:before {position:absolute;content:'';width:50%;bottom:6%;height:18%;background:radial-gradient(ellipse,#65411444,transparent 70%)}
+.vale .v-portrait svg {position:relative;height:120px;filter:drop-shadow(0 5px 3px #583e1f32)}
+.vale .v-who h3 {font-size:21px;line-height:1.3;margin:0;overflow-wrap:anywhere}
+.vale .v-who small,.vale .v-line,.vale .v-grow,.vale .v-bday-soon {color:#546b51}
+.vale .v-mood {background:#e1efda;color:#2a5938}
+.vale .v-rename {min-width:38px;min-height:38px}
+.vale .care-list {margin:0;display:grid;gap:4px}
+.vale .care-item {min-width:0;margin:0;padding:3px 5px;border-radius:8px}
+.vale .care-item.vale-low {background:#fff0ce;color:#6e4917;font-weight:700}
+.vale .care-item .bar-bg {box-shadow:inset 0 2px 2px #263d2420}
+.vale .care-item .bar-fill {box-shadow:inset 0 -2px 2px #0001,inset 0 2px 2px #fff5}
+.vale .v-actions {grid-template-columns:repeat(2,minmax(0,1fr))}
+.vale .v-actions>* {white-space:normal;min-width:0;min-height:44px}
+.vale .v-actions button {padding-inline:5px}
+.vale .v-actions .primary-btn {box-shadow:0 3px #0a3625}
+.vale .v-actions .outlined-btn {box-shadow:0 2px #dfe6d7}
+.vale .v-actions button:active {translate:0 2px;box-shadow:none}
+.vale [data-world-jump] {min-height:44px;background:#f1f4e9}
+@media(min-width:761px) and (max-width:1180px){
+ .vale .v-care {grid-template-columns:135px minmax(0,1fr);align-items:center}
+ .vale .v-care>:nth-child(n+3) {grid-column:1/-1}
+ .vale .v-actions {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .vale .v-actions .primary-btn {grid-column:span 2}
+}
+@media(max-width:1350px){.vale .v-world-foot {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ .vale .page-heading {margin-bottom:10px}
+ .vale .page-desc {font-size:13px;margin-top:5px}
+ .vale .page-title {font-size:26px;margin-top:4px}
+ .vale .tab-row {gap:2px;padding:4px;margin:10px 0}
+ .vale .tab-row .tab {font-size:13px;padding:6px 4px;min-height:42px}
+ .vale .tale-bar {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;padding:9px 11px}
+ .vale .tale-bar>span {display:none}
+ .vale .tale-bar .grow {grid-row:1/3}
+ .vale .tale-bar .link-btn {padding:4px 8px;font-size:12px;min-height:36px}
+ .vale .tale-bar>b {text-align:center;font-size:12px}
+ .vale .tale-bar small {font-size:12px}
+ .vale .contest-bar {flex-wrap:wrap;gap:5px}
+ .vale .v-layout {grid-template-columns:minmax(0,1fr)}
+ .vale .v-world {aspect-ratio:1.35}
+ .vale .v-zone {padding:5px 7px;font-size:12px;flex:1 1 auto;min-height:40px}
+ .vale .v-zones {gap:4px;padding:7px}
+ .vale .vanimal .vname,.vale .vwild .vname {padding:2px 4px;font-size:11px;max-width:115%}
+ .vale .v-world-card .vanimal:not(.sel) .vgreet {display:none}
+ .vale .v-world .v-tod,.vale .v-world .v-tcount {padding:3px 6px;font-size:11px;top:7px}
+ .vale .v-world .v-tod {right:7px}
+ .vale .v-world .v-tcount {left:7px}
+ .vale .vale-tools {padding:5px 7px;gap:4px}
+ .vale .vale-pal {padding:5px 7px 5px 2px;gap:3px}
+ .vale .vale-pal svg {width:40px;height:40px}
+ .vale .vale-tools .primary-btn {padding:6px;font-size:12px}
+ .vale .v-foot-btns {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .vale .v-foot-btns .outlined-btn {padding:5px 2px;font-size:12px;white-space:normal}
+ .vale .v-world-foot {padding:9px 10px}
+ .vale .v-care,.vale .v-world-card {scroll-margin-top:80px}
+}
+@media(prefers-reduced-motion:reduce){.vale .vanimal .vwalk {animation:none}}
+
+/* Field guide, furnishing shop, games, keepsakes, letters and gifts. */
+.vale .section-lead {padding:12px 15px;border:1px solid #dce7d6;border-radius:13px;background:#ecf3e6;color:#3b5d45;font-size:14px}
+.vale .dex-sub {color:#214834}
+.vale .dex-grid,.vale .decor-grid {grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:12px}
+.vale .dex-card,.vale .decor-card {align-content:start;padding:10px;gap:7px;transition:transform .18s ease,box-shadow .18s ease}
+.vale .dex-art,.vale .decor-preview.v {background:radial-gradient(ellipse at 48% 80%,#fffce6,transparent 67%),linear-gradient(165deg,#ebf1da,#c6dfcc);border:1px solid #dde4cf;box-shadow:inset 0 3px 10px #4261430c}
+.vale .dex-art {aspect-ratio:1.24}
+.vale .dex-art svg,.vale .decor-preview.v svg,.vale .mail-art svg,.vale .fq svg,.vale .mem svg {filter:drop-shadow(1px 5px 3px #503d2329)}
+.vale .dex-card.unseen {background:#fcfdf6}
+.vale .unseen .dex-art {background:radial-gradient(ellipse at 50% 72%,#5e8369,#254937)}
+.vale .unseen .sil {filter:brightness(0) opacity(.44)}
+.vale .unseen .dex-art .q {color:#fff7cb;text-shadow:0 2px 5px #173921}
+.vale .dex-card small,.vale .goods-card small,.vale .mail small {color:#586947;line-height:1.5}
+.vale .decor-preview.v {height:112px;background:linear-gradient(#e4f4f1,#fdf8e4 64%,#cade9f 65%,#a5bf7e)}
+.vale .decor-preview.v svg {width:102px;height:100px}
+.vale :is(.dex-card,.decor-card,.goods-card,.cafe-card,.v-barn) button {min-height:42px; padding:7px 9px; font-size:13px;white-space:normal}
+.vale :is(.goods-card,.dex-card,.decor-card,.cafe-card) button:disabled {background:#e5ebdf;opacity:1;color:#68715f}
+.vale :is(.goods-card.empty,.cafe-card.off) {opacity:1;background:#f6f5e9}
+.vale .g-emoji {background:radial-gradient(circle at 30% 26%,#fff6cd,#f5d896);box-shadow:inset 0 -3px 0 #eed08d,0 2px 3px #4d3b1814;border-radius:50%}
+.vale .cafe-card:not(.off) {background:linear-gradient(145deg,#fffcf0,#faefd7);border-color:#e8d3a8}
+.vale .cafe-card small {color:#5a6752}
+.vale .play-grid .panel-head {gap:5px;flex-wrap:wrap}
+.vale .play-grid .panel-head .muted {font-size:12px}
+.vale .mem {min-width:0;background:radial-gradient(circle at 40% 30%,#468469,#184b3d);border:2px solid #fcfff3;box-shadow:inset 0 0 0 3px #315847,inset 0 0 0 4px #c1c789,0 3px #a8b69a;line-height:1}
+.vale .mem.open {background:linear-gradient(#fff,#f8f9e2);box-shadow:0 2px #dadbba;border-color:#e6deae}
+.vale .mem.done {background:#e3f4d8;border-color:#85b18c}
+.vale .mem-board {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vale .fq:not(.wrong):not(.right) {background:#fffefa;border:1px solid #e3e6d4;box-shadow:0 2px 0 #dfe3d5}
+.vale .mailbox {background:linear-gradient(155deg,#fffef8,#fffaec);border-color:#e5ddc9}
+.vale .mail {background:linear-gradient(160deg,#fffef4,#faf2e1);box-shadow:0 3px #f1e6ce}
+.vale .mail.new {border-color:#d88995;box-shadow:0 2px #f1caca}
+.vale .diary article {background:repeating-linear-gradient(transparent 0 23px,#7866380d 23px 24px),#fffcf0;border-left:4px solid #d0b789;box-shadow:0 3px 4px #332a160c;line-height:24px}
+.vale .al-card {box-shadow:0 2px 0 #52422526,0 9px 22px #332a1626}
+.vale .album-grid {gap:20px;padding:14px 8px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ body:not(.reduce-motion) .vale :is(.decor-card,.dex-card,.mail,.vale-pal,.mem:not(:disabled)):hover {transform:translateY(-2px);box-shadow:0 4px 0 #34442318,0 7px 18px #2b382219}
+}
+@media(max-width:580px){
+ .vale .dex-grid,.vale .decor-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .vale .dex-card,.vale .decor-card {padding:8px;border-radius:14px}
+ .vale .dex-card .primary-btn,.vale .decor-card button {font-size:12px;padding:5px 3px}
+ .vale .play-grid .panel {padding:13px;min-width:0}
+ .vale .play-grid {grid-template-columns:minmax(0,1fr)}
+ .vale .goods-card {gap:6px}
+ .vale .fq-q {grid-template-columns:72px minmax(0,1fr)}
+ .vale .fq-q svg {width:72px;height:72px}
+ .vale .v-care {padding:12px}
+}
+
+/* Bring props out from behind companions while placing furniture. */
+.vale .vale-moving .vdecor {z-index:121;filter:drop-shadow(0 0 4px #fffbc2)}
+.vale .vale-moving .vdecor.dragging {z-index:126}
+.vale .vale-moving :is(.vanimal,.vwild,.v-treasure) {opacity:.17;pointer-events:none}
+.vale [data-props-toggle][aria-pressed=true] {background:#214d38;color:#fff5d9}
+@media(max-width:760px){
+ .vale .v-foot-btns.vale-with-props {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.vale .section-lead {margin-bottom:12px}
+.vale .mem:not(.open):not(.done) {font-size:0}
+.vale .mem:not(.open):not(.done):before {content:'';display:block;width:49%;aspect-ratio:1;transform:rotate(-12deg);background:
+ radial-gradient(ellipse 25% 21% at 50% 70%,#ffeeaf 95%,transparent),
+ radial-gradient(ellipse 11% 15% at 15% 44%,#ffeeaf 95%,transparent),
+ radial-gradient(ellipse 11% 15% at 85% 44%,#ffeeaf 95%,transparent),
+ radial-gradient(ellipse 11% 15% at 36% 24%,#ffeeaf 95%,transparent),
+ radial-gradient(ellipse 11% 15% at 64% 24%,#ffeeaf 95%,transparent)}
+/* The global press transform would drop each scene button's anchor on pointerdown. */
+.vale .vanimal:active,.vale .vwild:active {transform:translate(-50%,-92%) scale(.97)}
+.vale .v-treasure:active {transform:translate(-50%,-50%) scale(1.08)}

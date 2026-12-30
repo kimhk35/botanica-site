@@ -1,0 +1,121 @@
+/* Field and its six destinations */
+#view:has(.fd-tabs) { padding-top:18px; }
+#view:has(.fd-tabs) .page-heading { align-items:center; margin-bottom:12px; }
+#view:has(.fd-tabs) .page-heading .eyebrow { color:#44694f; font-size:11px; }
+#view:has(.fd-tabs) .page-title { font-size:30px; margin:4px 0; }
+#view:has(.fd-tabs) .page-desc { color:#526554; margin-top:0; font-size:14px; max-width:none; }
+#view:has(.fd-tabs) .page-aside { display:none; }
+#view .fd-tabs {
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px;
+  border:1px solid #d5decd; border-radius:16px; padding:5px; background:#eaeee1;
+  margin:10px 0; overflow:visible; scroll-margin:88px;
+}
+#view .fd-tabs .tab {
+  color:#41604e; font-size:14px; line-height:1.25; padding:6px 2px; min-height:41px;
+  text-wrap:balance; white-space:normal; border:0; border-radius:11px; font-weight:750;
+}
+#view .fd-tabs .tab:hover { background:#fafcf6; }
+#view .fd-tabs .tab.active { background:linear-gradient(#295f48,#154635); color:#fff5d3; box-shadow:0 2px 2px #0a312345,inset 0 1px #56825d; }
+.fd-tabs .fd-badge { margin-left:4px; background:#c34725; }
+#view .fd-todos { margin:10px 0; padding:7px 12px; gap:8px; background:#fffdf5; border-color:#dfdfd2; }
+#view .fd-todo { min-height:35px; }
+.fld-stage { position:relative; isolation:isolate; }
+.fld-tools {
+  position:absolute; z-index:3; top:12px; inset-inline:12px; display:flex; justify-content:space-between;
+  align-items:center; pointer-events:none; color:#fff6d5; font-size:14px;
+}
+.fld-tools>div,.fld-tools>button { background:#123628eb; padding:6px 15px; border-radius:99px; border:1px solid #fffff35e; box-shadow:0 3px 8px #1d331835; }
+.fld-tools>button { pointer-events:auto; color:#2c4235; background:#fff8dd; border:1px solid #e0bc74; min-height:40px; font-weight:750; }
+.fld-tools>button[aria-pressed=true] { background:#174334; color:#fff5d0; }
+.fd-frame.fld-screen {
+  border:1px solid #9eae7e; border-radius:22px; box-shadow:0 3px 0 #c6bc9d,0 10px 28px #254b2717;
+  overflow-x:auto; overscroll-behavior-x:contain; scrollbar-color:#789864 #eff0d8; scrollbar-width:thin;
+}
+.fd-frame.fld-screen svg { max-width:none; width:100%; }
+.fd-frame .fld-valley {
+  background: url('./valley.webp') center / 100% 100% no-repeat, linear-gradient(#b3d9e8,#f9e2bd 20%,#a0c264 23%,#bad274 52%,#819d47);
+}
+.fd-frame.fld-screen.fld-zoomed .fld-valley { width:max(153%,760px); }
+.fld-screen.fld-rain .fld-valley { background-blend-mode:multiply; }
+.fld-screen.fld-rain:after {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:repeating-linear-gradient(110deg,transparent 0 22px,#ffffff40 22px 23px,transparent 23px 50px);
+  background-size:105px 52px; animation:fldDrizzle .75s linear infinite;
+}
+@keyframes fldDrizzle { to { background-position:-32px 104px; } }
+.fld-bed,.fld-barn { transition:transform .2s,filter .15s; outline:none; }
+.fld-bed .fld-rim { stroke:transparent; stroke-width:4; }
+.fld-bed:focus-visible .fld-rim,.fld-bed.fld-selected .fld-rim { stroke:#fff4a9; }
+.fld-barn:focus-visible { filter:drop-shadow(0 0 6px #fff); }
+@media (hover:hover){
+ .fld-screen .fld-bed:hover,.fld-screen .fld-barn:hover { transform:translateY(-4px); filter:brightness(1.08) drop-shadow(0 5px 4px #3d301c40); }
+ .fld-bed:hover .fld-rim { stroke:#fffbd5; }
+}
+.fld-bed:active { transform:translateY(3px); }
+.fld-rack { display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:15px; }
+.fld-dials { display:grid; grid-template-columns:32px 1fr; gap:8px; align-items:center; padding:8px; border:1px solid #dbe5d3; border-radius:15px; background:#ebf2e6; color:#36533c; }
+.fld-dials.paddy { background:#e1efee; border-color:#cbdfde; color:#22676d; }
+.fld-dials>b { text-align:center; }
+.fld-dials>div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(90px,100%),1fr)); gap:7px; }
+.fld-dials button {
+  position:relative; min-width:0; background:#fffef9; color:#183e2d; border:1px solid #cad5c4;
+  border-radius:10px; padding:5px 4px; box-shadow:0 2px #274f2720; overflow:hidden;
+}
+.fld-dials button.ripe { background:#fff0c3; border-color:#d7b461; }
+.fld-dials button:hover { border-color:#609a5a; }
+.fld-dials button span,.fld-dials button b { display:block; font-size:13px; }
+.fld-dials button span { color:#526858; font-size:12px; }
+.fld-dials i { position:absolute; bottom:0; left:0; width:var(--level); height:3px; background:#608b49; }
+.fd-jobs { justify-content:center; padding-top:8px; }
+.fd-panel { background:#fffef9; border-color:#dbdecd; box-shadow:0 3px 0 #dce0cf,0 14px 28px #34402209; scroll-margin-top:92px; }
+.fd-panel .fd-empty,.fd-panel .fd-book-h small { color:#516552; }
+.fd-panel [hidden] { display:none !important; }
+.fld-filter { display:flex; gap:7px; align-items:center; flex-wrap:wrap; margin:14px 0; }
+.fld-filter-button { padding:8px 13px; min-height:40px; font-size:13px; font-weight:700; color:#436048; background:#fafbf6; border:1px solid #cbd8c7; border-radius:12px; }
+.fld-filter-button[aria-pressed=true] { color:#fffae8; background:#204e3e; border-color:#204e3e; }
+.fld-filter span { font-size:13px; color:#496551; }
+.fd-seed,.fd-bag,.fd-machine,.lb-card,.fd-book.on,.pt-friend,.ex-stats>div {
+  background:linear-gradient(157deg,#fffdf6,#f1f5e9); border-color:#d9dfc9; box-shadow:0 3px 0 #36432912,inset 0 1px #fff;
+}
+.fd-panel :is(.fd-bag,.fd-seed,.fd-book.on,.lb-card) .fd-ico,.fd-machine svg,.pt-scene .pt-ship { filter:drop-shadow(0 6px 3px #76543133); }
+.fd-panel .fd-seed.best { background:linear-gradient(151deg,#fffdf1,#fff0be); }
+.fd-panel .fd-book.on { border:1px solid #b6cca2; }
+.fd-panel .fd-machine.own:not(.broken):not(.gold) { background:linear-gradient(#fcfff6,#deeed3); }
+.fd-panel .fd-seed,.fd-panel .fd-bag { min-width:0; gap:4px; }
+.fd-seed button,.fd-bag button,.fd-machine button,.fd-acts button { min-height:42px; }
+.fd-panel .fd-seed button[data-action=field-seed],.fd-panel .fd-bag button:first-of-type {
+  background:#23583e; color:#fff; border-color:#204b35; box-shadow:0 2px 0 #123022;
+}
+.fd-panel .fd-seed small,.fd-panel .fd-bag small,.fd-panel .fd-book.on small { color:#445f48; }
+.fld-meter { width:92%; accent-color:#45865a; }
+#fd-port .pt-scene-btn,.pt-scene-btn { box-shadow:0 4px 0 #1d686529,0 9px 20px #1e364217; }
+#fd-export .ex-board { box-shadow:inset 0 3px 10px #663b217a,0 4px 0 #593e2b; }
+.fd-modal .fd-pick button { background:linear-gradient(#fffef8,#f0f5e8); box-shadow:0 3px 0 #d2ddcc; }
+.fd-modal .fd-pick button:not(:disabled):hover { border-color:#537a40; }
+@media (max-width:760px) {
+  #view:has(.fd-tabs) { padding-top:12px; }
+  #view:has(.fd-tabs) .eyebrow { display:none; }
+  #view:has(.fd-tabs) .page-title { font-size:25px; }
+  #view:has(.fd-tabs) .page-desc { font-size:13px; }
+  #view .fd-tabs { grid-template-columns:repeat(3,minmax(0,1fr)); padding:4px; gap:3px; }
+  #view .fd-tabs .tab { min-height:40px; font-size:13px; }
+  #view .fd-todos { gap:5px; padding:7px 9px; font-size:13px; }
+  #view .fd-todo { font-size:12px; padding-inline:8px; }
+  .fld-tools { top:6px; inset-inline:6px; font-size:12px; }
+  .fld-tools>div,.fld-tools>button { padding:5px 10px; }
+  .fld-tools>button { min-height:36px; }
+  .fld-rack { grid-template-columns:minmax(0,1fr); gap:7px; }
+  .fld-dials { padding:6px; }
+  .fld-dials>div { grid-template-columns:repeat(auto-fit,minmax(min(75px,100%),1fr)); }
+  .fd-jobs { justify-content:flex-start; gap:6px; }
+  .fd-jobs button { font-size:13px; padding-inline:8px; }
+  .fd-panel { padding:12px; }
+  .fd-panel .fd-seeds,.fd-panel .fd-machines,.fd-panel .fd-store { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fd-panel .fd-seed button,.fd-panel .fd-bag button,.fd-panel .fd-machine button { padding-inline:3px; font-size:13px; }
+  .fd-panel .fd-machine { padding:7px; min-width:0; }
+  .fd-panel .fd-seed,.fd-panel .fd-bag { padding:8px; font-size:13px; }
+  .fld-filter { gap:5px; }
+  .fld-filter-button { font-size:12px; padding:7px; }
+}
+@media (prefers-reduced-motion:reduce) { .fld-screen.fld-rain:after { animation:none; } }
+.reduce-motion .fld-screen.fld-rain:after { animation:none; }

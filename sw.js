@@ -1,5 +1,5 @@
 // BOTANICA web release. Validate the HTML before replacing a complete offline copy.
-const CACHE = 'botanica-2.12.0-web1';
+const CACHE = 'botanica-2.13.0-web1';
 const PRE = [
   "index.html",
   "manifest.webmanifest",
@@ -32,15 +32,27 @@ const PRE = [
   "sfx/stage.mp3",
   "sfx/unlock.mp3",
   "sfx/water.mp3",
-  "canopy/catalog.css?v=212",
-  "canopy/catalog.js?v=212",
+  "canopy/catalog.css?v=213",
+  "canopy/catalog.js?v=213",
   "canopy/conservatory.webp",
-  "canopy/entry.css?v=212",
-  "canopy/entry.js?v=212",
-  "canopy/greenhouse.css?v=212",
-  "canopy/greenhouse.js?v=212",
-  "canopy/look.js?v=212",
-  "canopy/mobile.css?v=212",
+  "canopy/entry.css?v=213",
+  "canopy/entry.js?v=213",
+  "canopy/farm.css?v=213",
+  "canopy/farm.js?v=213",
+  "canopy/field.css?v=213",
+  "canopy/field.js?v=213",
+  "canopy/greenhouse.css?v=213",
+  "canopy/greenhouse.js?v=213",
+  "canopy/look.js?v=213",
+  "canopy/mobile.css?v=213",
+  "canopy/pasture.webp",
+  "canopy/trail.css?v=213",
+  "canopy/trail.js?v=213",
+  "canopy/valley.webp",
+  "canopy/village.css?v=213",
+  "canopy/village.js?v=213",
+  "canopy/water.css?v=213",
+  "canopy/water.js?v=213",
   "canopy/window.webp",
   "merchants/harbor.webp",
   "merchants/in-happy.webp",
@@ -77,7 +89,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   const cache = await caches.open(CACHE);
   await cache.addAll(PRE.map(path => new Request(path, {cache:'reload'})));
   const html = await cache.match(page);
-  if (!html || !(await html.text()).includes('canopy/entry.js?v=212')) {
+  if (!html || !(await html.text()).includes('canopy/entry.js?v=213')) {
     throw Error('Web release not yet available');
   }
   await self.skipWaiting();
@@ -103,7 +115,7 @@ self.addEventListener('fetch', e => {
         if (response.ok) {
           const copy = response.clone();
           // During a rolling deployment keep the HTML in sync with the installed bundle.
-          if (!game || (await response.clone().text()).includes('canopy/entry.js?v=212')) {
+          if (!game || (await response.clone().text()).includes('canopy/entry.js?v=213')) {
             await cache.put(key,copy).catch(()=>{});
           }
         } else if (response.status >= 500) {

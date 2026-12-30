@@ -1,0 +1,27 @@
+#view:has(#farmFrame) {padding-top:20px}
+#view:has(#farmFrame) .page-heading{align-items:center;margin:0 0 13px}
+#view:has(#farmFrame) .page-title{font-size:30px;margin-top:6px}
+#view:has(#farmFrame) .page-desc{font-size:14px;color:#4f6453;margin-top:5px}
+#view:has(#farmFrame) .page-aside{display:flex;gap:8px}
+#farmFrame{border-radius:22px;border:1px solid #c4caae;box-shadow:0 3px 0 #baba99,0 10px 24px #123a251a;overflow-x:auto;overscroll-behavior-x:contain}
+#farmFrame .farm-svg{width:100%;min-width:0;height:auto}
+#farmFrame.estate-wide .farm-svg{width:max(145%,860px)}
+.estate-hit{outline:none;cursor:pointer;transition:filter .16s,transform .16s}
+.estate-hit:focus-visible{filter:drop-shadow(0 0 6px white) brightness(1.18)}
+.estate-zoom{border-radius:11px;background:#fffdf4;border:1px solid #b4c4b4;color:#224e3b;padding:8px 14px;font-size:14px;font-weight:750;white-space:nowrap}
+.estate-zoom[aria-pressed=true]{background:#f8e9bf}
+.estate-cards{margin-top:17px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.estate-cards button{position:relative;padding:14px 12px;background:linear-gradient(160deg,#fffcf4,#f3f8ef);text-align:left;border:1px solid #d4dfce;box-shadow:0 3px 0 #dce3d4;border-radius:14px;color:#1a4a37}
+.estate-cards span{display:block;color:#526855;font-size:13px}
+.estate-cards i{position:absolute;right:11px;top:11px;font-style:normal;font-weight:700}
+@media(hover:hover){.estate-hit:hover{filter:brightness(1.12) drop-shadow(0 5px 5px #17391c44)}.estate-cards button:hover{border-color:#52805a}}
+@media(max-width:760px){
+ #view:has(#farmFrame) .page-heading{flex-wrap:wrap;gap:9px}
+ #view:has(#farmFrame) .eyebrow{display:none}
+ #view:has(#farmFrame) .page-title{font-size:25px}
+ #view:has(#farmFrame) .page-aside{width:100%}
+ #view:has(#farmFrame) .page-aside button{flex:1;min-height:43px}
+ #view:has(#farmFrame) .farm-chips span{font-size:12px;padding:4px 6px}
+ .estate-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .estate-cards button{padding:10px}
+}
