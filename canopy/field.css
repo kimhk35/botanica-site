@@ -33,7 +33,7 @@
 }
 .fd-frame.fld-screen svg { max-width:none; width:100%; }
 .fd-frame .fld-valley {
-  background: url('./valley.webp') center / 100% 100% no-repeat, linear-gradient(#b3d9e8,#f9e2bd 20%,#a0c264 23%,#bad274 52%,#819d47);
+  background: url('./meadow14.webp') center / 100% 100% no-repeat, linear-gradient(#b3d9e8,#f9e2bd 20%,#a0c264 23%,#bad274 52%,#819d47);
 }
 .fd-frame.fld-screen.fld-zoomed .fld-valley { width:max(153%,760px); }
 .fld-screen.fld-rain .fld-valley { background-blend-mode:multiply; }

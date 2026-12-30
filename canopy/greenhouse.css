@@ -28,7 +28,7 @@ html{scroll-behavior:auto}
 .bench-main,.bench-side,.bench-side>.panel{min-width:0}
 .bench-main .garden-panel{padding:12px;border-radius:20px;box-shadow:0 4px 0 #2037260b,0 15px 36px #1e392414}
 .bench-main .gw{background:#194738;min-height:132px;height:clamp(136px,14.5vw,206px);margin:0 0 9px;border-radius:13px;box-shadow:inset 0 -5px 4px #45261140}
-.garden-panel .gw .gw-sky{background:url(window.webp) center 52%/cover no-repeat}
+.garden-panel .gw .gw-sky{background:url(glasshouse.webp) center 52%/cover no-repeat}
 .gw .gw-sky .gw-sun,.gw .gw-sky .gw-cloud,.gw .gw-sky .gw-hill{display:none}
 .gw.se-summer .gw-sky{filter:saturate(1.15)}
 .gw.se-autumn .gw-sky{filter:sepia(.29) saturate(1.26) hue-rotate(-13deg)}
@@ -152,7 +152,7 @@ body:has(#modalRoot.open) #tutorial{display:none}
 .glass-observe .garden-stroke{width:18px;height:18px}
 .glass-observe:hover{background:#fff}
 #modalRoot .modal-wrap.observe-modal{width:min(790px,94vw);max-height:94dvh;padding:0;background:#fcfaef;border:1px solid #f4e2b4}
-.observatory{position:relative;isolation:isolate;overflow:hidden;height:clamp(240px,48vh,460px);background:#a2c089 url(window.webp) 54% 50%/cover;display:flex;align-items:center;justify-content:center}
+.observatory{position:relative;isolation:isolate;overflow:hidden;height:clamp(240px,48vh,460px);background:#a2c089 url(glasshouse.webp) 54% 50%/cover;display:flex;align-items:center;justify-content:center}
 .observatory:before{position:absolute;inset:0;z-index:-1;content:'';background:linear-gradient(180deg,#001f1fa6,transparent 26%),radial-gradient(ellipse at 50% 60%,#ffface80,transparent 56%);backdrop-filter:blur(1.6px)}
 .observatory:after{content:'';position:absolute;z-index:-1;bottom:-3px;width:100%;height:17%;background:linear-gradient(0deg,#56311b 0%,#9b5f36 20%,#6f3b22 23%,transparent 25%),repeating-linear-gradient(2deg,#9b5a2d2e 0 1px,transparent 1px 5px),linear-gradient(90deg,#ad6334,#f8ce83 42%,#d68f48);box-shadow:inset 0 4px 0 #ffe0a6a8,0 -3px 12px #4d381c2b}
 .observe-title{display:flex;justify-content:space-between;align-items:center;position:absolute;top:0;left:0;right:0;z-index:3;color:#fff8de;font-size:15px;font-weight:700;padding:12px 20px;text-shadow:0 1px 4px #072020}

@@ -11,7 +11,7 @@ body:has(.modal-root.open){overflow:hidden}
   padding:clamp(32px,6vh,100px) 0; align-items:center;
 }
 .leaf-scene,.path-screen:before{position:absolute;inset:0;z-index:-1;overflow:hidden;
- background:linear-gradient(90deg,rgba(2,30,25,.59),rgba(2,32,22,.28) 33%,transparent 62%),url(conservatory.webp) 58% center/cover no-repeat}
+ background:linear-gradient(90deg,rgba(2,30,25,.59),rgba(2,32,22,.28) 33%,transparent 62%),url(house14.webp) 58% center/cover no-repeat}
 .leaf-scene .ts-mote{width:4px;height:4px;animation-duration:8.4s}
 .leaf-home{
   width:min(425px,41vw);margin-left:clamp(42px,8vw,180px);position:relative;text-align:center;
@@ -67,7 +67,7 @@ body:has(.modal-root.open){overflow:hidden}
 .leaf-foot svg{width:18px}
 .leaf-foot a:hover,.leaf-tools button:hover,.leaf-foot button:hover{text-decoration:underline;text-underline-offset:4px}
 .path-screen.title-screen{padding:40px 16px;justify-content:center}
-.title-modal .path-screen:before{content:'';background-image:linear-gradient(#062a21ad,#042e26db),url(conservatory.webp)}
+.title-modal .path-screen:before{content:'';background-image:linear-gradient(#062a21ad,#042e26db),url(house14.webp)}
 .title-modal .path-screen .ts-main{padding:24px min(4vw,45px);width:min(920px,100%);background:#10342edb;border-radius:26px;backdrop-filter:blur(12px);border:1px solid #f5db9466;text-align:center}
 .title-modal .path-screen .ts-logo{font-size:clamp(25px,3vw,41px);letter-spacing:.09em}
 .path-screen .ts-tag{color:#ffffe6}
@@ -88,7 +88,7 @@ body:has(.modal-root.open){overflow:hidden}
 }
 @media(max-width:740px),(max-aspect-ratio: 4/5){
  .leaf-cover{align-items:flex-end;justify-content:center;padding:0 max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));min-height:100%}
- .leaf-scene{background:linear-gradient(to top,#082e28 5%,#082e28 39%,#082e2899 51%,transparent 72%),url(conservatory.webp) 87% top/auto 61% no-repeat,#082e28}
+ .leaf-scene{background:linear-gradient(to top,#082e28 5%,#082e28 39%,#082e2899 51%,transparent 72%),url(house14.webp) 87% top/auto 61% no-repeat,#082e28}
  .leaf-home{margin:clamp(142px,28svh,430px) auto 0;width:min(426px,100%)}
  .leaf-brand h1{font-size:clamp(36px,11.8vw,60px)}
  .leaf-brand p{font-size:clamp(13px,3.6vw,17px);margin-top:7px;letter-spacing:.01em}

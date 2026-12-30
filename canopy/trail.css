@@ -44,7 +44,7 @@
 .trail-stock input{width:19px;height:19px;accent-color:#1c513b}
 .trail-stock span{font-size:13px;color:#5e674e}
 .trail-keepsake{border:1px solid #ece3ce;background:#fffef8;padding:7px 7px 13px;text-align:center;box-shadow:0 4px 14px #61480b16;margin:8px 0 18px;transform:rotate(-1deg);border-radius:8px}
-.trail-meadow{position:relative;display:flex;align-items:end;justify-content:center;aspect-ratio:2.2;margin:0 0 10px;border-radius:5px;background:#99ba69 url('./pasture.webp') center 61%/cover}
+.trail-meadow{position:relative;display:flex;align-items:end;justify-content:center;aspect-ratio:2.2;margin:0 0 10px;border-radius:5px;background:#99ba69 url('./orchard14.webp') center 61%/cover}
 .trail-meadow span{position:absolute;top:8px;left:8px;padding:4px 10px;background:#133a31e0;color:#fff5cd;border-radius:8px;font-size:12px;font-weight:700}
 .trail-meadow div{display:flex;align-items:end;justify-content:center;width:98%;height:80%;padding-bottom:4%}
 .trail-meadow div svg{min-width:0;width:31%;height:auto;max-height:100%;filter:drop-shadow(0 5px 2px #46371355)}

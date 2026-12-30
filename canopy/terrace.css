@@ -1,0 +1,144 @@
+/* The bench is one continuous greenhouse scene. All original plot controls stay live. */
+.bench-main .garden-panel.tr-panel{background:var(--panel-bg,#fff);padding:8px;container-type:inline-size}
+.tr-panel .glass-bar.tr-journal{margin:0 0 8px}
+.tr-stage{position:relative;isolation:isolate;border-radius:15px;overflow:hidden;background:#618565;box-shadow:inset 0 0 0 2px #65442530;--wood:#814625}
+.tr-depth,.tr-flecks{position:absolute;inset:0;pointer-events:none;z-index:-2}
+.tr-depth{background:repeating-linear-gradient(0deg,#35180545 0 1px,#f8dd9530 2px 3px,transparent 3px 45px),repeating-linear-gradient(92deg,#733f2330 0 2px,transparent 2px 33px),linear-gradient(95deg,#55341c,#cf9a61 39%,#a77542 76%,#673516)}
+.tr-depth:before{content:"";position:absolute;inset:0 0 auto;height:max(570px,80cqw);background:url('./glasshouse.webp') center top / cover no-repeat;mask-image:linear-gradient(black 79%,transparent)}
+.tr-flecks{z-index:-1;background:linear-gradient(90deg,#112d2155,transparent 15%,transparent 80%,#112d2169),linear-gradient(180deg,#0b392228,transparent 25%,#122d1617 60%,#182a0b4f)}
+.tr-rain .tr-depth{filter:saturate(.75) hue-rotate(14deg) brightness(.78)}
+.tr-sun .tr-flecks:after{position:absolute;inset:0;content:'';background:linear-gradient(119deg,transparent 23%,#fffad620 24%,#fffad643 32%,transparent 33%,transparent 41%,#fff6ab33 42%,#fffdd625 46%,transparent 47%);pointer-events:none}
+.tr-autumn .tr-depth{filter:sepia(.22) saturate(1.18) hue-rotate(-11deg)}
+.tr-winter .tr-depth{filter:saturate(.62) brightness(1.16)}
+.theme-dark .tr-flecks{background:linear-gradient(#071a3a52,#09223eae),radial-gradient(ellipse at top left,#abceff70,transparent 50%)}
+.tr-stage:not([data-theme=classic]) .tr-depth:after{content:'';position:absolute;inset:0;background:var(--plot-bg);opacity:.26}
+.bench-main .tr-stage .gw{background:transparent;min-height:114px;height:clamp(120px,24cqw,185px);border-radius:0;box-shadow:none;margin:0}
+.tr-panel .tr-stage .gw .gw-sky{background:none}
+.tr-panel .tr-stage .gw-frame{background:linear-gradient(120deg,#06271fcc 0,#103c31a6 28%,transparent 58%);box-shadow:none;mask-image:linear-gradient(black 69%,transparent)}
+.tr-stage .glass-caption{top:14%;bottom:auto;left:4%;display:flex;flex-direction:column;align-items:start;gap:4px;pointer-events:auto}
+.tr-stage .glass-caption h2{margin:0;font-size:clamp(21px,4.8cqw,34px);text-shadow:0 1px 3px #0c2a17,0 2px 6px #00120b;line-height:1.2;display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:1;max-width:100%}
+.tr-stage .glass-caption button,.tr-stage .glass-observe,.tr-stage .glass-forecast{font-size:13px;box-shadow:0 2px 1px #142c1e3b,0 6px 10px #08251531;min-height:38px;line-height:1.2}
+.tr-stage .glass-forecast{top:calc(14% + 45px);bottom:auto}
+.tr-stage .glass-observe{top:14%}
+.tr-stage .glass-caption button{background:#15382ce6;color:#fff3c9;border:1px solid #fff9c180;padding:6px 11px;font-weight:800;line-height:1;border-radius:24px;display:flex;align-items:center;gap:6px;margin-top:3px}
+.tr-icon{width:19px;height:19px;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:2;fill:none;flex-shrink:0}
+.tr-stage .glass-caption button:hover,.tr-stage .glass-caption button[aria-pressed=true]{background:#fff8dc;color:#164834}
+.tr-stage .garden-grid{position:relative;display:flex;flex-direction:column;gap:8px;padding:0 1.5% 16px;--height:clamp(118px,21cqw,176px);--ledge:60px}
+.tr-stage.tr-zoom .garden-grid{--height:clamp(172px,31cqw,248px)}
+.tr-row{position:relative;display:grid;isolation:isolate;grid-template-columns:repeat(var(--tr-count),minmax(0,1fr));padding:0 3%;height:calc(var(--height) + var(--ledge));background:radial-gradient(ellipse at 50% 56%,#fffbd073,transparent 68%)}
+.tr-row:before,.tr-row:after{content:'';z-index:-2;pointer-events:none;position:absolute;inset:-14px auto 9px 2.2%;width:2.2%;background:linear-gradient(90deg,#301c13,#97653b 20%,#b98250 55%,#71381c 65%,#402717);border-radius:4px;box-shadow:3px 2px 4px #34271066}
+.tr-row:after{left:auto;right:2.2%;transform:scaleX(-1)}
+.tr-row:first-child:before,.tr-row:first-child:after{top:calc(var(--height) - 20px)}
+.tr-plank{position:absolute;z-index:-1;bottom:-5px;width:100%;height:calc(var(--ledge) * 1.68);filter:drop-shadow(0 6px 3px #25160e8a);pointer-events:none}
+.tr-panel .tr-row .plot,.tr-panel .tr-row .plot:is(:hover,:active,.ready){display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0;min-height:0;background:transparent;overflow:visible;border:0;box-shadow:none;gap:0;border-radius:14px;isolation:isolate;position:relative;transition:none;transform:none;color:#ffecc0}
+.tr-panel .tr-row .plot:before{content:'';position:absolute;inset:auto 11% calc(var(--ledge) - 3px);height:16px;background:radial-gradient(ellipse at center,#38200b95,transparent 70%);transform:skew(-39deg);z-index:-1}
+.tr-panel .tr-row .plot:after{content:'';z-index:-1;position:absolute;bottom:7px;left:5%;height:calc(var(--ledge) - 12px);width:90%;box-shadow:0 2px 1px #41230f86,inset 0 1px #ffeaaf4a;background:linear-gradient(#315440,#123f36 70%,#0e352d);border-radius:8px;border:1px solid #f7d494}
+.tr-panel .tr-row .plot.ready:after{background:linear-gradient(#ffe288,#ffd36e);border-color:#ffefa8}
+.tr-panel .tr-row .plot:is(:hover,:focus-visible):after{background:linear-gradient(#476c4f,#15574a);outline:2px solid #fff6bf;outline-offset:1px}
+.tr-panel .tr-row .plot::selection{background:transparent}
+.tr-row .plot:focus-visible{outline:3px solid #fff4a6;outline-offset:-1px}
+.tr-panel .tr-row .plot .plant-art,.tr-row .tr-pot{position:absolute;bottom:var(--ledge);margin:0;width:115%;height:var(--height);display:flex;align-items:flex-end;justify-content:center;pointer-events:none;filter:drop-shadow(2px 4px 2px #3b271942) drop-shadow(0 -1px 2px #fffce283)}
+.tr-panel .tr-row .plot .plant-art>svg,.tr-row .tr-pot>svg{display:block;width:100%;max-width:none;height:auto;max-height:100%;overflow:visible}
+.tr-panel .tr-row .plot:is(:hover,:focus-visible) :is(.plant-art,.tr-pot){filter:drop-shadow(0 0 6px #fff3bceb) drop-shadow(0 0 3px #fff9e0f0)}
+.tr-panel .tr-row .plot .plot-number{left:7%;top:5%;z-index:2;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font:700 12px/1 Georgia,serif;color:#fff6d8;background:#194534c7;border:1px solid #ffebb690;box-shadow:0 1px 3px #20291938}
+.tr-panel .tr-row .plot-name,.tr-panel .tr-row .plot-empty small{color:#fff9e9;max-width:84%;margin:0;font-size:14px;line-height:1.25;font-weight:760;position:absolute;bottom:32px;white-space:nowrap}
+.tr-panel .tr-row .plot .plot-status{color:#d3ebda;font-size:12px;position:absolute;bottom:16px;line-height:1.2;white-space:nowrap}
+.tr-panel .tr-row .plot.ready:not(:hover,:focus-visible) :is(.plot-name,.plot-status){color:#573509}
+.tr-panel .tr-row .plot.ready:is(:hover,:focus-visible) :is(.plot-name,.plot-status){color:#fff5cd!important}
+.tr-panel .tr-row .plot .growth-track{position:absolute;bottom:12px;height:3px;width:67%;border-radius:4px;background:#3d7462;margin:0}
+.tr-panel .tr-row .plot .growth-track i{background:#cce78f}
+.tr-panel .tr-row .plot.ready .growth-track i{background:#c58028}
+.tr-panel .tr-row .plot-empty .empty-plus{position:absolute;bottom:calc(var(--ledge) + min(28%,6.2cqw));width:36px;height:36px;border-radius:50%;background:#fef6dce6;box-shadow:0 2px #8259207d,0 4px 12px #11301735;color:#18563c;border:1px solid #ffedbd;z-index:2;display:grid;place-items:center}
+.tr-row .empty-plus .tr-icon{width:24px;height:24px}
+.tr-panel .tr-row .plot-empty small{bottom:22px;color:#472711}
+.tr-panel .tr-row .plot-empty:after{background:linear-gradient(#ffe6af,#e7bd80);border:1px solid #fff1b7}
+.tr-panel .tr-row .plot-empty:is(:hover,:focus-visible) small{color:#fff8d7}
+.planting .tr-panel .tr-row .plot-empty{background:#fff0a02a!important}
+.planting .tr-panel .tr-row .plot-empty .empty-plus{background:#fff294;color:#174425;box-shadow:0 0 0 5px #ffee9596}
+.tr-panel .tr-row .plot .pot-flags,.tr-row .plot .pot-badge.ready{right:6%;top:6%;background:#fff6da;color:#6a4219;border-radius:12px;padding:2px 5px;box-shadow:0 1px 3px #36432045}
+.tr-row .plot .pot-badge.ready{background:#ffde86}
+.tr-panel .tr-row .plot .pot-flags{font-size:14px}
+.tr-panel .tr-row .pot-pest{left:5%;top:calc(5% + 25px);font-size:11px;padding:1px 3px}
+.tr-row .pot-visitor{bottom:var(--ledge);left:0;width:36%;height:auto}
+.tr-capacity{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 4%;background:#173b30e6;border-top:1px solid #fad8988c;color:#f9e6bc;font-size:13px;flex-wrap:wrap}
+.tr-capacity>span,.tr-open{display:flex;align-items:center;gap:6px;min-height:32px}
+.tr-open{background:#ffefbe;border:1px solid #e4d1a1;box-shadow:0 2px #977337;border-radius:10px;padding:6px 12px;color:#412f1c;font-size:13px;font-weight:800;min-height:38px}
+.tr-open b{font-weight:650;color:#7e4720}
+.tr-open:hover{background:#fff9de}
+.tr-can{width:32px;height:28px;vertical-align:middle}
+#view .bench-side .panel-head h3:has(.tr-can){display:flex;align-items:center;gap:2px;white-space:nowrap;font-size:16px}
+.tr-basket{display:block;margin:0 auto 6px;width:70px}
+.tr-panel .tr-row .plot .pot-bug{right:11%;top:23%}
+.tr-panel .tr-row .plot.ready .pot-badge{font-weight:800}
+.tr-panel .tr-row .plot.tut-target{outline:3px solid #ffd465;outline-offset:-2px}
+@container (max-width:480px){
+  .tr-panel .tr-journal{gap:4px}
+  .tr-stage .glass-caption{width:56%;top:10%;left:4%;gap:2px}
+  .tr-stage .glass-caption span{font-size:11px;letter-spacing:0}
+  .tr-stage .glass-caption h2{font-size:20px}
+  .tr-stage .glass-observe,.tr-stage .glass-forecast,.tr-stage .glass-caption button{font-size:12px;padding:5px 9px;min-height:36px}
+  .tr-stage .glass-observe{top:10%}
+  .tr-stage .glass-forecast{top:calc(10% + 43px)}
+  .tr-stage .garden-grid{--ledge:64px;--height:clamp(98px,30cqw,134px);gap:5px;padding-inline:.6%}
+  .tr-stage.tr-zoom .garden-grid{--height:clamp(142px,45cqw,206px)}
+  .tr-panel .tr-row .plot .plot-number{width:18px;height:18px;font-size:11px}
+  .tr-panel .tr-row .plot .plot-status{bottom:14px;font-size:11px}
+  .tr-row .tr-plank{bottom:-4px}
+  .tr-panel .tr-row .plot .growth-track{bottom:10px}
+  .tr-panel .tr-row .plot-name{font-size:12px;bottom:29px;white-space:normal;display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.15}
+  .tr-panel .tr-row .plot-empty small{font-size:12px;bottom:25px}
+  .tr-panel .tr-row .plot-empty .empty-plus{width:30px;height:30px;bottom:calc(var(--ledge) + 9.5cqw)}
+  .tr-panel .tr-row .plot .pot-flags{font-size:12px;padding:2px}
+  .tr-capacity{padding:8px 3%;font-size:12px}
+  .tr-open{font-size:12px;gap:3px;padding:6px}
+  .tr-open .tr-icon{width:16px}
+}
+@container (max-width:322px){
+  .tr-open .tr-icon,.tr-capacity span .tr-icon{display:none}
+  .tr-stage .glass-caption span{font-size:10px}
+}
+
+/* Pot care and the observation table share the same greenhouse lighting. */
+#modalRoot .observatory,.glass-pot .care-art{position:relative;isolation:isolate;overflow:hidden;background:#93ab82 url('./glasshouse.webp') center 47%/cover no-repeat}
+#modalRoot .observatory:before,.glass-pot .care-art:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#0e352c96,transparent 28%),radial-gradient(ellipse at 50% 70%,#fff7cb96,transparent 66%);backdrop-filter:blur(2.5px)}
+#modalRoot .observatory:after,.glass-pot .care-art:after{content:'';position:absolute;bottom:-3px;left:0;right:0;z-index:-1;background:linear-gradient(0deg,#643216 0%,#a9683b 15%,#6c3c21 17%,transparent 18%),repeating-linear-gradient(179deg,#63371920 0 1px,transparent 1px 5px),linear-gradient(96deg,#a6673c,#ffe29f,#b67540);height:23%;box-shadow:inset 0 3px 0 #f6dab0,inset 0 5px #b07843,0 -3px 7px #422a1b33}
+#modalRoot .observe-plant,#modalRoot .tr-grown{inset:8% 3% 11%;position:absolute;display:flex;justify-content:center;align-items:flex-end}
+#modalRoot .observe-plant svg,#modalRoot .tr-grown svg{height:auto;width:100%;max-height:100%;filter:drop-shadow(0 7px 4px #47271864)}
+#modalRoot .tr-compare .observe-plant{right:50%;left:6%;bottom:16%}
+#modalRoot .tr-grown{left:50%;right:6%;bottom:16%}
+#modalRoot .tr-note{position:absolute;bottom:12%;left:28%;transform:translateX(-50%);background:#254534de;color:#fff8ce;font-size:12px;line-height:1;padding:6px 10px;border-radius:22px;font-weight:720;white-space:nowrap}
+#modalRoot .tr-note-grown{left:72%}
+#modalRoot [data-tr-compare]{position:absolute;left:50%;transform:translateX(-50%)!important;bottom:5px;display:flex;align-items:center;gap:6px;background:#fffcdf;border:1px solid #e7c989;box-shadow:0 3px #754217,0 5px 14px #182a1330;color:#164832;border-radius:20px;font-size:13px;font-weight:760;padding:5px 13px;min-height:36px;white-space:nowrap}
+#modalRoot [data-tr-compare]:is(:hover,[aria-pressed=true]){background:#1e523d;color:#fff4cd}
+#modalRoot .tr-compare [data-turn]{width:36px;height:36px;left:1%}
+#modalRoot .tr-compare [data-turn="1"]{right:1%;left:auto}
+#modalRoot .tr-compare .tr-note{bottom:max(45px,12%)}
+#modalRoot .observatory.tr-compare:after{height:30%}
+#modalRoot .glass-pot .care-art{height:192px;border-radius:14px;box-shadow:0 3px 0 #835839}
+#modalRoot .glass-pot .care-art svg{display:block;width:100%;height:auto;max-height:95%;position:absolute;bottom:8%;filter:drop-shadow(0 4px 3px #34281758)}
+#modalRoot .glass-pot .care-hint{font-size:13px;line-height:1.45}
+#modalRoot .glass-pot .album-row figure{background:linear-gradient(150deg,#fff8db,#dbecc8 78%,#b77b43 79%,#965333);border:1px solid #e8d9bb}
+#modalRoot .glass-pot .album-row figcaption{color:#fff9e1;font-weight:700}
+#modalRoot .modal-seed-row .modal-seed{background:linear-gradient(98deg,#e5efdb,#fff9e9);border-color:#d0dbc4;box-shadow:0 2px #9aa9903d}
+#modalRoot .modal-seed-row .modal-seed:hover{box-shadow:0 2px #608245}
+#view .bench-side .seed{background:linear-gradient(180deg,#fffdf1,#ecf1d6 68px,#d6b786 69px,#ae8251 72px,#fff9e8 73px);border:1px solid #d6d6ba;box-shadow:0 3px #9e905453,inset 2px 2px #ffffec70;overflow:hidden}
+#view .bench-side .seed.buy{background:linear-gradient(#faf3da,#fff8e9);border-style:dashed}
+#view .bench-side .seed svg{height:62px;filter:drop-shadow(0 2px 2px #3e4e2a42)}
+#view .bench-side .seed b{color:#37492d;text-shadow:0 1px #fff;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+#view .bench-side .seed:hover,#view .bench-side .seed.on{border-color:#38804e;box-shadow:inset 0 0 0 2px #38804e,0 3px #21974940}
+#view .bench-side .seed.on{background:#dcf3d2}
+#view .bench-side .b-empty{background:linear-gradient(#fcf9f1,#f8ebd4);color:#6b4d32}
+@media(max-width:760px){
+  #modalRoot .glass-pot .care-art{height:clamp(105px,21dvh,162px)}
+  #modalRoot .glass-pot .care-modal{margin-top:8px;gap:10px}
+  #modalRoot .glass-pot .care-art svg{height:98%;width:auto;left:50%;transform:translateX(-50%);bottom:6%}
+  #modalRoot .glass-pot .care-list{gap:5px}
+  #modalRoot .tr-compare .observe-plant,#modalRoot .tr-compare .tr-grown{bottom:23%}
+  #modalRoot .tr-compare [data-turn]{top:27%;width:32px;height:32px}
+  #modalRoot .tr-compare .tr-note{bottom:47px;font-size:11px}
+  #modalRoot .observe-plant{bottom:15%}
+  #modalRoot .observatory:after{height:26%}
+  #modalRoot .observatory.tr-compare:after{height:35%}
+  #modalRoot .observe-title{font-size:13px}
+}
+

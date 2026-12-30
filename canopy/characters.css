@@ -1,0 +1,16 @@
+.cc-pet,.cc-face{display:block}
+.scene-line:has(.cc-face){align-items:center;gap:15px}
+.scene-line .scene-ava:has(.cc-face){background:linear-gradient(155deg,#fff5d9,#fff9eb22 44%,#476e5e73),url(./orchard14.webp) center 20%/cover;border:3px solid #fff9e5;outline:1px solid #d2b981;box-shadow:0 4px 0 #9d785933,0 8px 18px #7048251a}
+.scene-modal:has(.cc-face){background:linear-gradient(160deg,#fffdf8 50%,#ebf2e7)}
+.scene-modal .scene-bubble{background:#fffef9;border-color:#dcdfcf;box-shadow:0 5px 10px #74896d0e}
+.scene-modal .scene-bubble b{color:#3a6748}
+.scene-ava .cc-face,.mb-seat-face .cc-face,.req-ava .cc-face{filter:drop-shadow(1px 2px 2px #59351f22)}
+.cc-face.pt-face{background:linear-gradient(#d1ebe9,#fff5e0);border:3px solid #fff6d9;outline:1px solid #bd9057}
+.v-care .v-portrait:has(.cc-pet){background:radial-gradient(ellipse,#ffffcb8c,#e1c57d17 76%),url(./orchard14.webp) center 28%/cover}
+.v-care .v-portrait:has(.cc-pet):before{bottom:3%;width:62%;height:22%;background:radial-gradient(ellipse,#36201261,transparent 71%)}
+.bath-stage:has(.cc-pet){background:linear-gradient(#ffc56510,#c8f3f0a1 72%,#8fc6be87 73%),url(./orchard14.webp) 95% 34%/cover}
+.bath-stage .bath-animal{filter:drop-shadow(0 5px 3px #553f2022)}
+.bath-stage .bath-tub{border-radius:15% 15% 24% 24% / 18% 18% 60% 60%;border:3px solid #7a5033;background:linear-gradient(#ebbb72 2%,#8f553d 6%,transparent 8% 22%,#644839 23%,#be9472 24%,#775035 27%,transparent 29% 64%,#805a39 65%,#976e51 67%,#573832 70%,transparent 71%),repeating-linear-gradient(90deg,#cc8243 0 4%,#ebb762 8%,#dda062 12%,#744429 12.6% 13%);box-shadow:inset 0 -15px 15px #442a2057,0 9px 14px #34292238}
+.bath-stage .bath-tub:before{content:'';position:absolute;inset:-15% -3% auto;height:25%;border-radius:50%;background:radial-gradient(ellipse at 53% 74%,#d1ffff,#83cae3 72%);box-shadow:inset 0 2px 4px #4288a3;border:5px solid #ffdb96;outline:2px solid #805236}
+.bath-stage .bath-tub:after{content:'';position:absolute;height:43%;width:32%;left:9%;top:-24%;background:radial-gradient(ellipse 30% 38% at 20% 70%,#fff,#e2fafc 95%,transparent),radial-gradient(ellipse 40% 60% at 54% 65%,#fff,#dcf6fa 95%,transparent),radial-gradient(ellipse 25% 32% at 78% 78%,#fff,#efffff 95%,transparent);filter:drop-shadow(0 3px 1px #555f6930)}
+@media(width<440px){.scene-line:has(.cc-face){grid-template-columns:minmax(68px,25%) minmax(0,1fr);gap:9px}.scene-line .scene-ava:has(.cc-face){width:100%;height:auto;aspect-ratio:10/11}.scene-modal .scene-bubble{padding:10px 12px}.scene-modal .scene-bubble p{font-size:15px;overflow-wrap:anywhere}}

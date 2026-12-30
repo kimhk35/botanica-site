@@ -1,0 +1,75 @@
+/* Botanical press. All artwork comes from the garden's own specimen renderer. */
+#view .pr-open{display:flex;align-items:center;text-align:left;border:1px solid #bfab76;background:linear-gradient(92deg,#f1e7bd,#fff9e4 55%,#f5eac6);gap:10px;padding:4px 12px 4px 7px;margin:10px 0;width:100%;border-radius:15px;color:#234a38;box-shadow:inset 0 0 0 3px #fff7da,0 3px 7px #43341712}
+#view .pr-open:hover{border-color:#548869;background:#fff8d1}
+.pr-icon{width:50px;height:50px;flex-shrink:0;border-radius:11px;background:url('./items.webp') 33.333% 66.667%/400% 400%;box-shadow:inset 0 0 0 1px #be94533b}
+.pr-open strong,.pr-open small{display:block;font-size:15px;line-height:1.55}
+.pr-open small{font-size:12px;color:#735732}
+.pr-open b{margin-left:auto;font-size:12px;border-radius:16px;padding:8px 12px;background:#25563e;color:#fffcda}
+#modalRoot .pr-dialog{width:min(486px,100%);background:#f9f3df;color:#244533;box-sizing:border-box;padding:18px;border:1px solid #e6c297;box-shadow:0 18px 72px #12221776,inset 0 0 0 4px #fff8e8}
+.pr-dialog .modal-top{margin-bottom:12px}
+.pr-book *{box-sizing:border-box}
+.pr-book button{cursor:pointer;font:inherit;font-weight:700;color:inherit;min-width:0;line-height:1.45}
+.pr-book button:disabled{opacity:.53;cursor:default}
+.pr-book button:focus-visible,.pr-open:focus-visible{outline:3px solid #a75021;outline-offset:2px}
+.pr-book{font-size:14px;word-break:keep-all}
+.pr-nav{display:flex;border-radius:11px;background:#ece2c5;padding:3px;margin-bottom:12px}
+.pr-nav button{flex:1;background:transparent;padding:7px;border:0;border-radius:9px;font-size:13px}
+.pr-nav button[aria-pressed=true],.pr-book .pr-paste{background:#245742;color:#fffbdf;box-shadow:inset 0 -2px 0 #153c2a}
+.pr-desk{display:flex;align-items:center;gap:9%;position:relative;border-radius:17px;background:#4c5e3a;padding:18px 6% 23px 5%;isolation:isolate;overflow:hidden;box-shadow:0 3px 5px #674b2025}
+.pr-desk:before,.pr-desk:after{content:'';position:absolute;inset:0;z-index:-1}
+.pr-desk:before{bottom:auto;aspect-ratio:1;top:-40%;background:url('./districts.webp') 100% 0/300% 300%}
+.pr-desk:after{background:linear-gradient(95deg,#20351a22,#15261478 80%)}
+.pr-tag,.pr-names{display:flex;align-items:flex-start;flex-direction:column;gap:6px}
+.pr-tag{flex:1;color:#fffee4;text-shadow:0 1px 5px #121a0d,0 1px 10px #131b0f}
+.pr-tag small{font-size:11px;color:#ffedb5}
+.pr-tag strong{font-size:16px;line-height:1.45}
+.pr-tag b{font-family:Georgia,serif;color:#ffe7a1;font-size:17px;overflow-wrap:anywhere}
+.pr-book .pr-chip,.pr-book .pr-tape{background:#fff6d2;color:#374f38;font-size:13px;border:1px solid #cbaf71;padding:7px 12px;border-radius:10px}
+.pr-glass{position:relative;flex-basis:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 62% 40%,#fff9bc,#e3edb9 50%,#87a680);border:5px solid #e7bf77;box-shadow:0 0 0 2px #5d3618,0 0 0 4px #ffd88c,inset 0 0 13px #19482daa,3px 7px 8px #27120572}
+.pr-glass:before{content:'';position:absolute;top:82%;left:84%;width:14%;height:50%;border-radius:7px;background:linear-gradient(90deg,#413023,#9f5f34 43%,#4e321a);border:2px solid #503420;transform:rotate(-39deg);transform-origin:top left;box-shadow:inset 0 10px #f2bb65}
+.pr-glass:after{content:'';position:absolute;inset:4%;border-radius:50%;background:linear-gradient(128deg,#fff9 12%,transparent 38%,transparent 83%,#fff7 95%);box-shadow:inset 2px 3px 0 #fff7}
+.pr-art{display:block;position:relative;overflow:hidden}
+.pr-art>svg{display:block;width:100%!important;height:auto!important;max-width:none!important}
+.pr-zoom{position:absolute;inset:0;border-radius:50%}
+.pr-zoom>svg{position:absolute;inset:0;width:100%!important;height:100%!important}
+.pr-choices,.pr-turn,.pr-meter{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:12px}
+.pr-choices{align-items:stretch}
+.pr-book .pr-option{flex:1;border:1px solid #d6be8e;padding:3px 3px 11px;border-radius:11px;background:linear-gradient(#fffdf3,#fff8df);box-shadow:0 2px #ccab704d}
+.pr-option:hover:enabled,.pr-chip:hover:enabled,.pr-tape:hover{outline:2px solid #609875;outline-offset:-2px}
+.pr-option:disabled .pr-art{filter:grayscale(1)}
+.pr-option strong,.pr-option small{display:block;font-size:13px;overflow-wrap:anywhere}
+.pr-option small{color:#876331;font:italic 12px Georgia,serif;margin-top:4px}
+.pr-foot{margin:11px 0 0;font-size:13px;text-align:center;color:#6d5225;line-height:1.55}
+.pr-meter{font-size:12px;font-weight:700;color:#546342}
+.pr-meter progress{min-width:20px;height:8px;flex:1;accent-color:#386849}
+.pr-leaf{background:linear-gradient(90deg,#cfad6430,transparent 5%),repeating-linear-gradient(#fef9e7 0 22px,#d8bc763d 22px 23px);padding:12px 20px 16px;border-radius:5px 18px 18px 5px;box-shadow:inset 1px 0 #fff8d8,0 1px 0 #bea377,0 4px #f8e1ad,0 5px 0 #caaf75,0 7px 12px #68381021;border-left:9px solid #755439}
+.pr-number{font:700 12px Georgia,serif;letter-spacing:.09em;color:#896138}
+.pr-specimen{display:grid;place-items:center;position:relative}
+.pr-pressed{width:min(230px,63%,32svh);aspect-ratio:1.52;transform:rotate(-7deg);filter:drop-shadow(1px 3px 2px #44331931) saturate(.87)}
+.pr-tone0{--t:#4e936d}.pr-tone1{--t:#d67555}.pr-tone2{--t:#d9a632}
+.pr-specimen:after{content:'';position:absolute;width:23%;height:17px;bottom:-3px;transform:rotate(-8deg);opacity:.82;background:repeating-linear-gradient(55deg,#ffffff60 0 3px,transparent 3px 8px),var(--t);box-shadow:0 1px 2px #543d1833}
+.pr-seal{position:absolute;right:-6px;bottom:2%;display:grid;place-items:center;width:61px;height:61px;transform:rotate(12deg);border:4px double currentColor;color:#a14b34;border-radius:50%;font-size:11px;font-weight:800}
+.pr-seal:before{content:'✽';font-size:17px;margin-bottom:-15px}
+.pr-names{align-items:center;margin-top:15px;gap:4px;text-align:center}
+.pr-names strong{font-size:18px}
+.pr-names i{font-family:Georgia,serif}
+.pr-names span{font-size:12px;color:#624c28}
+.pr-book .pr-tape{flex:1;padding-inline:3px}
+.pr-tape:before{content:'';display:inline-block;width:14px;height:11px;border-radius:2px;transform:rotate(-6deg);margin-right:6px;background:var(--t)}
+.pr-tape[aria-pressed=true]{outline:2px solid #235c40;outline-offset:-2px}
+.pr-book .pr-paste{width:100%;border:0;border-radius:11px;margin-top:11px;padding:11px}
+@media(max-width:450px){
+ #modalRoot .pr-dialog{padding:13px}
+ .pr-tag strong{font-size:14px}
+ .pr-tag b{font-size:14px}
+ .pr-choices,.pr-meter{gap:5px}
+ .pr-meter{font-size:11px}
+ .pr-option strong{font-size:12px}
+ .pr-option small{font-size:11px}
+ .pr-open b{font-size:11px;padding:7px 9px}
+ .pr-open small{font-size:11px}
+ #view .pr-open{gap:6px;padding-right:7px}
+ .pr-icon{width:43px;height:43px}
+ .pr-seal{width:49px;height:49px;font-size:9px}
+ .pr-desk{gap:7%}
+}

@@ -1,0 +1,54 @@
+#view .fd-tabs .tab{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:5px;min-height:58px}
+#view .fd-tabs .tab>svg,#view .fd-panel h2>.ts-stamp,#view .fd-panel h2>.ts-vehicle{width:34px;height:34px;vertical-align:middle;flex-shrink:0;filter:drop-shadow(1px 2px 1px #94572327)}
+#view .fd-tabs .tab>.ts-vehicle,#view .fd-panel h2>.ts-vehicle{width:48px}
+#view .fd-panel h2>svg:is(.ts-vehicle,.ts-stamp){margin-right:6px;display:inline-block;vertical-align:middle}
+#view .fd-machine{overflow:hidden;border-color:#e5d9c2;background:linear-gradient(#fffdf3,#f9f5ec);box-shadow:0 3px #a4966722}
+#view .fd-machine.own{border-color:#a1ba85;background:linear-gradient(#fffdf3,#ebf4dc)}
+#view .fd-machine.gold{border-color:#dea736;background:linear-gradient(#ffefbd,#fffbec)}
+#view .fd-machine.broken{border-color:#d76a4a}
+#view .fd-machine>.ts-vehicle,#modalRoot .fm-cmp .ts-vehicle{width:100%;height:auto;max-width:320px;aspect-ratio:1.57;box-sizing:border-box;padding:4% 4% 2%;background:linear-gradient(#ffffe773 0%,#feffff57 61%,#cca45a6e 62%,#ae8042d6 100%),url('./meadow14.webp') center center / cover;border-radius:13px;box-shadow:inset 0 1px 2px #66705f50,0 2px #97683a40}
+#view .fd-machine>.ts-vehicle .ts-rig,#modalRoot .fm-cmp .ts-rig{filter:drop-shadow(1px 3px 2px #34261063)}
+#view .fd-machine>.ts-vehicle .ts-rig{transition:transform .23s ease}
+#view .fd-machine:hover>.ts-vehicle .ts-rig{transform:translate(3px,-5px)}
+#view .fd-machine>.ts-drone .ts-rig{animation:ts-float 3s ease-in-out infinite alternate}
+@keyframes ts-float{to{transform:translateY(-9px)}}
+#view .fd-machine .fd-stars{color:#925d06}
+#view .fd-seed,#view .fd-bag,#view .fd-book,#view .dz-card,#modalRoot .fd-pick button{background:linear-gradient(145deg,#eff4e7,#fffdf1);border:1px solid #ccd9c0;box-shadow:0 3px #7d785c23}
+#view .fd-seed.best{background:linear-gradient(142deg,#fbe7ad,#fff9e6 40%,#fff5d1);border-color:#ebbe57}
+#view .fd-bag{background:linear-gradient(135deg,#f5e1b7,#fff8e6)}
+#view .fd-book.on{background:#f6f3dc;border-color:#a5bd7b}
+#view .fd-book:not(.on){opacity:.9}
+#view .fd-book:not(.on)>span{position:relative;isolation:isolate;font-size:24px;color:#485b42;text-shadow:0 1px #fff8d7}
+#view .ts-secret{position:absolute;width:68px;height:68px;opacity:.28;z-index:-1;filter:grayscale(70%)}
+#view .fd-ico.ts-produce,#modalRoot .fd-pick .ts-produce{box-shadow:inset 0 0 0 1px #8e884529,inset 0 1px 5px #7641141c;background:radial-gradient(#fffdf5,#ffe4a46b);padding:3px;border-radius:50%;width:88px;height:88px;max-width:100%;flex-shrink:0;filter:none}
+#view .fd-book .ts-produce{width:64px;height:64px}
+#view .lb-card .ts-produce,#view .ex-t .ts-produce{width:45px;height:45px}
+#view .ts-guard{width:84px;height:76px;align-self:center}
+#view .dz-card.own{border:2px solid #7ba261}
+#view .dz-card.need{border:2px solid #e49050}
+#view .fd-sum>div{background:linear-gradient(135deg,#fffcf1,#f9ead0);box-shadow:0 2px #8653302e}
+#view .ts-stat{width:64px;height:58px;float:left;margin-right:8px}
+#view .pt-scene-btn:disabled{opacity:1}
+#view .pt-scene.ts-port{background:url('./island.webp') center 75% / cover;aspect-ratio:1000/514;isolation:isolate;box-shadow:inset 0 -3px 9px #00436083}
+#view .pt-scene.ts-port:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#3c9fb9 60%,#005678 100%)}
+#view .ts-port>.ts-dock{display:block;position:absolute;inset:0;width:100%;height:100%}
+#view .ts-port .pt-ship.docked{left:63%;bottom:12%;width:34%}
+#view .ts-port .pt-stall{bottom:31%;width:23%;left:33%}
+#view .ts-port .pt-ship.coming{bottom:34%;width:12%;left:77%}
+#view .ts-port .pt-look{bottom:48%}
+#view .pt-friend.new{opacity:.78}
+@media(max-width:1100px){
+ #view .fd-tabs .tab{display:block;padding:4px 1px;font-size:clamp(11px,3.45vw,14px)}
+ #view .fd-tabs .tab>svg{display:block;height:26px;margin:0 auto 3px;width:28px}
+ #view .fd-tabs .tab>.ts-vehicle{width:40px}
+}
+@media(max-width:760px){
+ #view .ts-stat{width:44px;height:41px}
+ #view .fd-ico.ts-produce,#modalRoot .fd-pick .ts-produce{height:76px;width:76px}
+ #view .fd-book .ts-produce{width:57px;height:57px}
+ #view .lb-card .ts-produce,#view .ex-t .ts-produce{width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ #view .fd-machine>.ts-drone .ts-rig{animation:none}
+ #view .fd-machine:hover>.ts-vehicle .ts-rig{transform:none}
+}

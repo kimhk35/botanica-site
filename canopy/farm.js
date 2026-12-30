@@ -2,7 +2,7 @@
 export function installFarm({state,ui,weather,season,seasonDay,esc,navigate,plants,animals,animalArt,rawArt,pot,decorArt,acc,openSeed,name,zone,thirsty,mature,mood,cropArt,cropStage}) {
   let image;
   function backdrop() {
-    return image ||= fetch(new URL('./valley.webp',import.meta.url)).then(r=>{
+    return image ||= fetch(new URL('./meadow14.webp',import.meta.url)).then(r=>{
       if(!r.ok)throw Error('valley');
       return r.blob();
     }).then(blob=>new Promise((resolve,reject)=>{
