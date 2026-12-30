@@ -1,5 +1,5 @@
 // BOTANICA web release. Validate the HTML before replacing a complete offline copy.
-const CACHE = 'botanica-2.13.0-web1';
+const CACHE = 'botanica-2.13.1-web1';
 const PRE = [
   "index.html",
   "manifest.webmanifest",
