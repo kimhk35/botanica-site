@@ -1,0 +1,154 @@
+/* Plant catalog and seed shop */
+.page-heading.pair-heading {flex-wrap: wrap; align-items: center}
+.page-heading.pair-heading .page-aside {display:flex; flex-wrap:wrap}
+.pair-heading .page-desc, .taxonomy-row p, .taxonomy-stats small,
+.taxonomy-tile small, .species-body .family, .species-body .latin,
+.species-meta, #listCount small {color:#526b5d}
+.taxonomy-stats {flex-shrink:0; white-space:nowrap}
+.taxonomy-tile, .taxonomy-row {word-break:keep-all; overflow-wrap:anywhere}
+.taxonomy-tile .muted {display:inline-block; white-space:nowrap; color:#617868}
+.taxonomy-tile .micro-line {height:5px}
+#view .filters {scroll-margin-block-start:87px}
+#view .group-pill {color:#4d6958; min-height:40px}
+#view .group-pill.on {color:#fff}
+.pair-heading [data-pair-jump], .pair-bar {gap:8px}
+.pair-bar {
+  display:flex; align-items:center; margin-bottom:12px; padding:9px 15px;
+  min-height:52px; background:#e6f0e4; color:#32533e; border-radius:14px;
+  font-size:14px; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere;
+}
+.pair-bar svg {flex:none}
+.pair-bar.pair-active {
+  position:sticky; top:84px; z-index:3; background:linear-gradient(108deg,#123527,#27593f);
+  color:#f2fbf0; box-shadow:0 5px 15px #142f2221
+}
+.pair-active b, .pair-active svg {color:#ffdead}
+.pair-active b {margin-right:12px; overflow-wrap:anywhere}
+.pair-active [data-pair-clear] {
+  flex:none; margin-left:auto; background:#fff5db; color:#324e37; border:none;
+  font-size:13px; font-weight:700; border-radius:9px; min-height:40px; padding:5px 12px;
+}
+.pair-active [data-pair-clear]:hover {background:#f9dc92}
+.species-card {display:flex; flex-direction:column}
+.species-card.pair-selected {border-color:#427854; box-shadow:0 0 0 2px #427854,0 10px 22px #41634c1a}
+.species-card.pair-selected .species-body {background:#f1f7ef}
+.species-body {flex:1; min-width:0; display:flex; flex-direction:column}
+.species-body .family {overflow-wrap:anywhere}
+.species-body h4 {word-break:keep-all; overflow-wrap:anywhere}
+.species-visual .species-id {color:#53715d; letter-spacing:.03em}
+.species-meta {flex-wrap:wrap; gap:2px 5px; margin-top:auto}
+.species-actions {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+.species-actions button {white-space:normal; min-height:40px; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere}
+.species-actions .primary-btn, .species-card.unknown .species-actions .outlined-btn {grid-column:1/-1}
+.species-actions [data-pair-id] {border:1px solid #ceE1d2; color:#2f6847; background:#ecf5e9; border-radius:8px; font-weight:750}
+.species-actions [data-pair-id]:hover {border-color:#39764e; background:#deefd8}
+.species-actions [aria-pressed=true] {background:#fff1c8; color:#714f18; border-color:#d9b870}
+.species-actions button:disabled {background:#e8ede9; opacity:1; color:#52685a}
+.species-actions button:focus-visible {outline-offset:0}
+@media(min-width:1380px) {
+  .species-actions {grid-template-columns:minmax(50px,1fr) minmax(44px,.9fr) minmax(90px,1.8fr)}
+  .species-actions .primary-btn {grid-column:auto}
+  .species-card.unknown .species-actions .outlined-btn {grid-column:1/3}
+}
+@media(max-width:760px) {
+  .pair-heading {gap:12px; margin-bottom:15px}
+  .pair-heading .page-aside .round-tag {display:none}
+  .pair-heading [data-pair-jump] {min-height:44px}
+  #view .filters {scroll-margin-block-start:76px}
+  .pair-bar {padding:8px 10px; font-size:13px}
+  .pair-bar.pair-active {top:72px}
+  .pair-active [data-pair-clear] {padding:5px 8px}
+  .pair-active b, .pair-active span {display:block; margin:0}
+  .species-meta {align-items:start; flex-direction:column; min-height:64px; justify-content:flex-start}
+  .species-meta .price-tag {font-size:13px}
+  .species-visual .species-id {left:8px; top:9px}
+  .species-visual .rare-badge {right:7px; top:6px}
+  .species-visual .owned-stamp {left:5px; bottom:4px}
+  .species-visual .plant-art {width:100%}
+  .species-actions button {min-height:42px}
+  .filters-top .search-field {min-width:0}
+  .search-field #plantSearch {font-size:16px}
+}
+@media(max-width:370px) {
+  .taxonomy-tile {padding:12px}
+  .species-body {padding:9px 7px}
+  .species-meta span:first-child {font-size:11px}
+  .species-actions button {padding:6px 2px; font-size:12px}
+  .pair-active svg {display:none}
+}
+
+/* Comparative growth study */
+.modal-wrap.pair-dialog {
+  width:min(560px,calc(100% - 22px)); max-height:min(92%,820px); padding:18px;
+  background:#fffef9; overscroll-behavior:contain; color:#193e30;
+  font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:anywhere;
+}
+.pair-dialog .modal-top {margin-bottom:10px}
+.pair-dialog .modal-top h2 {font-size:21px; letter-spacing:-.04em}
+.pair-dialog .modal-close {width:40px; height:40px; font-size:24px; color:#32543d}
+.pair-plants, .pair-footer {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px}
+.pair-specimen {
+  text-align:center; padding:0 6px 12px; border-radius:17px;
+  background:radial-gradient(ellipse at 50% 36%,#feffef,#dcebd8 80%);
+  box-shadow:inset 0 0 0 1px #375d3c0f
+}
+.pair-specimen + .pair-specimen {background:radial-gradient(ellipse at 50% 36%,#fffef1,#fbebce 85%)}
+.pair-picture {
+  position:relative; height:clamp(94px,19vh,168px); margin:0 -5px 9px;
+  background:linear-gradient(0deg,#c69a6d 0 3px,#efd0a0 3px 7px,transparent 7px)
+}
+.pair-picture svg {position:relative; width:100%; height:100%; margin:auto; object-fit:contain; filter:drop-shadow(0 4px 4px #4b3f201c)}
+.pair-specimen strong, .pair-specimen small {display:block; line-height:1.4}
+.pair-specimen strong {font-size:16px; letter-spacing:-.02em}
+.pair-specimen small {margin-top:3px; font-size:12px; color:#495f4d}
+.pair-stages {display:grid; grid-template-columns:1fr 1.35fr 1.1fr 1fr; margin:12px 0 8px; gap:3px; background:#edf1e8; border-radius:13px; padding:4px}
+.pair-stages button {border:0; color:#45624f; min-height:40px; font-size:14px; font-weight:700; border-radius:10px; background:transparent; padding:4px}
+.pair-stages button:hover {background:#dfe7d9}
+.pair-stages button[aria-pressed=true] {background:#214d39; color:#fff; box-shadow:0 2px 4px #16312226}
+.pair-table {border-collapse:collapse; table-layout:fixed; width:100%; text-align:center; font-size:14px; font-weight:700}
+.pair-table thead {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.pair-table th, .pair-table td {padding:7px 4px; line-height:1.45; border-bottom:1px solid #e1e7dd}
+.pair-table th {color:#606e60; font-weight:550; font-size:13px; width:25%}
+.pair-table tr:last-child td {font-weight:500; font-size:13px}
+.pair-note {font-size:12px; color:#62705f; margin:10px 0 14px; text-align:center}
+.pair-footer button {font-size:14px; padding:8px 3px; min-height:44px; white-space:normal}
+@media(max-width:500px) {
+  .modal-wrap.pair-dialog {padding:12px; border-radius:19px}
+  .pair-dialog .modal-top {margin:0 0 7px 4px}
+  .pair-stages button {font-size:12px; padding:3px 0}
+  .pair-specimen strong {font-size:14px}
+  .pair-picture {height:clamp(88px,31vw,148px)}
+  .pair-table {font-size:13px}
+  .pair-table th, .pair-table td {padding:7px 3px}
+  .pair-table th, .pair-table tr:last-child td {font-size:12px}
+  .pair-footer button {font-size:13px}
+}
+
+/* Illustrate each family with one public base specimen from the game's atlas. */
+.pair-bar[hidden] {display:none}
+.taxonomy-tile.pair-group {
+  position:relative; isolation:isolate; display:grid; align-content:stretch;
+  grid-template-columns:minmax(0, 1fr) 43%;
+  grid-template-areas:"name art" "desc art" "meter meter";
+  gap:6px 3px; min-height:146px; color:var(--pine);
+  background:linear-gradient(120deg,#fff 36%,color-mix(in srgb,var(--plant-tint) 24%,white));
+  border-color:color-mix(in srgb,var(--plant-tint) 34%,white);
+  box-shadow:0 3px 0 #19382409,0 9px 16px #19382404;
+}
+.pair-group .category-emoji {
+  grid-area:art; position:relative; align-self:center; margin:0;
+  background:radial-gradient(ellipse,#fffffff0 25%,#ffffff05 70%);
+}
+.pair-group .category-emoji svg {width:100%; filter:drop-shadow(0 3px 3px #4f492219)}
+.pair-group strong {grid-area:name; align-self:end; line-height:1.3; font-size:16px}
+.pair-group strong .muted {display:block; font-size:12px; color:#435e4c; margin-top:4px}
+.pair-group small {grid-area:desc; align-self:start; line-height:1.4}
+.pair-group .micro-line {grid-area:meter; align-self:end; margin:0; background:#1d3e3112}
+.pair-group .micro-line i {background:color-mix(in srgb,var(--plant-tint),#345d41 40%)}
+.pair-group:is(:hover,[aria-pressed=true]) {border-color:#4b7a54; box-shadow:0 0 0 1px #4b7a54,0 6px 14px #1938240b}
+@media(max-width:479px) {
+  .taxonomy-tile.pair-group {padding:10px; grid-template-areas:"name art" "desc desc" "meter meter"; gap:6px 0; min-height:136px}
+  .pair-group strong {align-self:center; font-size:14px; letter-spacing:-.04em}
+  .pair-group strong .muted {font-size:11px; letter-spacing:0}
+  .pair-group .category-emoji {margin-inline:-4px}
+}

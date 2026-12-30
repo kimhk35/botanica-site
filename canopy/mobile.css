@@ -1,0 +1,161 @@
+/* Keep the day and wallet readable even when a section has a long title. */
+.topbar-left .topbar-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.topbar-left .topbar-date { flex-shrink: 0; }
+.topbar-right { flex-shrink: 0; }
+.topbar .icon-button { flex-shrink: 0; padding: 0; }
+.nav-item .nav-icon { width: auto; min-width: 1.3em; }
+.sidebar { height: 100dvh; overscroll-behavior-y: contain; }
+#navigation .nav-item:focus-visible, .mobile-bar .nav-item:focus-visible { outline-offset: -2px; }
+.v-foot-btns { flex-wrap: wrap; min-width: 0; }
+.decor-card, .dex-card, .mb-lobby > .mb-panel, .mb-rec > .mb-panel { min-width: 0; grid-template-columns: minmax(0,1fr); }
+.dex-card .primary-btn, .decor-card button { white-space: normal; }
+.dex-art, .dex-art .sil { min-width: 0; grid-template-columns: minmax(0,1fr); }
+.saga-book { grid-template-columns: repeat(auto-fill,minmax(min(260px,100%),1fr)); }
+.ex-board { grid-template-columns: repeat(auto-fill,minmax(min(240px,100%),1fr)); }
+
+@media (min-width: 761px) and (max-width: 1180px) {
+  .topbar { padding-inline: 16px; gap: 10px; }
+  .topbar-left { align-items: flex-start; flex-direction: column; gap: 1px; overflow: hidden; }
+  .topbar-label { max-width: 100%; font-size: 11px; letter-spacing: 1px; }
+  .topbar-left .bar-sep, .topbar-right .btn-arrow, .wallet-chip small { display: none; }
+  .topbar-right { gap: 6px; }
+  .topbar .wallet-chip, .topbar .day-btn { padding-inline: 10px; }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .sidebar { width: 88px; padding: 14px 5px; }
+  .navigation { margin-top: 10px; gap: 3px; }
+  .sidebar .nav-item { flex-direction: column; gap: 3px; padding: 8px 1px; }
+  .sidebar .nav-item .nav-label { display: block; font-size: 11px; line-height: 1.3; text-align: center; }
+}
+@media (max-width: 760px) {
+  /* Main navigation uses five equal tap targets. The expanded menu can scroll separately. */
+  .mobile-bar {
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    padding-inline: max(4px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-right));
+  }
+  .mobile-bar .nav-item { min-width: 0; min-height: 54px; padding: 6px 0; text-align: center; color: #d1e3d6; }
+  .mobile-bar .nav-item.active { background: #315f48; color: white; box-shadow: inset 0 2px #c4e2ab; }
+  .mobile-bar .nav-label { font-weight: 650; }
+  .more-sheet {
+    max-height: calc(100vh - 8px);
+    max-height: calc(100dvh - 8px - env(safe-area-inset-top));
+    padding-inline: max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    visibility: hidden;
+    transition: transform .22s ease, visibility 0s .22s;
+  }
+  .more-sheet.on { visibility: visible; transition-delay: 0s; }
+  .more-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .more-grid .nav-item { text-align: center; }
+  .more-grid .nav-item.active { box-shadow: inset 0 0 0 2px #689673; }
+  .toasts { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  body:has(.wait-tips) .toasts, body:has(.more-sheet.on) .toasts { bottom: auto; top: calc(8px + env(safe-area-inset-top)); }
+  .main > .content { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .topbar {
+    height: auto;
+    min-height: calc(58px + env(safe-area-inset-top));
+    padding: calc(6px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));
+    gap: 0;
+  }
+  .topbar .topbar-left { display: none; }
+  .topbar .topbar-right { width: 100%; flex-wrap: wrap; align-items: center; gap: 5px; justify-content: flex-end; }
+  .topbar .icon-button { width: 42px; height: 42px; }
+  .topbar .wallet-chip { margin-left: auto; gap: 4px; padding: 5px 8px; min-height: 42px; }
+  .topbar .day-btn { gap: 5px; padding: 6px 9px; min-height: 42px; }
+  .topbar .btn-sun { font-size: 16px; }
+  .modal-wrap:not(.title-modal) { max-width: calc(100% - 24px); max-height: min(88%,720px); overscroll-behavior: contain; }
+  .modal-wrap:not(.title-modal) .modal-close { width: 40px; height: 40px; flex-shrink: 0; }
+  .modal-actions { flex-wrap: wrap; }
+  .modal-actions button { white-space: normal; }
+  .tab-row .tab { padding: 10px 9px; color: #526c5a; min-height: 44px; }
+  .tab-row .tab.active { color: #174d32; }
+  .tab-row.fd-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; overflow: visible; }
+  .fd-tabs .tab { padding-inline: 2px; white-space: normal; }
+  .tab-row:has([data-action="shop-tab"]) .tab { flex: 1 1 40%; }
+  .achieve-layout, .achieve-grid { grid-template-columns: minmax(0,1fr); }
+  .achievement .achievement-footer { flex-wrap: wrap; }
+  .v-foot-btns { flex: 1 1 100%; }
+  .v-foot-btns .outlined-btn { flex: 1; min-width: 0; padding: 8px 3px; min-height: 44px; font-size: 13px; white-space: normal; }
+  .mb-dex { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .mb-dex .f { grid-template-columns: minmax(0,1fr); height: auto; }
+  .mb-dex .f svg { width: min(100%,80px); height: auto; }
+  .mb-stamps { grid-template-columns: repeat(auto-fit,minmax(46px,1fr)); }
+  .mb-stamp { font-size: 11px; }
+  .mb-root .chip, .dex-card .primary-btn { min-height: 40px; }
+}
+@media (max-width: 440px) {
+  .goods-card { flex-wrap: wrap; gap: 8px; }
+  .goods-card .grow { flex-basis: calc(100% - 60px); }
+  .goods-card button { flex: 1; padding-inline: 5px; white-space: normal; }
+  .mb-panel { padding: 12px; }
+  .mb-fam .mb-name { width: 0; }
+  .topbar .icon-button { width: 39px; height: 39px; }
+  .topbar .day-btn { font-size: 13px; }
+  .topbar .wallet-chip strong { font-size: 14px; }
+  .modal-wrap:not(.title-modal):not(.letter-modal) { padding: 16px; }
+}
+@media (max-width: 360px) {
+  .topbar .topbar-right { gap: 3px; }
+  .topbar .wallet-chip, .topbar .day-btn { padding-inline: 6px; }
+  .topbar .btn-sun, .topbar .day-btn.day-locked .lock-ring { display: none; }
+  .topbar .icon-button { width: 37px; height: 39px; }
+  .mobile-bar .nav-label { font-size: 11px; }
+  .more-grid .nav-label { font-size: 12px; }
+  .v-world-foot { padding: 10px; }
+  .v-foot-btns { gap: 4px; }
+  .tab-row.fd-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-height: 440px) and (orientation: landscape) and (max-width: 760px) {
+  .more-grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .more-grid .nav-item { padding-block: 5px; }
+}
+/* Remaining play time sits under the wallet on small phones. */
+@media (max-width: 520px) {
+  .topbar .topbar-right:has(#playClock) {
+    display: grid;
+    grid-template-columns: auto auto auto minmax(0,1fr) minmax(80px,29%);
+    grid-template-rows: auto auto;
+    row-gap: 2px;
+  }
+  .topbar .icon-button, .topbar .day-btn { grid-row: 1 / 3; }
+  .topbar .wallet-chip, .topbar .play-clock {
+    grid-column: 4;
+    justify-self: center;
+    margin: 0;
+    background: transparent;
+    border: none;
+    min-height: 0;
+    max-width: 100%;
+    white-space: normal;
+    padding: 0 3px;
+    line-height: 1.4;
+  }
+  .topbar .wallet-chip { grid-row: 1; }
+  .topbar .wallet-chip strong { font-size: 13px; }
+  .topbar .wallet-coin { font-size: 14px; }
+  .topbar .play-clock { grid-row: 2; white-space: nowrap; font-size: 12px; color: #4f6959; }
+  .topbar .play-clock.warn { background: #ffdb8a; color: #523900; }
+  .topbar .day-btn { grid-column: 5; white-space: normal; padding: 6px 4px; line-height: 1.35; }
+  .topbar .day-btn.day-locked { font-size: 12px; gap: 2px; text-wrap: balance; }
+  .topbar .lock-ring { width: 13px; height: 13px; }
+}
+@media (max-width: 760px) {
+  #hvMini { bottom: calc(78px + env(safe-area-inset-bottom)); }
+  .wait-tips {
+    z-index: 7;
+    top: auto;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    max-width: none;
+    left: 8px;
+    right: 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    flex-wrap: nowrap;
+    padding: 5px 8px;
+  }
+  .wait-tips button { flex-shrink: 0; min-height: 38px; }
+  .wait-tips span { flex: none; width: 78px; font-size: 11px; line-height: 1.4; }
+  body:has(.wait-tips) .main > .content { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+  body:has(.more-sheet.on) .wait-tips { visibility: hidden; }
+}
