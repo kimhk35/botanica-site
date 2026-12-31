@@ -1,0 +1,90 @@
+/* Animal village. All layers stay inside the original drag surface. */
+#view.vale .hh-banner{display:flex;position:relative;isolation:isolate;overflow:hidden;margin:0 0 12px;padding:15px 20px;border-radius:20px;background:#183e2e;color:#fff9df;box-shadow:0 3px #906d44,0 7px 13px #32301226,inset 0 1px #f5ebc7;gap:8px}
+#view.vale .hh-banner:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#12372ef7 2%,#19442eeb 24%,#1843305a 60%,#163d2c1a),url('./pasture.webp') center 29%/cover}
+#view.vale .hh-banner>div:first-child{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 12px;flex:1 1 285px}
+#view.vale .hh-banner .eyebrow{display:none}
+#view.vale .hh-banner .page-title{color:#fffbe3;font-size:26px;margin:0;line-height:1.25;letter-spacing:-.04em;text-shadow:0 2px 5px #16261999}
+#view.vale .hh-banner .page-desc{grid-column:1/-1;color:#fff9df;margin:2px 0 0;font-size:14px;text-shadow:0 1px 3px #102913;line-height:1.46}
+#view.vale .hh-banner .v-stars{display:inline-flex;justify-self:start;background:#153025ca;color:#ffdb7e;font-size:14px;padding:3px 8px;border-radius:16px;border:1px solid #f2cf7d8c}
+#view.vale .hh-banner .page-aside .round-tag{color:#183e30;background:#fff7e0ef;box-shadow:0 2px #a07b4294}
+#view.vale .hh-tabs.tab-row{gap:5px;padding:5px;margin:8px 0 12px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#view.vale .hh-tabs.tab-row [data-action=v-tab]{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;min-height:44px;padding:4px 2px;white-space:normal;line-height:1.25}
+.hh-chip{display:block;flex:none;height:30px;width:30px;background:url('./items.webp') center/400% 400%;filter:drop-shadow(1px 1px 1px #4f321859)}
+.hh-count{position:absolute;top:-5px;right:-2px;min-width:18px;padding:2px 4px;border-radius:12px;color:#fff;background:#a34e2d;font-size:11px;box-shadow:0 1px 1px #4a210647}
+#view.vale .hh-card,#view.vale .v-care{border:1px solid #c9af79;background:linear-gradient(132deg,#fff9e9,#faf3df);box-shadow:0 3px #a38b5d,0 9px 21px #55361f1e;border-radius:19px}
+#view.vale .hh-card .v-zones{display:flex;align-items:center;gap:6px;background:linear-gradient(155deg,#fffbef,#f1e5c6);padding:9px}
+#view.vale .hh-card .v-zone{font-size:14px;min-height:40px;padding:5px 13px;border-radius:12px}
+.hh-lens{display:flex;align-items:center;justify-content:center;gap:5px;margin-left:auto;min-height:40px;padding:6px 14px;background:linear-gradient(#ffe6a0,#f5c46a);border:1px solid #d49039;color:#563315;font-size:14px;line-height:1.2;font-weight:830;border-radius:13px;box-shadow:inset 0 1px #fff5d4,0 2px #986832;white-space:nowrap}
+.hh-lens[aria-pressed=true]{background:linear-gradient(#7a5234,#4c2e1e);color:#fff4cd}
+.hh-lens svg{width:19px;height:19px}
+#view.vale .hh-card .v-world{border-block:2px solid #60422369}
+.hh-card .v-world[hidden],.hh-focus[hidden]{display:none!important}
+.hh-edge{position:absolute;inset:-1px -10px;z-index:107;pointer-events:none;transition:translate .4s;filter:drop-shadow(0 -2px 5px #23291033)}
+.hh-frond{position:absolute;left:0;bottom:0;width:30%;height:auto}
+.hh-frond:last-child{left:auto;right:0;transform:scaleX(-1)}
+.tod-night .hh-edge{filter:brightness(.5) hue-rotate(27deg)}
+.tod-evening .hh-edge{filter:sepia(.24) brightness(.83)}
+.hh-card .v-world:before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 56% 57%,transparent 39%,#102f2117 77%,#09221d61),linear-gradient(158deg,transparent 38%,#fff5cb1a 46%,transparent 52%)}
+#view.vale .hh-card .vanimal .vwalk:before{bottom:2%;height:18%;background:radial-gradient(ellipse,#2b1b07a3,#46301055 48%,transparent 69%);transform:scaleX(1.3)}
+#view.vale .hh-card .vanimal.sel .vwalk:before{background:radial-gradient(ellipse,#795928a0,#ffffac6b);transform:scaleX(1)}
+#view.vale .hh-card .vanimal .vname{border-color:#e6d7ae;box-shadow:0 2px 1px #4b34277a,0 4px 6px #130e0c22}
+#view.vale .v-portrait{background:linear-gradient(180deg,#ebf7cf33,#fffde551),url('./orchard14.webp') center 38%/cover;border:2px solid #e6cc94;box-shadow:inset 0 3px 8px #2834154a,0 2px #aa9064}
+#view.vale .hh-card .vale-tools{background:linear-gradient(#e4d3a7,#f9ebd0 18%,#fbf4e3);border-top:1px solid #fefef6}
+#view.vale .vale-pal{box-shadow:inset 0 1px white,0 2px #baa47561}
+#view.vale .vale-pal[aria-pressed=true]{box-shadow:0 2px #506a3f;background:linear-gradient(#fbffea,#daecc9)}
+#view.vale .hh-notes{padding:0 10px 10px}
+#view.vale .hh-notes .tale-bar,#view.vale .hh-notes .contest-bar{margin:3px 0 8px}
+#view.vale .hh-notes .brook-entry{margin:5px 0 2px}
+#view.vale .hh-notes .brook-entry button{flex:1;justify-content:center}
+.hh-scene{isolation:isolate;position:relative;display:grid;place-items:center;height:clamp(250px,34vw,435px);overflow:hidden;background:#3c6535}
+.hh-scene:before{content:'';position:absolute;inset:-6px;z-index:-2;background:linear-gradient(#102b2f44,#e5fdac22),url('./orchard14.webp') center 50%/cover;filter:blur(1.5px)}
+.hh-focus[data-area=pond] .hh-scene:before{background-image:url('./pasture.webp');background-position:85% 30%}
+.hh-focus[data-area=forest] .hh-scene:before{background:url('./biomes.webp') 1% 1%/309% 309%}
+.hh-scene:after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 56%,#fffad8af,transparent 55%,#06160e77)}
+.hh-focus[data-light=night] .hh-scene:after{background:radial-gradient(ellipse at 50% 56%,#faffdf66,#1423499c 73%,#081634a8)}
+.hh-title{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:#ffffee;background:#173827e8;border:1px solid #ffdc94;border-radius:22px;padding:5px 15px;box-shadow:0 3px 5px #0e1e2457;max-width:95%;white-space:nowrap}
+.hh-title b{font-size:18px;line-height:1.4;text-overflow:ellipsis;overflow:hidden}
+.hh-title small{font-size:13px;color:#ffe5a7}
+.hh-pet{color:#173d2c;background:transparent;border:0;display:grid;justify-items:center;align-content:end;position:absolute;bottom:10px;top:46px;width:64%;padding:0;grid-template-rows:minmax(0,1fr) auto}
+.hh-pet svg{width:100%;height:100%;filter:drop-shadow(0 5px 4px #42290d44)}
+.hh-pet:before{content:'';position:absolute;bottom:14%;width:85%;height:18%;z-index:-1;background:radial-gradient(ellipse,#2b240ed6,#2e391174 33%,transparent 70%)}
+.hh-pet span{padding:5px 14px;background:#fff4cf;border:1px solid #eddb9f;box-shadow:0 2px #865c38;color:#543b24;font-size:14px;font-weight:810;border-radius:16px}
+.hh-arrow{position:absolute;top:46%;background:#fff6e4;color:#365135;border:1px solid #eece91;border-radius:50%;width:45px;height:45px;box-shadow:0 3px #9e7c46,0 6px 9px #2d261b4c;font:600 34px/1 system-ui;display:grid;place-items:center;padding:0 0 4px;left:4%}
+.hh-arrow[data-hv=next]{right:4%;left:auto}
+.hh-acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px;gap:6px;background:linear-gradient(#f4e6c7,#fef6dc)}
+.hh-act{font-size:14px;font-weight:760;color:#295039;line-height:1.4;background:#fffff6;border:1px solid #dbcdac;border-radius:12px;box-shadow:0 2px #c8b284;padding:7px 4px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+.hh-act b{color:#85602f;font-size:13px}
+.hh-act i{display:block;width:95%;height:7px;margin:4px 1px 0;border-radius:8px;background:linear-gradient(90deg,#5e9462 var(--score),#e7e3d4 var(--score));box-shadow:inset 0 1px 2px #301d142e}
+.hh-act.hh-need{background:#ffedcc;color:#994713;border-color:#eeb773}
+.hh-need i{background:linear-gradient(90deg,#ea8f37 var(--score),#f7dcac var(--score))}
+.hh-effect{position:absolute;color:#ff7494;font-size:32px;top:38%;right:15%;text-shadow:0 2px 1px #521a2e;pointer-events:none;animation:hh-spark .86s ease-out forwards}
+@keyframes hh-spark{from{transform:scale(.3)}60%{transform:translateY(-110%) scale(1.15)}to{opacity:0;transform:translateY(-165%)}}
+@media(hover:hover){.hh-act:not(:disabled):hover,.hh-arrow:hover,.hh-lens:hover,.hh-pet:hover span{filter:brightness(1.07);border-color:#7a5736}}
+@media(max-width:1100px){
+ #view.vale .hh-tabs.tab-row{grid-template-columns:repeat(12,minmax(0,1fr))}
+ #view.vale .hh-tabs.tab-row [data-action=v-tab]{grid-column:span 3}
+ #view.vale .hh-tabs.tab-row [data-action=v-tab]:nth-child(n+5){grid-column:span 4}
+}
+@media(max-width:760px){
+ #view.vale .hh-banner{padding:11px 14px;border-radius:16px;margin-bottom:11px}
+ #view.vale .hh-banner .page-title{font-size:22px}
+ #view.vale .hh-banner .page-desc{font-size:12px}
+ #view.vale .hh-banner:before{background:linear-gradient(90deg,#153f31 2%,#215232d9 48%,transparent 93%),url('./orchard14.webp') center 24%/cover}
+ #view.vale .hh-tabs.tab-row{margin-bottom:10px;gap:5px}
+ #view.vale .hh-tabs.tab-row [data-action=v-tab]{font-size:12px;gap:2px;padding:3px 0;min-height:40px}
+ .hh-chip{width:21px;height:21px}
+ #view.vale .hh-card .v-zones{padding:6px;gap:4px}
+ #view.vale .hh-card .v-zone,.hh-lens{font-size:12px;padding:5px 4px;min-height:39px;justify-content:center;flex:auto;gap:3px}
+ .hh-lens svg{width:16px;height:16px}
+ .hh-act{font-size:13px}
+ .hh-act b{font-size:12px}
+ .hh-title b{font-size:15px}
+ .hh-title small{font-size:12px}
+}
+@media(max-width:365px){
+ #view.vale .hh-card .v-zone,.hh-lens{font-size:12px;padding-inline:2px}
+ .hh-lens svg,.hh-tabs .hh-chip{display:none}
+ .hh-act{padding:6px 1px}
+}
+@media(prefers-reduced-motion:reduce){.hh-edge{transition:none}}
+body.reduce-motion .hh-edge{transition:none}

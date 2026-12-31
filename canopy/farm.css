@@ -25,3 +25,65 @@
  .estate-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
  .estate-cards button{padding:10px}
 }
+#view:has(#farmFrame){padding-top:14px}
+#view:has(#farmFrame) .page-title{font-weight:850;letter-spacing:-.036em;color:#1b4937}
+#view:has(#farmFrame) .page-desc{font-size:14px;margin-top:3px}
+#view:has(#farmFrame) .page-heading{margin-bottom:10px}
+#view:has(#farmFrame) .page-aside button{font-weight:750;border-radius:13px;box-shadow:inset 0 1px #fffa,0 3px #b39962}
+#view:has(#farmFrame) .farm-chips{margin:3px 0 7px;gap:5px}
+#farmFrame{border:3px solid #96683e;background:#275d42 url('./vista.webp') center/cover;border-radius:21px;box-shadow:0 1px #ffd181,0 4px #603e26,0 11px 22px #331d1436}
+#farmFrame .farm-svg{display:block}
+.estate-toolbar{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:10px 0 8px}
+.estate-note{color:#516455;font-size:14px;text-align:right;word-break:keep-all;line-height:1.3}
+.estate-sky{box-shadow:inset 0 2px 6px #2c200a35;background:#e5decb;border-radius:14px;display:flex;padding:3px;gap:3px;flex:none}
+.estate-sky button{display:flex;align-items:center;justify-content:center;gap:7px;border:0;font-size:15px;font-weight:750;color:#405547;min-height:40px;border-radius:12px;padding:5px 17px;background:transparent}
+.estate-sky button[aria-pressed=true]{background:linear-gradient(#397253,#164736);box-shadow:inset 0 1px #fff7,0 2px #142f28;color:#fffced}
+.estate-sky span{width:17px;height:17px;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(at 33% 24%,#fff,var(--tone) 35%,#cc8b44);box-shadow:0 1px 2px #60492373}
+.estate-sky [data-sky19="1"] span{background:linear-gradient(#ef7959 20%,#ffdf82 63%,#a95f55 64%,#642950)}
+.estate-sky [data-sky19="2"] span{background:#ffe7a9}
+.estate-sky [data-sky19="2"] span:after{content:'';position:absolute;inset:-20% -12% 27% 25%;background:#2a465e;border-radius:50%}
+.estate-light>g{transition:opacity .52s ease}
+.estate-invite{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:95px;text-align:left;padding:15px 20px;margin:19px 0 0;border:1px solid #c4a767;border-radius:17px;background:linear-gradient(90deg,#051e22ed,#133e3c85 47%,#13332c1a),url('./pond.webp') center 93%/cover;color:#fff8db;box-shadow:0 3px #1a4336,0 7px 12px #2d36132e}
+.estate-invite b,.estate-invite small{display:block;text-shadow:0 2px 5px #0c1c16}
+.estate-invite b{font-size:21px;letter-spacing:-.03em}
+.estate-invite small{font-size:14px;margin-top:6px;font-weight:600;color:#e4f8e5;word-break:keep-all;text-wrap:balance}
+.estate-invite strong{flex:none;min-height:42px;display:flex;align-items:center;color:#67411c;padding:7px 16px;border-radius:12px;background:linear-gradient(#fffcda,#ffd581);box-shadow:inset 0 2px #fff9,0 3px #a96935;font-size:15px}
+.estate-invite:hover strong{filter:brightness(1.07)}
+.estate-cards button{overflow:hidden;isolation:isolate;border-color:#d3bf99;background:linear-gradient(#fffef5,#f6ebcf);box-shadow:inset 0 2px #fff,0 2px #c8b08a,0 5px 8px #836a391a}
+.estate-cards button:before{content:'';position:absolute;right:12px;bottom:4px;width:53px;height:53px;background:url('./items.webp') var(--icon) /400% 400%;filter:drop-shadow(0 3px 3px #3f34123b);z-index:-1}
+.estate-cards [data-estate=garden]{--icon:100% 0}
+.estate-cards [data-estate=field]{--icon:66.67% 33.33%}
+.estate-cards [data-estate=village]{--icon:33.33% 100%}
+.estate-cards [data-estate=catalog]{--icon:33.33% 66.67%}
+.estate-cards button i{display:none}
+.estate-cards span{font-weight:600}
+.estate-cards button b,.estate-cards button span{padding-right:47px;overflow-wrap:anywhere;word-break:keep-all}
+@media(max-width:1050px){
+ .estate-cards button:before{width:38px;height:38px;right:3px;top:3px}
+ .estate-cards button span{padding-right:0;margin-top:8px}
+ .estate-cards button b{padding-right:28px}
+}
+@media(max-width:760px){
+ #view:has(#farmFrame) .page-heading{gap:8px}
+ #view:has(#farmFrame) .page-aside button{min-height:40px}
+ #view:has(#farmFrame) .page-desc{font-size:13px}
+ #view:has(#farmFrame) .farm-chips{gap:3px}
+ .estate-toolbar{gap:6px}
+ .estate-sky{gap:1px}
+ .estate-sky button{min-height:39px;font-size:14px;gap:4px;padding:3px 9px}
+ .estate-note{font-size:12px;max-width:126px}
+ .estate-invite{padding:13px;min-height:81px;gap:6px}
+ .estate-invite b{font-size:18px}
+ .estate-invite small{font-size:13px;margin-top:4px}
+ .estate-invite strong{padding:6px 10px;font-size:14px}
+ #farmFrame{border-radius:15px;border-width:2px}
+ #farmFrame .estate-hit text{font-size:29px}
+ .estate-cards{margin-top:13px}
+}
+@media(max-width:370px){.estate-note{max-width:81px}.estate-sky button{padding-inline:6px}.estate-invite{padding:10px}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.reduce-motion) .estate-glow{animation:estate-drift 4.5s ease-in-out infinite alternate}
+ body:not(.reduce-motion) .estate-ripple{animation:estate-wave 3s ease-in-out infinite alternate}
+}
+@keyframes estate-drift{0%{transform:translate(-4px,-6px);opacity:.3}40%{opacity:.95}100%{transform:translate(14px,13px);opacity:.15}}
+@keyframes estate-wave{from{opacity:.14;transform:translateX(5px)}to{opacity:.69;transform:translateX(-8px)}}

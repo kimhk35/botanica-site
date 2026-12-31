@@ -1,4 +1,4 @@
-import {paintGifts} from './gifts.js?v=218';
+import {paintGifts} from './gifts.js?v=219';
 // Paint the existing screens in-place so their buttons, focus and game rules stay intact.
 const scenes={breed:1,catalog:2,archive:3,shop:4,market:5,auction:6,marble:7};
 const tiles=[1,50,99];

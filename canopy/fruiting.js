@@ -1,4 +1,4 @@
-import {bearing} from './orchard.js?v=218';
+import {bearing} from './orchard.js?v=219';
 // Nodes describe a growing shoot in side view. Fruit weight changes the
 // curvature of the supporting branch. The same anchor carries bud and fruit.
 const r=n=>Math.round(n*100)/100;

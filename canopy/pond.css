@@ -1,0 +1,51 @@
+#modalRoot .modal-wrap.pond19{width:min(535px,95vw);max-width:100%;max-height:94dvh;overflow:auto;padding:0;background:linear-gradient(160deg,#133d38,#092f36);color:#f4fae7;border:1px solid #bfc48c;border-radius:22px;box-shadow:inset 0 1px #fffbdb63,0 3px #857349,0 26px 90px #021919a6;word-break:keep-all}
+.pond19-top{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#002d2bcd,transparent),url('./pond.webp') center 3%/cover;border-bottom:2px solid #d9bd80;padding:14px 20px}
+.pond19-top :is(h2,small){margin:0;text-shadow:0 2px 6px #07150e;font-weight:850;letter-spacing:-.03em}
+.pond19-top h2{color:#fffce5;font-size:24px}
+.pond19-top small{color:#f8d780;font-size:14px}
+#modalRoot .pond19-top .modal-close{color:ivory;background:#123d32;border:1px solid #eedab6;width:43px;height:43px;border-radius:50%;font-size:24px}
+.pond19-panel{padding:15px 17px 18px;text-align:center}
+.pond19-panel button{color:inherit;cursor:pointer}
+.pond19-levels,.pond19-pool{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pond19-levels button,.pond19-start{min-height:44px;border:1px solid #799991;border-radius:14px;font-weight:750;font-size:15px;background:linear-gradient(#356458,#21483f);box-shadow:inset 0 1px #fffa,0 2px 2px #00171580;padding:6px}
+.pond19-levels b{font-size:13px;opacity:.85}
+.pond19-levels button[aria-pressed=true],.pond19 .pond19-start{color:#263c2d;background:linear-gradient(#fffbcd,#f6ce78);box-shadow:inset 0 2px #fffbd7,0 3px #997243;border-color:#f6d880}
+.pond19 .pond19-start{font-size:17px;min-width:44%;min-height:47px}
+.pond19 .pond19-instructions{margin:13px 4px;color:#ddeedc;font-size:15px;line-height:1.45;text-wrap:balance}
+.pond19-pool{isolation:isolate;padding:5% 5% 7%;background:url('./pond.webp') center/cover;border-radius:16px;box-shadow:inset 0 2px 13px #001311b3,0 1px #fff5ba69;border:1px solid #4b786d}
+.pond19-pool button{display:grid;place-items:center;position:relative;border:none;background:none;outline-offset:1px;min-height:50px;padding:0;touch-action:manipulation;isolation:isolate}
+.pond19-pool button:focus-visible{outline:3px dashed #ffed86;border-radius:45%}
+.pond19-pool button[aria-disabled=true]{cursor:default}
+.pond19-pool svg{width:100%;height:auto;max-height:min(15.3dvh,140px);overflow:visible;filter:drop-shadow(1px 3px 3px #0004)}
+.pond19-pool b{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%);font-size:clamp(16px,4.8vw,24px);color:white;font-weight:900;text-shadow:0 1px 5px #1f401b,0 1px 1px #2e391a}
+.pond19-pool .pond19-flower,.pond19-pool .fire19{opacity:0;transform:scale(.2);transition:opacity .14s,transform .34s cubic-bezier(.3,1.4,.6,1)}
+.pond19-pool .lit .fire19,.pond19-pool .open .pond19-flower{opacity:1;transform:none}
+.pond19-pool :is(.lit,.open) b{top:90%;font-size:14px;padding:2px 7px;border-radius:20px;background:#123b34}
+.pond19-pool .lit svg,.pond19-pool button[aria-disabled=false]:hover svg{filter:drop-shadow(0 0 8px #ffdf6c)}
+.pond19-pool .lit .ripples19{stroke:#fff58b;stroke-width:4;stroke-opacity:1}
+.pond19-pool .miss .ripples19{stroke:#ff9676;stroke-width:4;stroke-opacity:1}
+.pond19-hint{color:#ffe6a1;font-size:16px;font-weight:750;margin:7px 0 13px;line-height:1.45;text-wrap:balance}
+.pond19-dots,.pond19-tools,.pond19-tools label{display:flex;align-items:center;justify-content:center;gap:9px}
+.pond19-dots{margin-top:13px}
+.pond19-dots i{width:20px;height:8px;border:1px solid #bbddc59c;background:#061f1e;border-radius:8px 1px;box-shadow:0 1px #0004}
+.pond19-dots i.ok{background:#ffe498;box-shadow:0 0 8px #ffd36582}
+.pond19-tools{justify-content:space-between;gap:5px}
+.pond19-tools label{cursor:pointer;min-height:45px;font-size:15px;gap:6px}
+.pond19-tools input{accent-color:#e6b952;width:19px;height:19px}
+@media(max-width:370px),(max-height:645px){
+ .pond19-top{padding:9px 13px}
+ .pond19-panel{padding:10px 10px 14px}
+ .pond19-levels button{font-size:14px;padding-inline:2px}
+ .pond19 .pond19-instructions,.pond19-hint{font-size:14px;margin:10px 0}
+ .pond19-tools label{font-size:14px}
+}
+@media(max-height:450px) and (min-width:550px){
+ #modalRoot .modal-wrap.pond19{width:min(730px,96vw)}
+ .pond19-panel{display:grid;grid-template-columns:1.1fr 1fr;column-gap:12px;align-items:center}
+ .pond19-pool{grid-column:1;grid-row:1/6;padding:2%}
+ .pond19-pool svg{max-height:24dvh}
+ .pond19-dots{margin:0}
+}
+@media(prefers-reduced-motion:reduce){.pond19-pool *{transition:none!important}}
+.reduce-motion .pond19-pool *{transition:none!important}
+

@@ -1,8 +1,9 @@
+import {visitPond,doneToday} from './pond.js?v=219';
 // A single self-contained scene keeps the saved photograph and the playable map in sync.
-export function installFarm({state,ui,weather,season,seasonDay,esc,navigate,plants,animals,animalArt,rawArt,pot,decorArt,acc,openSeed,name,zone,thirsty,mature,mood,cropArt,cropStage}) {
+export function installFarm({state,ui,show,play,save,render,xp,log,weather,season,seasonDay,esc,navigate,plants,animals,animalArt,rawArt,pot,decorArt,acc,openSeed,name,zone,thirsty,mature,mood,cropArt,cropStage}) {
   let image;
   function backdrop() {
-    return image ||= fetch(new URL('./meadow14.webp',import.meta.url)).then(r=>{
+    return image ||= fetch(new URL('./vista.webp',import.meta.url)).then(r=>{
       if(!r.ok)throw Error('valley');
       return r.blob();
     }).then(blob=>new Promise((resolve,reject)=>{
@@ -12,110 +13,129 @@ export function installFarm({state,ui,weather,season,seasonDay,esc,navigate,plan
       read.readAsDataURL(blob);
     })).catch(()=>null);
   }
-  const label=(x,y,text,w=128)=>`<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-18" width="${w}" height="39" rx="18" fill="#28351f" opacity=".35"/><rect x="${-w/2}" y="-21" width="${w}" height="39" rx="18" fill="#103c31" stroke="#ffe0a0" stroke-width="2"/><text text-anchor="middle" y="6" font-size="21" font-weight="800" fill="#fff7d2">${esc(text)}</text></g>`;
-  const defs={
-    sky:['#a1dbe2','#f9dfb0'],lawn:['#b5d162','#759639'],roof:['#e18942','#a54224'],
-    wood:['#d9a361','#8d522e'],glass:['#b5e0d6','#4e9784'],shutter:['#359780','#134436'],
-    brick:['#c36635','#773727'],pond:['#74c8c0','#22848a'],soil:['#a1653e','#673922']
-  };
-  const resources='<defs>'+Object.entries(defs).map(([k,c])=>`<linearGradient id="estate-${k}" x2="0.2" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>`).join('')+`
-  <g id="estate-flower"><path d="M0 0q-4-13-12-14q12-1 14 8q6-11 14-10q-8 7-10 16" fill="#4c762f"/><path d="M2 0l-2-16" stroke="#5b7931" stroke-width="3"/><circle cy="-17" r="6" fill="currentColor"/><circle cy="-17" r="2.5" fill="#edaf35"/></g>
-  <pattern id="estate-plank" width="15" height="14" patternUnits="userSpaceOnUse"><path d="M0 0v14" stroke="#602510" opacity=".38" stroke-width="3"/></pattern>
+  const resources=`<defs>
+   <radialGradient id="gold-lamp"><stop stop-color="#fffedf"/><stop offset=".12" stop-color="#ffe489" stop-opacity=".96"/><stop offset=".45" stop-color="#ffb646" stop-opacity=".44"/><stop offset="1" stop-color="#ff8c1c" stop-opacity="0"/></radialGradient>
+   <radialGradient id="gold-mote"><stop stop-color="#fffce1"/><stop offset=".2" stop-color="#ffff85"/><stop offset="1" stop-color="#faff6b" stop-opacity="0"/></radialGradient>
+   <linearGradient id="dusk19" x1=".05" x2=".55" y2="1"><stop stop-color="#ffb753"/><stop offset=".47" stop-color="#bc493d"/><stop offset="1" stop-color="#512058"/></linearGradient>
+   <linearGradient id="night19" x1=".12" x2=".52" y2="1"><stop stop-color="#181852"/><stop offset=".56" stop-color="#082953"/><stop offset="1" stop-color="#031c39"/></linearGradient>
+   <linearGradient id="pond19-blue" x2="0" y2="1"><stop stop-color="#378991"/><stop offset="1" stop-color="#93dbbd"/></linearGradient>
+   <linearGradient id="soil19" x2="0" y2="1"><stop stop-color="#653625"/><stop offset=".7" stop-color="#8b502d"/><stop offset="1" stop-color="#bc7942"/></linearGradient>
+   <linearGradient id="beam19" x2="0" y2="1"><stop stop-color="#c6944e"/><stop offset="1" stop-color="#743b1b"/></linearGradient>
+   <linearGradient id="sign19" x2=".08" y2="1"><stop stop-color="#326449"/><stop offset="1" stop-color="#123933"/></linearGradient>
+   <pattern id="earth19grain" width="37" height="21" patternUnits="userSpaceOnUse">
+     <path d="M1 3l3 1M7 13l4-1M22 10l3-1M17 18l4-1M32 4h4M14 5l1 1M26 16h3" stroke="#ebb56e" stroke-opacity=".48" stroke-width="1.8" stroke-linecap="round"/>
+     <path d="M0 6h4M13 3h2M30 14l3-1M18 10h3M5 18h4M15 14h3" stroke="#241005" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
+   </pattern>
   </defs>`;
+  const label=(x,y,text,w=150)=>`<g data-placard="" transform="translate(${x} ${y})">
+    <rect x="${-w/2}" y="-20" width="${w}" height="51" rx="24" fill="#352318" opacity=".62"/>
+    <rect x="${-w/2}" y="-25" width="${w}" height="49" rx="24" fill="url(#sign19)" stroke="#ffe5a3" stroke-width="2.7"/>
+    <path d="M-7 24L0 32L7 24" fill="#ffe69d"/><text text-anchor="middle" font-weight="800" font-size="27" y="9" fill="#fff9dd">${text}</text></g>`;
   const group=(go,title,content)=>`<g class="fm-hit estate-hit" role="button" tabindex="0" aria-label="${esc(title)}" data-estate="${go}"><title>${esc(title)}</title>${content}</g>`;
   const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
-  function borders(x,y,n,spacing){
-    return repeat(n,i=>`<use href="#estate-flower" color="${['#fff5c8','#ffb59e','#ffe084','#d5acfc'][i%4]}" transform="translate(${x+i*spacing} ${y+i*27%14}) scale(${.6+i*7%8/10})"/>`);
+  const base=`<rect width="1200" height="690" fill="#98b56a"/><image class="estate-view" x="0" y="0" width="1200" height="690" preserveAspectRatio="none" href="./canopy/vista.webp"/>
+    <g pointer-events="none" fill="none" stroke-linecap="round" stroke="#effaff" stroke-width="2.3">
+      ${repeat(17,i=>`<path class="estate-ripple" style="animation-delay:-${i*.36}s" opacity=".57" d="M${i<6?624+i*14:87+i*71%326} ${i<6?219+i*17%40:499+i*49%156}q7 3 15 0t9 0"/>`)}
+    </g>`;
+  function lights(){
+    return `<g class="estate-light" pointer-events="none">
+     <g class="estate-sunset" opacity="0"><rect width="1200" height="690" fill="url(#dusk19)" opacity=".36"/><ellipse cx="103" cy="82" rx="513" ry="420" fill="url(#gold-lamp)" opacity=".68"/></g>
+     <g class="estate-night" opacity="0"><rect width="1200" height="690" fill="url(#night19)" opacity=".69"/>
+       <ellipse cx="670" cy="182" rx="210" ry="216" fill="#94e4fb" opacity=".08"/>
+       ${repeat(24,i=>`<circle cx="${385+i*37%491}" cy="${8+i*13%47}" r="${.6+i%3*.6}" fill="#effaff" opacity=".9"/>`)}
+       <path d="M636 8a20 20 0 1 0 17 29A22 22 0 0 1 636 8Z" fill="#fff8d9"/>
+     </g>
+     <g class="estate-lanterns" opacity="0">
+       ${[[64,247,84],[485,248,84],[944,251,59],[1046,246,64],[998,269,125],[229,85,48],[284,82,44],[335,83,38],[994,177,53],[1080,105,48],[1143,177,47],[932,120,45],[696,244,14]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.07}" fill="url(#gold-lamp)"/>`).join('')}
+       <ellipse cx="288" cy="285" rx="192" ry="109" fill="url(#gold-lamp)" opacity=".29"/>
+       ${repeat(42,i=>`<circle class="estate-glow" style="animation-delay:-${i*.47}s" fill="url(#gold-mote)" cx="${41+Math.round(556+542*Math.sin(i*5.771+7))}" cy="${438+Math.round(95+109*Math.cos(i*2.35))}" r="${3+i%7}"/>`)}
+     </g></g>`;
   }
-  const base = `<rect width="1200" height="690" fill="url(#estate-sky)"/><path d="M0 172Q240 88 480 178T970 150L1200 152V690H0Z" fill="url(#estate-lawn)"/><image class="estate-view" x="0" y="0" width="1200" height="690" preserveAspectRatio="none"/>
-    <path d="M825 700Q890 580 839 423Q797 289 868 171M837 420Q623 385 436 478Q306 513 127 476" fill="none" stroke="#b97b3e" stroke-width="44" stroke-linecap="round" opacity=".45"/>
-    <path d="M825 700Q890 580 839 423Q797 289 868 171M837 420Q623 385 436 478Q306 513 127 476" fill="none" stroke="#f3d9a2" stroke-width="39" stroke-linecap="round"/>
-    <path d="M825 700Q890 580 839 423Q797 289 868 171" fill="none" stroke="#ffe7ba" opacity=".9" stroke-width="22" stroke-dasharray="6 11"/>
-    <ellipse cx="200" cy="606" rx="174" ry="62" fill="#6a9237" opacity=".7"/>
-    <ellipse cx="202" cy="602" rx="153" ry="53" fill="url(#estate-pond)" stroke="#b4a26c" stroke-width="9"/>
-    <path d="M98 593q12-7 24 0t24 0M219 633q12-7 24 0t24 0M195 575q12-7 24 0t24 0" fill="none" stroke="#beebe0" stroke-width="3"/>
-    ${repeat(9,i=>`<ellipse cx="${55+i*9}" cy="${604+i*5}" rx="15" ry="8" fill="${i%2?'#98ae5c':'#6d923e'}"/>`)}
-    ${repeat(6,i=>`<ellipse cx="${240+i*13}" cy="${583+(i%2)*11}" rx="13" ry="6" fill="#92b240"/>`)}
-    ${borders(8,534,14,14)}${borders(275,642,10,13)}${borders(1145,637,5,12)}`;
-  const glasshouse=group('garden','온실 열기',`
-    <ellipse cx="263" cy="461" rx="236" ry="28" fill="#382800" opacity=".23"/>
-    <path d="M45 455V211L245 112 444 211V455Z" fill="url(#estate-glass)" stroke="#184c3c" stroke-width="10" stroke-linejoin="round"/>
-    <path d="M444 211l44-27v237l-44 34z" fill="#356754" stroke="#254d38" stroke-width="4"/>
-    <path d="M245 112l45-22 198 94-44 27z" fill="#75b79b" stroke="#265f45" stroke-width="6"/>
-    <path d="M96 219l-45 80v-44l20-36M322 219l-89 153v-36l66-117M418 219l-93 158v-65l55-93" fill="#fbfff6" opacity=".23"/>
-    <path d="M145 165v288M245 115v334M345 165v288M46 216h396" fill="none" stroke="#f8f5cd" opacity=".78" stroke-width="5"/>
-    <path d="M34 216l211-105 206 101M451 212l43-25" fill="none" stroke="#194837" stroke-width="15" stroke-linecap="round"/>
-    <path d="M34 212l211-105 206 101M451 208l43-25" fill="none" stroke="#ffdf99" stroke-width="4" stroke-linecap="round"/>
-    ${[310,438].map(y=>`<rect x="38" y="${y}" width="416" height="16" rx="3" fill="url(#estate-wood)"/><path d="M38 ${y}h416" stroke="#ffdf9b" stroke-width="4"/>`).join('')}
-    <rect x="28" y="450" width="435" height="21" rx="6" fill="url(#estate-shutter)"/>
-    ${label(245,162,'온실　→')}`);
-  const stable=group('village','동물마을 열기',`
-    <ellipse cx="1032" cy="346" rx="143" ry="30" opacity=".24" fill="#432913"/>
-    <path d="M926 347V228l93-70 96 70v119z" fill="url(#estate-brick)"/>
-    <path d="M926 347V228l93-70 96 70v119z" fill="url(#estate-plank)"/>
-    <path d="M1115 347l57-27V210l-57 19z" fill="#773421" stroke="#f7cd89" stroke-width="4"/>
-    <path d="M913 240l106-91 60-12 106 74-69 25-97-75z" fill="url(#estate-roof)"/>
-    <path d="M1036 148l101 80M1050 144l104 78M1066 141l101 74" stroke="#773421" stroke-width="4" opacity=".6"/>
-    <path d="M912 240l107-83 97 80 68-26M930 232v113h184V233" stroke="#ffedc4" stroke-width="8" fill="none" stroke-linejoin="round"/>
-    <rect x="983" y="254" width="73" height="91" fill="#673820" stroke="#ffe6aa" stroke-width="6"/>
-    <path d="M983 254l73 91M983 345l73-91" stroke="#ffe6aa" stroke-width="5"/>
-    <rect x="1002" y="195" width="32" height="30" rx="5" fill="#1d483d" stroke="#ffedc4" stroke-width="4"/>
-    ${label(1016,124,'동물마을　→',164)}
-    <path d="M883 389H1187M883 412H1187" stroke="#ab8844" stroke-width="10"/>
-    <path d="M883 386H1187M883 409H1187" stroke="#fff0c8" stroke-width="9"/>
-    ${repeat(7,i=>`<path d="M${887+i*49} 367v61" stroke="#fbe1a6" stroke-width="10" stroke-linecap="round"/>`)}
-    ${borders(884,424,8,11)}${borders(1099,416,9,11)}`);
-  function fields(f) {
-    const mini=(kind,y)=>{
-      const all=f[kind], wet=kind==='paddy';
-      const slices=all.map((tile,i)=>{
-        const cx=33+(i+.5)*276/all.length;
-        return `<g transform="translate(${cx} 0)"><path d="M0 0v56" stroke="${wet?'#bce2d4':'#89512e'}" stroke-width="6"/>
-         ${tile.crop?repeat(Math.max(1,Math.floor(7/all.length)),k=>`<g transform="translate(${(k-(Math.max(1,Math.floor(7/all.length))-1)/2)*34} 44) scale(.85)">${cropArt(tile.crop,{progress:tile.progress})}</g>`):''}</g>`;
-      }).join('');
-      return `<g transform="translate(0 ${y})"><path d="M28 2h286l-10 67H18Z" fill="url(#estate-wood)" stroke="#693e1d" stroke-width="3"/><path d="M28 0h286l-10 56H18Z" fill="${wet?'url(#estate-pond)':'url(#estate-soil)'}" stroke="#e1b374" stroke-width="5"/>${slices}</g>`;
+  const glasshouse=group('garden','온실 열기',`<path fill="transparent" d="M21 194L69 122 280 22 501 133 528 194Z"/>${label(277,147,'온실',121)}`);
+  const stable=group('village','동물마을 열기',`<path fill="transparent" d="M852 234L988 114 1176 150 1196 305 855 320Z"/>${label(1033,130,'동물마을',174)}`);
+  const pond=group('pond','수련 연못에서 반딧불이 놀이',`<ellipse cx="217" cy="564" rx="187" ry="78" fill="transparent"/>${label(192,525,'수련 연못',179)}`);
+  function bed(x,y,w,h,wet,n){
+    const soil=wet?'pond19-blue':'soil19';
+    const shape=`M${x+12} ${y}h${w-17}l5 ${h}h-${w}Z`;
+    return `<path d="${shape}" transform="translate(4 17)" fill="#312519" stroke="#312519" opacity=".32" stroke-width="9"/>
+       <path d="${shape}" transform="translate(0 10)" fill="url(#beam19)" stroke="#74471c" stroke-width="6" stroke-linejoin="round"/>
+       <path d="${shape}" fill="url(#${soil})" stroke="#c58c4b" stroke-width="7" stroke-linejoin="round"/>
+       <path d="M${x-1} ${y+h-2}h${w+2}M${x+11} ${y-3}h${w-18}" stroke="#ffe5a2" stroke-width="3"/>
+       ${wet?'':`<path d="${shape}" fill="url(#earth19grain)"/>`}
+       <path d="M${x+15} ${y+3}h${w-25}" stroke="#41291b" stroke-opacity=".32" stroke-width="5"/>
+       ${repeat(4,i=>`<circle cx="${x+9+i*(w-18)/3}" cy="${y+h+5}" r="2.3" fill="#563425" stroke="#dda857"/>`)}
+       ${repeat(wet?5:4,i=>`<path d="M${x+16} ${y+6+i*(h-10)/5}h${w-25}" stroke="${wet?'#d5ffff':'#4a1c0d'}" stroke-width="${wet?1.7:4}" stroke-linecap="round" opacity=".52" stroke-dasharray="${wet?'11 24 5 26':'none'}"/>`)}
+       ${repeat(n-1,i=>`<path d="M${x+10+(i+1)*(w-18)/n} ${y+3}l-4 ${h-6}" stroke="#fcd590" opacity=".53" stroke-width="3"/>`)}`;
+  }
+  function fields(f){
+    const row=(kind,x,y,w)=>{const list=f[kind];
+      return bed(x,y,w,43,kind==='paddy',list.length)+list.map((tile,i)=>tile.crop?
+        `<g transform="translate(${x+7+(i+.5)*(w-10)/list.length} ${y+26}) scale(${Math.min(.9,10/list.length)})">${cropArt(tile.crop,{progress:tile.progress})}</g>`:'').join('');
     };
-    return group('field','들판 열기',`<g transform="translate(485 213) skewX(-3)">${mini('paddy',0)}${mini('dry',79)}${label(173,-29,'들판　→')}</g>`);
+    return group('field','들판 열기',row('paddy',561,292,235)+row('dry',550,354,222)+label(668,249,'들판',124));
   }
+
   const place=(svg,x,y,w,h)=>svg.replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
   function growing(s){
-    let out='';
-    const locked=s.unlocked<=8, rows=Math.max(1,Math.ceil((s.unlocked-8)/4));
-    const y=locked?485:419;
-    out+=group(locked?'expand':'garden',locked?'화분 늘리기':'바깥 텃밭 열기',`<rect x="449" y="${y+9}" width="348" height="${rows*82}" rx="14" fill="#673e1a"/><rect x="449" y="${y}" width="348" height="${rows*82}" rx="14" fill="url(#estate-soil)" stroke="#dab379" stroke-width="5"/>
-    ${repeat(rows*4,i=>`<path d="M468 ${y+11+i*20}h310" stroke="#552f1c" stroke-width="7" stroke-linecap="round"/>`)}
-    ${locked?label(625,526,'＋ 텃밭 열기',174):label(624,391,'바깥 텃밭',144)}`);
-    if(locked)out+=borders(443,585,23,16);
+    const locked=s.unlocked<=8,rows=Math.max(1,Math.ceil((s.unlocked-8)/4));
+    const y=locked?460:462-Math.max(0,rows-3)*26;
+    let out=group(locked?'expand':'garden',locked?'화분 늘리기':'바깥 텃밭 열기',
+      repeat(rows,i=>bed(412-i*5,y+i*63,275,47,false,4))+(locked?label(552,476,'＋ 텃밭 열기',195):''));
     const planter=pot();
     for(let i=0;i<s.unlocked;i++){
-      const inside=i<8, plant=s.plots[i],species=plants[plant?.speciesId];
-      const x=inside?43+i%4*101:454+i%4*85;
-      const y=inside?201+Math.floor(i/4)*129:413+Math.floor((i-8)/4)*82;
-      const w=inside?101:78,h=inside?111:87;
+      const inside=i<8,plant=s.plots[i],species=plants[plant?.speciesId],r=Math.floor(i/4);
+      const x=inside?91+i%4*94:416+i%4*67-(r-2)*5;
+      const top=inside?182+r*91:y-62+(r-2)*63;
+      const w=inside?95:68,h=inside?101:88;
       const svg=plant?rawArt(species,plant.progress,{plot:plant,potSVG:inside?planter:''}):inside?`<svg viewBox="0 0 160 151">${planter}</svg>`:'';
       const msg=(i+1)+'번 '+(plant?species.name+' '+Math.round(plant.progress)+'%':'빈 화분에 심기');
       const tag=plant?(plant.progress>=100?'수확':thirsty(plant)?'물':''):'+';
-      const tile=place(svg.replace('viewBox="0 0 160 151"','viewBox="28 6 104 145"'),x,y,w,h);
-      const indicator=tag==='물'?`<g transform="translate(${x+w-16} ${y+27})"><circle r="14" fill="#114a4c" stroke="#c2ece3" stroke-width="2"/><path d="M0-10C-3-5-7 0-7 3a7 7 0 0 0 14 0C7 0 3-5 0-10" fill="#a5e9fd"/><path d="M-4 2q-1 3 3 4" stroke="#fff" stroke-width="2" fill="none"/></g>`:
-        tag?`<g transform="translate(${x+w/2} ${plant?y+18:y+h-40})"><rect x="-20" y="-14" width="40" height="28" rx="13" fill="${plant?'#efd27a':'#164b41'}" stroke="#fff9d6" stroke-width="2"/><text text-anchor="middle" font-weight="800" font-size="16" y="6" fill="${plant?'#442916':'#fff8d8'}">${tag}</text></g>`:'';
-      out+=`<g class="fm-hit estate-hit" tabindex="0" role="button" aria-label="${esc(msg)}" ${plant?'data-farm-plot':'data-estate-empty'}="${i}"><title>${esc(msg)}</title><rect x="${x+3}" y="${y+10}" width="${w-5}" height="${h-7}" fill="transparent"/>${tile}${indicator}</g>`;
+      const tile=place(svg.replace('viewBox="0 0 160 151"','viewBox="10 5 140 146"'),x,top,w,h);
+      const indicator=tag?`<g data-placard="" transform="translate(${x+(plant?w*.79:w*.5)} ${plant?top+22:top+h-42})"><rect x="${tag.length>1?-27:-17}" y="-17" width="${tag.length>1?54:34}" height="34" rx="17" fill="${tag==='물'?'#165171':plant?'#ffda72':'#114336'}" stroke="#fff7c5" stroke-width="2.4"/><text text-anchor="middle" font-weight="800" font-size="${plant?20:29}" y="${plant?7:10}" fill="${plant&&tag!=='물'?'#45270d':'#fffcee'}">${tag}</text></g>`:'';
+      out+=`<g class="fm-hit estate-hit" tabindex="0" role="button" aria-label="${esc(msg)}" ${plant?'data-farm-plot':'data-estate-empty'}="${i}"><title>${esc(msg)}</title><rect x="${x+1}" y="${top+9}" width="${w-2}" height="${h-9}" fill="transparent"/><ellipse cx="${x+w*.52}" cy="${top+h-8}" rx="${w*.36}" ry="6" fill="#382014" opacity=".37"/>${tile}${indicator}</g>`;
     }
     return out;
   }
   function friends(s){
-    let out=(s.village?.decor||[]).slice(0,12).map(a=>`<svg x="${830+a.x*2.7}" y="${357+(a.y-40)*2.8}" width="92" height="80" viewBox="0 0 126 110">${decorArt(a.type)}</svg>`).join('');
+    let out=(s.village?.decor||[]).slice(0,12).map(a=>`<svg x="${817+a.x*2.81}" y="${322+Math.min(100,Math.max(0,a.y))*1.54}" width="83" height="80" viewBox="0 0 126 110">${decorArt(a.type)}</svg>`).join('');
     const count=s.animals.length;
     const cols=count>6?4:Math.min(3,count),rows=Math.ceil(count/cols)||1;
     s.animals.forEach((a,i)=>{
-      const size=Math.min(mature(a)?133:106,310/cols+10,220/rows+14);
-      const x=880+(i%cols+.5)*310/cols-size/2;
-      const y=441+(Math.floor(i/cols)+.72)*(208/rows)-size*.8;
+      const size=Math.min(mature(a)?139:106,328/cols+8,178/rows+18);
+      const x=831+(i%cols+.5)*319/cols-size/2;
+      const y=350+(Math.floor(i/cols)+.82)*(179/rows)-size*.85+(i%2?11:-4);
       const markup=animalArt(animals[a.species],a.fur,{adult:mature(a),mood:mood(a),acc:acc(a)}).replace('viewBox="0 0 120 120"','viewBox="14 22 92 92"');
-      out+=`<g class="fm-hit estate-hit" tabindex="0" role="button" aria-label="${esc(name(a))}" data-farm-animal="${esc(a.id)}"><title>${esc(name(a))}</title><ellipse cx="${x+size*.5}" cy="${y+size*.93}" rx="${size*.36}" ry="9" fill="#443319" opacity=".3"/>${place(markup,x,y,size,size)}</g>`;
+      out+=`<g class="fm-hit estate-hit" tabindex="0" role="button" aria-label="${esc(name(a))}" data-farm-animal="${esc(a.id)}"><title>${esc(name(a))}</title><ellipse cx="${x+size*.5}" cy="${y+size*.93}" rx="${size*.36}" ry="9" fill="#382d15" opacity=".38"/>${place(markup,x,y,size,size)}</g>`;
     });
     return out;
   }
+  const skies=new WeakMap();
+  function setLight(s,index,root){
+    skies.set(s,index);
+    root.querySelector('.estate-fg').setAttribute('opacity',index===2?'.87':index===1?'.95':'1');
+    for(const [i,v] of ['sunset','night','lanterns'].entries()){
+      root.querySelector('.estate-'+v).setAttribute('opacity',i===2?(index===1?.65:index===2?1:0):Number(index===i+1));
+    }
+    home.querySelectorAll('[data-sky19]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.sky19===index)));
+    home.querySelector('.estate-note').textContent=['낮','노을','밤'][index]+' 풍경　/　게임 시간은 그대로예요.';
+  }
+  const names=['낮','노을','밤'];
+  const fills=['#ffe08d','#ff9767','#c9e3fb'];
+  function toolbar(s,root){
+    const frame=root.parentElement;
+    frame.insertAdjacentHTML('beforebegin',`<div class="estate-toolbar">
+     <div class="estate-sky" role="group" aria-label="정원 조명">${names.map((title,i)=>`<button type="button" data-sky19="${i}"><span style="--tone:${fills[i]}" aria-hidden="true"></span>${title}</button>`).join('')}</div>
+     <small class="estate-note" aria-live="polite"></small></div>`);
+    const win=doneToday(s);
+    frame.insertAdjacentHTML('afterend',`<button type="button" data-estate="pond" class="estate-invite">
+      <span><b>수련 연못</b><small>반딧불이가 지나간 순서를 기억해요</small></span>
+      <strong>${win?'다시 놀기':'꽃 피우기'}　›</strong></button>${summary(s)}`);
+    setLight(s,skies.get(s)||0,root);
+    for(const el of home.querySelectorAll('[data-sky19]'))el.onclick=()=>setLight(s,+el.dataset.sky19,root);
+  }
+
   function navigateTo(go){
+    if(go==='pond')return visitPond({state,show,play,save,render,xp,log});
     if(go==='village')ui.villageTab='town';
     if(go==='expand'){ui.shopTab='pots';go='shop'}
     if(go==='field')ui.fieldTab='farm';
@@ -158,7 +178,7 @@ export function installFarm({state,ui,weather,season,seasonDay,esc,navigate,plan
     root.setAttribute('font-family','sans-serif');
     root.setAttribute('width','1200');
     root.setAttribute('height','690');
-    root.innerHTML=resources+base+glasshouse+fields(s.field)+stable+growing(s)+friends(s)+
+    root.innerHTML=resources+base+lights()+'<g class="estate-fg">'+fields(s.field)+growing(s)+friends(s)+'</g>'+glasshouse+stable+pond+
       `<text x="1180" y="674" text-anchor="end" fill="#fff5cf" stroke="#17392e" paint-order="stroke" stroke-width="4" font-size="17" font-weight="700">${esc(s.name)}　/　DAY ${s.day}　/　BOTANICA</text>`;
     root.addEventListener('keydown',ev=>{
       const n=ev.target.closest('.estate-hit');
@@ -171,17 +191,17 @@ export function installFarm({state,ui,weather,season,seasonDay,esc,navigate,plan
     home.querySelector('.page-title').textContent=s.name;
     home.querySelector('.page-desc').textContent=season().name+' '+seasonDay()+'일째　/　'+weather(s.day)[0]+'　/　화분이나 친구를 눌러 돌보세요.';
     const photo=home.querySelector('[data-action="farm-photo"]');
-    photo.textContent='사진 저장';
+    photo.textContent='사진 저장';photo.title='표지판을 빼고 지금 풍경을 사진으로 저장해요';
     photo.before(Object.assign(document.createElement('button'),{type:'button',className:'estate-zoom',textContent:'크게 보기'}));
     photo.previousElementSibling.setAttribute('data-estate-zoom','');
     photo.previousElementSibling.setAttribute('aria-pressed','false');
-    root.parentElement.insertAdjacentHTML('afterend',summary(s));
+    toolbar(s,root);
     photo.disabled=true;
     backdrop().then(src=>{
       if(!root.isConnected)return;
       const landscape=root.querySelector('.estate-view');
       if(src)landscape.setAttribute('href',src);
-      else landscape.remove();
+      else landscape.removeAttribute('href');
       photo.disabled=false;
     });
   }
