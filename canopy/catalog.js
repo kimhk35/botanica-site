@@ -1,4 +1,4 @@
-import {phase} from './growth.js?v=215';
+import {phase} from './growth.js?v=216';
 // The selected specimen stays in this view controller only. No save data changes.
 function makeCatalog({
   getState, speciesById, plantArt, escapeHtml, showModal, modalHead, closeModal,
@@ -42,10 +42,11 @@ function makeCatalog({
     function present(n, init=false) {
       if (progress===n && !init) return;
       progress = n;
-      scrub.value = String(n);
+      const shown=n===100?100:Math.min(99,Math.round(n));
+      scrub.value = String(shown);
       scrub.style.setProperty('--folio-pct',n+'%');
-      scrub.setAttribute('aria-valuetext', n+'% '+info(n));
-      meter.textContent = n+'%';
+      scrub.setAttribute('aria-valuetext', shown+'% '+info(n));
+      meter.textContent = shown+'%';
       keys.forEach((key,i) => key.setAttribute('aria-pressed',String(n===milestones[i])));
       dialog.classList.toggle('folio-ripe',n===100);
       for (const [i,p] of plants.entries()) {
@@ -77,10 +78,10 @@ function makeCatalog({
       const stepped=document.body.classList.contains('reduce-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
       timer=setInterval(()=>{
         if(!dialog.isConnected){dispose();return}
-        const next=stepped ? milestones.find(n=>n>progress) : Math.min(100,progress+1);
+        const next=stepped ? milestones.find(n=>n>progress) : Math.min(100,progress+(progress<54?.75:.5));
         present(next??100);
         if(progress===100)pause();
-      },stepped?1050:72);
+      },stepped?1050:48);
     }
     play.addEventListener('click',run);
     scrub.addEventListener('input',()=>{present(+scrub.value);pause()});

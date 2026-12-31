@@ -1,4 +1,4 @@
-import {phase} from './growth.js?v=215';
+import {phase} from './growth.js?v=216';
 const samples=[0,18,44,74,100];
 const icons={
  play:'M7 4v16l13-8z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',again:'M4 11a8 8 0 1 1 2 6M4 11V4M4 11h7',
@@ -30,6 +30,10 @@ export function installViewer({state,plants,art,esc,show,openPot}){
    const marks=(p.album||[]).filter(f=>Number.isFinite(f.progress)&&f.day<state().day).concat({day:state().day,progress:p.progress});
    const now=marks.length-1,many=pots.length>1;
    const label=n=>phase(plant,n);
+   const fruit=['열매 성장','익는 중','열매 맺힘'].includes(label(86));
+   const bloom=label(100)==='만개';
+   const clip=fruit?'꽃과 열매':bloom?'꽃 피기':plant.group==='cacti'?'몸통 성장':plant.group==='ferns'?'잎 펼침':'새잎 보기';
+   const startAt=fruit?55:bloom?52:22;
    panel.className='observation';
    panel.parentElement.setAttribute('aria-label','온실 관찰하기');
    panel.innerHTML=`<div class="observatory">
@@ -53,7 +57,7 @@ export function installViewer({state,plants,art,esc,show,openPot}){
      </section>
      <section class="ob-film" aria-label="성장 미리보기">
        <div class="ob-controls"><div><strong>성장 미리보기</strong><span class="ob-value"></span></div>
-        <button type="button" data-ob-play></button></div>
+        <div class="ob-buttons"><button type="button" data-ob-closeup aria-label="${clip} 확대 재생">${glyph('zoom')}${clip}</button><button type="button" data-ob-play></button></div></div>
        <input class="ob-progress" type="range" min="0" max="100" step="1" value="0" aria-label="미리 볼 성장률" />
        <div class="ob-frames">${samples.map(n=>`<button type="button" data-ob-frame="${n}" aria-label="${n}% ${esc(label(n))} 미리보기" aria-pressed="false"><span aria-hidden="true">${art(plant,n)}</span><b>${n}%</b></button>`).join('')}</div>
      </section>
@@ -61,7 +65,25 @@ export function installViewer({state,plants,art,esc,show,openPot}){
    const q=sel=>panel.querySelector(sel);
    const frame=q('.observe-plant'),clock=q('.ob-progress'),days=q('.ob-days'),button=q('[data-ob-play]'),zoom=q('.ob-zoom'),inspector=q('[data-inspect]'),back=q('.ob-return');
    const cells=Array.from(panel.querySelectorAll('[data-ob-frame]'));
-   let raf=0,pos=0,preview=false,expanded=false,previous=now;
+   let raf=0,pos=0,preview=false,expanded=false,previous=now,viewProgress=0,detail=false;
+   const enlarge=q('[data-ob-closeup]');
+   const reduced=()=>document.body.classList.contains('reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+   // Reframe a single specimen in plant coordinates. The artwork must stay
+   // vector-sharp even when a flower is followed far away from the pot.
+   function reframe(){
+     const svg=frame.firstElementChild;
+     if(!svg)return;
+     if(!expanded){svg.setAttribute('viewBox','0 0 160 151');return}
+     const point=svg.querySelector('[data-bot-focus]')?.dataset.botFocus.split(' ').map(Number);
+     const t=viewProgress/100,stiff=plant.group==='aquatic'||plant.group==='succulents';
+     const y0=113-(stiff?19:51)*Math.min(1,1.25*t);
+     const k=point?Math.max(0,Math.min(1,(t-.56)/.112)):0;
+     const x=point?80+(point[0]-80)*k:80;
+     const y=point?y0+(point[1]-y0)*k:y0;
+     const w=detail&&fruit?62:expanded&&t<.22?65+65*t:80;
+     const h=w*151/160;
+     svg.setAttribute('viewBox',[x-w/2,y-h/2,w,h].map(n=>n.toFixed(2)).join(' '));
+   }
    function playbackLabel(){
      button.innerHTML=raf?glyph('pause')+'멈춤':pos===100?glyph('again')+'다시 보기':glyph('play')+(pos?'계속 보기':'재생');
    }
@@ -73,6 +95,8 @@ export function installViewer({state,plants,art,esc,show,openPot}){
    function pauseHidden(){if(document.hidden)stop()}
    function setZoom(on){
      expanded=on;
+     if(!on)detail=false;
+     reframe();
      panel.classList.toggle('ob-expanded',on);
      zoom.setAttribute('aria-pressed',String(on));
      zoom.setAttribute('aria-label',on?'전체 모습':'식물 확대');
@@ -85,10 +109,10 @@ export function installViewer({state,plants,art,esc,show,openPot}){
    function paint(n,source){
      frame.innerHTML=source;
      const progress=Math.max(0,Math.min(100,n));
-     panel.style.setProperty('--ob-focus',(75-32*(progress/100))+'%');
+     viewProgress=progress;reframe();
      q('.ob-trace').setAttribute('stroke-dashoffset',100-progress);
      q('.ob-pin').setAttribute('transform','rotate('+(progress*2.60-130)+')');
-     q('.ob-mode').textContent=(preview?'예시':previous===now?'오늘':'기록')+'　'+label(n)+' '+Math.round(n)+'%';
+     q('.ob-mode').textContent=(preview?'예시':previous===now?'오늘':'기록')+'　'+label(n)+' '+(n>=100?100:Math.min(99,Math.round(n)))+'%';
      notes();
    }
    function nav(mode){
@@ -104,15 +128,16 @@ export function installViewer({state,plants,art,esc,show,openPot}){
      }
    }
    function scrub(n){
-     pos=n;clock.value=n;
+     pos=n;clock.value=n>=100?100:Math.min(99,Math.round(n));
      clock.style.setProperty('--played',n+'%');
-     clock.setAttribute('aria-valuetext',label(n)+' '+n+'%');
-     q('.ob-value').textContent=preview?label(n)+' '+n+'%':label(0)+'부터 다 자랄 때까지';
+     clock.setAttribute('aria-valuetext',label(n)+' '+clock.value+'%');
+     q('.ob-value').textContent=preview?label(n)+' '+clock.value+'%':label(0)+'부터 다 자랄 때까지';
      const nearest=samples.reduce((a,b)=>Math.abs(a-n)<=Math.abs(b-n)?a:b);
      cells.forEach(el=>el.setAttribute('aria-pressed',String(preview&&+el.dataset.obFrame===nearest)));
    }
    function record(k){
      stop();previous=k;preview=false;
+     if(detail)setZoom(false);
      nav(k===now?'today':'past');
      const mark=marks[k];
      if(days)days.value=k;
@@ -129,12 +154,20 @@ export function installViewer({state,plants,art,esc,show,openPot}){
    }
    function play(){
      if(raf)return stop();
-     if(pos===100||!preview)simulate(0);
+     if(pos===100||!preview)simulate(detail?startAt:0);
      const base=pos,startTime=performance.now();
+     const step=detail?42:45;
+     let last=-step;
+     const duration=p=>Math.min(p,55)*64+Math.max(p-55,0)*(detail?141:98);
+     const percent=ms=>ms<55*64?ms/64:55+(ms-55*64)/(detail?141:98);
      const tick=t=>{
        if(!frame.isConnected||document.hidden)return stop();
-       const n=Math.min(100,base+Math.floor(Math.max(0,t-startTime)/78));
-       if(n!==pos)simulate(n);
+       const elapsed=Math.max(0,t-startTime);
+       const n=Math.min(100,percent(duration(base)+elapsed));
+       if(n===100||elapsed-last>=(reduced()?360:step)){
+         last=elapsed;
+         simulate(n);
+       }
        if(n===100)return stop();
        raf=requestAnimationFrame(tick);
      };
@@ -163,6 +196,14 @@ export function installViewer({state,plants,art,esc,show,openPot}){
      if(!preview)simulate(+clock.value);
    });
    cells.forEach(el=>el.onclick=()=>{stop();simulate(+el.dataset.obFrame)});
+   enlarge.onclick=()=>{
+     stop();
+     if(q('.tr-compare'))q('[data-tr-compare]').click();
+     detail=true;
+     setZoom(true);
+     simulate(startAt);
+     play();
+   };
    button.onclick=play;
    back.onclick=()=>{record(now);inspector.focus({preventScroll:true})};
    record(now);

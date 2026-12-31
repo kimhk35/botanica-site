@@ -1,5 +1,5 @@
 // BOTANICA web release. Validate the HTML before replacing a complete offline copy.
-const CACHE = 'botanica-2.15.0-web1';
+const CACHE = 'botanica-2.16.0-web1';
 const PRE = [
   "index.html",
   "manifest.webmanifest",
@@ -33,50 +33,50 @@ const PRE = [
   "sfx/unlock.mp3",
   "sfx/water.mp3",
   "canopy/biomes.webp",
-  "canopy/catalog.css?v=215",
-  "canopy/catalog.js?v=215",
-  "canopy/characters.css?v=215",
-  "canopy/characters.js?v=215",
+  "canopy/catalog.css?v=216",
+  "canopy/catalog.js?v=216",
+  "canopy/characters.css?v=216",
+  "canopy/characters.js?v=216",
   "canopy/districts.webp",
-  "canopy/entry.css?v=215",
-  "canopy/entry.js?v=215",
-  "canopy/farm.css?v=215",
-  "canopy/farm.js?v=215",
-  "canopy/field.css?v=215",
-  "canopy/field.js?v=215",
-  "canopy/flora.js?v=215",
-  "canopy/furniture.js?v=215",
-  "canopy/gallery.css?v=215",
-  "canopy/gallery.js?v=215",
-  "canopy/gifts.js?v=215",
-  "canopy/glass.css?v=215",
-  "canopy/glass.js?v=215",
+  "canopy/entry.css?v=216",
+  "canopy/entry.js?v=216",
+  "canopy/farm.css?v=216",
+  "canopy/farm.js?v=216",
+  "canopy/field.css?v=216",
+  "canopy/field.js?v=216",
+  "canopy/flora.js?v=216",
+  "canopy/furniture.js?v=216",
+  "canopy/gallery.css?v=216",
+  "canopy/gallery.js?v=216",
+  "canopy/gifts.js?v=216",
+  "canopy/glass.css?v=216",
+  "canopy/glass.js?v=216",
   "canopy/glasshouse.webp",
-  "canopy/greenhouse.css?v=215",
-  "canopy/greenhouse.js?v=215",
+  "canopy/greenhouse.css?v=216",
+  "canopy/greenhouse.js?v=216",
   "canopy/house14.webp",
   "canopy/island.webp",
   "canopy/items.webp",
-  "canopy/look.js?v=215",
+  "canopy/look.js?v=216",
   "canopy/meadow14.webp",
-  "canopy/mobile.css?v=215",
-  "canopy/museum.css?v=215",
-  "canopy/museum.js?v=215",
+  "canopy/mobile.css?v=216",
+  "canopy/museum.css?v=216",
+  "canopy/museum.js?v=216",
   "canopy/orchard14.webp",
-  "canopy/press.css?v=215",
-  "canopy/press.js?v=215",
-  "canopy/tabletop.css?v=215",
-  "canopy/tabletop.js?v=215",
-  "canopy/terrace.css?v=215",
-  "canopy/terrace.js?v=215",
-  "canopy/toolshed.css?v=215",
-  "canopy/toolshed.js?v=215",
-  "canopy/trail.css?v=215",
-  "canopy/trail.js?v=215",
-  "canopy/village.css?v=215",
-  "canopy/village.js?v=215",
-  "canopy/water.css?v=215",
-  "canopy/water.js?v=215",
+  "canopy/press.css?v=216",
+  "canopy/press.js?v=216",
+  "canopy/tabletop.css?v=216",
+  "canopy/tabletop.js?v=216",
+  "canopy/terrace.css?v=216",
+  "canopy/terrace.js?v=216",
+  "canopy/toolshed.css?v=216",
+  "canopy/toolshed.js?v=216",
+  "canopy/trail.css?v=216",
+  "canopy/trail.js?v=216",
+  "canopy/village.css?v=216",
+  "canopy/village.js?v=216",
+  "canopy/water.css?v=216",
+  "canopy/water.js?v=216",
   "merchants/harbor.webp",
   "merchants/in-happy.webp",
   "merchants/in.webp",
@@ -105,13 +105,18 @@ const PRE = [
   "merchants/stall-th.webp",
   "merchants/th-happy.webp",
   "merchants/th.webp",
-  "canopy/crop.css?v=215",
-  "canopy/crop.js?v=215",
-  "canopy/growth.css?v=215",
-  "canopy/growth.js?v=215",
-  "canopy/observation.css?v=215",
-  "canopy/roots.css?v=215",
-  "canopy/roots.js?v=215"
+  "canopy/crop.css?v=216",
+  "canopy/crop.js?v=216",
+  "canopy/growth.css?v=216",
+  "canopy/growth.js?v=216",
+  "canopy/observation.css?v=216",
+  "canopy/roots.css?v=216",
+  "canopy/roots.js?v=216",
+  "canopy/blossoms.js?v=216",
+  "canopy/fruiting.js?v=216",
+  "canopy/habit.js?v=216",
+  "canopy/leaves.js?v=216",
+  "canopy/orchard.js?v=216"
 ];
 const page = 'index.html';
 
@@ -119,7 +124,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   const cache = await caches.open(CACHE);
   await cache.addAll(PRE.map(path => new Request(path, {cache:'reload'})));
   const html = await cache.match(page);
-  if (!html || !(await html.text()).includes('canopy/entry.js?v=215')) {
+  if (!html || !(await html.text()).includes('canopy/entry.js?v=216')) {
     throw Error('Web release not yet available');
   }
   await self.skipWaiting();
@@ -145,7 +150,7 @@ self.addEventListener('fetch', e => {
         if (response.ok) {
           const copy = response.clone();
           // During a rolling deployment keep the HTML in sync with the installed bundle.
-          if (!game || (await response.clone().text()).includes('canopy/entry.js?v=215')) {
+          if (!game || (await response.clone().text()).includes('canopy/entry.js?v=216')) {
             await cache.put(key,copy).catch(()=>{});
           }
         } else if (response.status >= 500) {
