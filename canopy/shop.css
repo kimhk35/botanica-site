@@ -1,0 +1,90 @@
+/* The nursery's seed packets and shop displays share the mature specimen. */
+.sd-pocket,.sd-card{--sd-ink:#174936;--sd-glass:#cbdfb6;--sd-rim:#ccd4b5}
+.sd-1{--sd-glass:#f1d3c8;--sd-rim:#e2c6ac}
+.sd-2{--sd-glass:#f5d698;--sd-rim:#e5c899}
+.sd-3{--sd-glass:#bcdab9;--sd-rim:#b1cba9}
+.sd-4{--sd-glass:#b5d8cb;--sd-rim:#aecbc0}
+.sd-money{position:relative;display:inline-block;width:.96em;height:.96em;vertical-align:middle;border-radius:50%;background:linear-gradient(136deg,#fffbce 5%,#ffdd71 35%,#d1962d 92%);box-shadow:inset 0 0 0 1px #c18726,inset .1em .1em 0 .08em #ffe092,0 1px #89511d;flex-shrink:0}
+.sd-money:before{position:absolute;content:'';inset:30%;border-radius:30% 90% 40% 90%;background:#986528;transform:rotate(75deg)}
+.sd-mark{width:15px;height:15px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#view .bench-side>.sd-pocket{background:linear-gradient(129deg,#fffef7,#fcf6e6);border:1px solid #d5d2b9;padding:14px;container:sd-pocket/inline-size}
+#view .sd-pocket .panel-head{gap:6px;flex-wrap:wrap}
+#view .sd-pocket .panel-head h3{font-size:17px;display:flex;align-items:center;gap:5px;color:var(--sd-ink)}
+#view .sd-pocket .mini-btn{font-size:12px;display:flex;align-items:center;gap:6px;min-height:39px;padding:4px 7px;background:#fffcf0;border-color:#d8c698}
+#view .sd-pocket .mini-btn span{display:flex;align-items:center;gap:3px;opacity:1}
+#view .sd-pocket .panel-sub{color:#4a6751;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;margin:6px 0 10px}
+#view .sd-pocket .seed-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#view .sd-pocket .seed{display:flex;flex-direction:column;align-items:stretch;border-radius:13px;background:#fffcef;padding:0 0 6px;overflow:hidden;border:1px solid var(--sd-rim);box-shadow:0 2px 0 #bfb69366,0 6px 9px -7px #69532488}
+#view .sd-pocket .seed.buy{background:#fffbec;border-color:#d9c49d}
+#view .sd-pocket .seed .seed-n{z-index:2;top:4px;right:4px;background:#215645;color:#fffde9;padding:3px 7px;font-size:12px;font-weight:800;display:flex;gap:4px;align-items:center;line-height:1.15;border-radius:7px;box-shadow:0 1px 2px #59372132}
+#view .sd-pocket .seed.buy .seed-n{background:#fff3c8;color:#694115;border:1px solid #e6ce87;padding:2px 6px}
+#view .sd-pocket .seed .sd-plant{height:100px;display:grid;align-items:end;justify-items:center;position:relative;background:radial-gradient(ellipse at 50% 30%,#fffef7 7%,transparent 63%),linear-gradient(to bottom,var(--sd-glass) 79%,#e6c892 79%,#b37e49 95%,#835935 96%,#ad7342 97%);border-bottom:1px solid #b58e5b}
+#view .sd-pocket .seed .sd-plant:before{content:'';position:absolute;inset:7px 7px 21%;border:1px solid #fffce8bf;border-radius:100px 100px 0 0;border-bottom:none}
+#view .sd-pocket .seed svg{display:block;width:100%;height:78px;filter:drop-shadow(1px 2px 1px #4f3a2844)}
+#view .sd-pocket .seed b{font-size:13px;letter-spacing:-.04em;line-height:1.35;color:#193f31;margin:6px 2px 3px}
+#view .sd-pocket .seed small{margin-top:auto;font-size:12px;line-height:1.25;color:#546950}
+#view .sd-pocket .seed.buy small{color:#895122}
+#view .sd-pocket .seed.on,#view .sd-pocket .seed:not(:disabled):hover{border-color:#1c6f49;box-shadow:0 0 0 1px #1c6f49,0 3px 7px #284d283b}
+#view .sd-pocket .seed.on{background:#1a503e}
+#view .sd-pocket .seed.on b,#view .sd-pocket .seed.on small{color:#fff6d6;text-shadow:none}
+#view .sd-pocket .seed.on:after{content:'✓';display:grid;place-items:center;background:#1a503e;border-radius:50%;color:#fff;width:20px;height:20px;font-size:14px;position:absolute;top:4px;left:4px}
+#view .sd-pocket .seed.buy:disabled{opacity:.72;filter:saturate(.5)}
+#view .sd-pocket .sd-divider{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font-size:13px;font-weight:800;color:#764824}
+#view .sd-pocket .sd-divider:after{content:'';flex:1;border-top:1px dashed #cdb385}
+#view .sd-pocket .link-btn.more{display:block;margin:9px auto 0;min-height:40px;color:var(--sd-ink)}
+@container sd-pocket (max-width:265px){
+ #view .sd-pocket .panel-head h3{font-size:15px}
+ #view .sd-pocket .seed-grid{gap:6px}
+ #view .sd-pocket .seed b{font-size:12px}
+ #view .sd-pocket .seed .sd-plant{height:88px}
+ #view .sd-pocket .seed svg{height:67px}
+}
+#view .sd-card{background:linear-gradient(163deg,#fffef7,#fbf6e9);border-color:var(--sd-rim);box-shadow:0 3px 0 #b6ae873d,0 14px 26px -18px #5343285c;container:sd-card/inline-size;min-width:0;isolation:isolate}
+#view .sd-card.pair-selected{border-color:#266844;box-shadow:0 0 0 2px #266844}
+#view .sd-card .species-visual{height:198px;display:flex;flex-direction:column;justify-content:end;align-items:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 43% 42%,#fffdec 11%,transparent 65%),linear-gradient(var(--sd-glass) 84%,#eccf98 84%,#bd8652 96%,#754523 97%,#ad774a 99%);border-bottom:1px solid #996641}
+#view .sd-window{position:absolute;inset:0 0 auto;width:100%;height:99%;pointer-events:none;z-index:-1;opacity:.78}
+#view .sd-card .species-visual .plant-art{width:100%;height:176px;max-width:none;filter:drop-shadow(1px 3px 2px #513c2c30)}
+#view .sd-card .species-id{left:10px;top:10px;z-index:1;font:700 11px/1.3 ui-monospace,monospace;color:#325640;text-shadow:0 1px 0 #fffeec}
+#view .sd-card .rare-badge,#view .sd-card .owned-stamp{z-index:1;top:7px;right:7px;padding:3px 8px;border:1px solid #b8c8a2;background:#fffef1f5;color:#385838;border-radius:8px;font-size:12px;line-height:1.25}
+#view .sd-card .rare-badge.special{background:#effaff;color:#296471;border-color:#b0d4d8}
+#view .sd-card .rare-badge.rare{background:#f5ecff;color:#604584;border-color:#d3b2e2}
+#view .sd-card .rare-badge.epic,#view .sd-card .owned-stamp.master{background:#fff2cf;color:#76410f;border-color:#deae59}
+#view .sd-card .rare-badge.legendary{color:#883826;background:#fff4ed;border-color:#e4af97}
+#view .sd-card .owned-stamp{top:auto;right:auto;bottom:6px;left:6px;font-size:11px;padding:3px 6px;background:#26563f;color:#fffde8;border:none}
+#view .sd-card .species-body{padding:12px 14px 14px;letter-spacing:-.02em}
+#view .sd-card .family{font-size:12px;line-height:1.4;color:#586c55;letter-spacing:-.015em}
+#view .sd-card h4{min-height:0;margin:3px 0;font-size:18px;line-height:1.3;letter-spacing:-.035em;color:#163f2d}
+#view .sd-card .latin{margin-bottom:10px}
+#view .sd-stats{display:grid;gap:6px;margin-top:auto;padding:9px 0 12px;border-top:1px dashed #d8c9ab}
+#view .sd-stats>span{display:flex;align-items:center;gap:5px;line-height:1.28;color:#53604c;font-size:13px;font-weight:600}
+#view .sd-stats b,#view .sd-card .primary-btn b,#view .sd-card .primary-btn span{display:flex;align-items:center;gap:4px}
+#view .sd-stats b{margin-left:auto;color:#274c36;white-space:nowrap}
+#view .sd-card .species-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#view .sd-card .species-actions button{font-size:14px;min-height:42px;line-height:1.25;border-radius:10px}
+#view .sd-card .species-actions .outlined-btn{background:#fffcf2;color:#34533d;border-color:#ccd1b8;grid-column:auto}
+#view .sd-card .species-actions .primary-btn{grid-column:1/-1;background:linear-gradient(155deg,#27644f,#123f33);color:#fffde8;justify-content:center;gap:10px;box-shadow:0 2px #0f3728;flex-wrap:wrap}
+#view .sd-card .primary-btn b{font-size:15px;font-variant-numeric:tabular-nums}
+#view .sd-card .primary-btn:disabled,#view .sd-card .primary-btn.sd-short{background:#f0eddf;color:#625536;box-shadow:inset 0 0 0 1px #dad1b1}
+#view .sd-card button:focus-visible,#view .sd-pocket button:focus-visible{outline:3px solid #b67327;outline-offset:-3px}
+@container sd-card (max-width:202px){
+ #view .sd-card .species-body{padding:9px}
+ #view .sd-card .species-visual{height:168px}
+ #view .sd-card .species-visual .plant-art{height:142px}
+ #view .sd-card h4{font-size:16px}
+ #view .sd-card .species-actions button{font-size:13px}
+ #view .sd-card .sd-stats>span{font-size:12px;gap:3px}
+ #view .sd-card .sd-mark{width:13px;height:13px}
+}
+@container sd-card (max-width:155px){
+ #view .sd-card .species-body{padding:8px 6px}
+ #view .sd-card .species-visual{height:147px}
+ #view .sd-card .species-visual .plant-art{height:125px}
+ #view .sd-card .sd-stats .sd-mark{display:none}
+ #view .sd-card .species-actions{gap:5px}
+ #view .sd-card .primary-btn{gap:5px}
+}
+#modalRoot .modal-wrap:has(.detail-art[data-growth-id]){background:linear-gradient(146deg,#fffef9,#fcf5e5)}
+#modalRoot .modal-wrap:has(.detail-art[data-growth-id]) .detail-row{border-color:#e3dbc6}
+#modalRoot .modal-wrap:has(.detail-art[data-growth-id]) .modal-actions{padding-top:9px;flex-wrap:wrap}
+#modalRoot .modal-wrap:has(.detail-art[data-growth-id]) .modal-actions button{min-height:44px;white-space:normal;word-break:keep-all}
+#modalRoot .modal-wrap:has(.detail-art[data-growth-id]) .modal-actions .primary-btn{flex:2 1 125px;background:linear-gradient(155deg,#27644f,#123f33);color:#fffbe4;box-shadow:0 2px #113529}
