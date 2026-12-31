@@ -1,4 +1,4 @@
-import {phase} from './growth.js?v=217';
+import {phase} from './growth.js?v=218';
 
 // Empty pot picker. Only the game's two planting commands consume seeds.
 const marks={
