@@ -1,4 +1,4 @@
-import {phase} from './growth.js?v=219';
+import {phase} from './growth.js?v=220';
 const samples=[0,18,44,74,100];
 const icons={
  play:'M7 4v16l13-8z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',again:'M4 11a8 8 0 1 1 2 6M4 11V4M4 11h7',

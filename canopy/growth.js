@@ -11,11 +11,11 @@ const dot=(x,y,s,c)=>`<circle cx="${r(x)}" cy="${r(y)}" r="${r(s)}" fill="${c}"/
 const radial='url(#fl-round)',petal='url(#fl-petal)',fold='url(#fl-crease)';
 const bulb=t=>t.form==='bulb'||t.form==='allium';
 
-import {blossoms} from './blossoms.js?v=219';
-import {foliage} from './leaves.js?v=219';
-import {orchard} from './orchard.js?v=219';
-import {fruiting,palmFruit} from './fruiting.js?v=219';
-import {water,fern,rosette,cactus} from './habit.js?v=219';
+import {blossoms} from './blossoms.js?v=220';
+import {foliage} from './leaves.js?v=220';
+import {orchard} from './orchard.js?v=220';
+import {fruiting,palmFruit} from './fruiting.js?v=220';
+import {water,fern,rosette,cactus} from './habit.js?v=220';
 let findSpec=()=>({});
 const profiles=new Map();
 // Each base species has one stable habit. Colour variants keep its anatomy.

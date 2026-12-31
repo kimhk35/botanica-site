@@ -1,0 +1,61 @@
+
+/* Lacquered revolving cultivar cabinet */
+.hb-case{display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden;isolation:isolate;align-items:stretch;min-width:0;border-radius:18px;background:linear-gradient(132deg,#fffef3,#fbf4db);border:2px solid #9a7441;box-shadow:0 4px 0 #61402c,0 12px 18px -10px #5a3b16aa,inset 0 0 0 3px #fffdee,inset 0 0 0 4px #c89b51aa;color:#23463b;margin:0 0 22px;font-variant-numeric:tabular-nums}
+.hb-case>*{min-width:0}
+.hb-dome{position:relative;overflow:hidden;isolation:isolate;min-height:272px;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;background:radial-gradient(ellipse at 50% 47%,#fffee0e8,#fffbdf82 39%,#6c461341 72%),url(./window.webp) center/cover;box-shadow:inset 0 0 0 3px #ffefaf88,inset 0 0 32px #231d12a6}
+.hb-carousel,.hb-items{position:absolute;inset:0;max-width:590px;margin:auto}
+.hb-turn{position:absolute;left:0;width:100%;bottom:8%;height:43%;border-radius:50%;background:radial-gradient(ellipse closest-side,#8aa687,#345b47 68%,#efd687 70%,#40604d 72%,#213c32 89%,#e2b05b 90%,#fff7b0 92%,#9e6835 94%,#ecc477 97%,#794627);box-shadow:0 3px #573827,0 10px #965b30,0 13px #ebbe60,0 18px #3c2116,0 25px 16px #2917069c}
+.hb-dome:after{content:'';position:absolute;inset:auto 0 0;height:10%;background:linear-gradient(#9e6f39,#553520);z-index:-1}
+.hb-pot{position:absolute;width:51%;height:82%;transform-origin:center bottom;transition:transform .37s,left .37s,bottom .37s,opacity .37s}
+.hb-pot:before{content:'';position:absolute;left:22%;bottom:-1%;width:56%;height:10%;background:radial-gradient(ellipse,#0005,#ffebb0 59%,#8b5c28 65%,transparent 72%);border-radius:100%;box-shadow:0 5px #9c652e,0 9px 9px #1a160f96}
+#view .hb-pot>svg{position:absolute;inset:auto 0 0;width:100%;height:100%;filter:drop-shadow(3px 4px 2px #16281356);pointer-events:none}
+.hb-grab{cursor:grabbing}
+.hb-grab .hb-pot,body.reduce-motion .hb-pot{transition:none}
+@media(prefers-reduced-motion:reduce){.hb-pot{transition:none}}
+.hb-dome button,.hb-plate{position:absolute;z-index:55;background:linear-gradient(#355849,#173829);color:#fff8d6;border:2px solid #f4d58c;box-shadow:0 2px #613a18,0 5px 8px #140c0866}
+.hb-dome button{left:9px;bottom:9px;width:42px;height:42px;border-radius:50%;font:700 29px/1 sans-serif;display:grid;place-items:center;padding:0 0 4px}
+.hb-dome [data-spin="1"]{left:auto;right:9px}
+.hb-plate{bottom:4px;left:50%;transform:translateX(-50%);border-radius:9px;white-space:nowrap;font-size:12px;padding:4px 10px;font-weight:800}
+.hb-desk{align-self:center;padding:18px;display:grid;gap:11px}
+.hb-desk>*{min-width:0}
+.hb-title,.hb-caption,.hb-picker,.hb-actions{display:flex;align-items:center;gap:7px;justify-content:space-between}
+.hb-title h3{margin:0;font-size:19px;font-weight:850;letter-spacing:-.045em}
+.hb-title span{font-size:13px;color:#785128;font-weight:750}
+.hb-picker select{min-width:0;width:51%;height:42px;padding:0 7px;border:1px solid #c4b899;border-radius:9px;background:#fffef4;color:#334437;font-size:14px;text-overflow:ellipsis;font-weight:700}
+.hb-picker select:first-child{width:49%;font-size:13px}
+.hb-keys{display:grid;grid-template-columns:repeat(10,1fr);gap:1px;background:#59432a;border:2px solid #b3894a;border-radius:12px;box-shadow:inset 0 3px 6px #210d06a6,0 2px 0 #fff}
+.hb-keys button{padding:0;border:1px solid transparent;border-radius:9px;display:grid;place-items:center;background:none;min-height:43px}
+.hb-keys button[aria-pressed=true]{background:#fff1be;border-color:#ffd278;box-shadow:0 0 12px #ffdf96}
+.hb-keys i{width:clamp(20px,2vw,27px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 15%,white,var(--hb-gem) 63%,#171b18b8);border:1px solid #fff3bd99;box-shadow:0 2px 0 #8a6434,0 4px 4px #180e0a80;display:grid;place-items:center;font-size:12px;font-weight:900;font-style:normal;color:#1f332e}
+.hb-caption{font-size:13px;flex-wrap:wrap;line-height:1.45;gap:4px}
+.hb-caption strong{font-size:14px}
+.hb-actions button{flex:1;min-height:43px;font-size:14px;font-weight:800;background:#fffdf0;border:1px solid #b7aa8b;box-shadow:0 3px #cbbc95;color:#204535;border-radius:10px;word-break:keep-all}
+.hb-actions button+button{background:linear-gradient(#397058,#1c4436);color:white;box-shadow:0 3px #162e24;border-color:#1b432d}
+.hb-actions button:disabled{opacity:.58}
+.hb-case button:not(:disabled):hover{filter:brightness(1.13)}
+.hb-case button:focus-visible{outline:3px solid #00aabb;outline-offset:-2px}
+#view[data-atlas=catalog] .taxonomy-tile.pair-group{background:linear-gradient(128deg,#fffdf2 25%,#fffdf2ab),var(--plant-tint);border-color:#c8ba91;box-shadow:0 3px #cbbb97,0 9px 15px -9px #46311d83}
+#view[data-atlas=catalog] .pair-group .category-emoji{isolation:isolate;border-radius:50% 50% 12% 12%;background:radial-gradient(ellipse at center,#fffdeb,#fff6),var(--plant-tint);box-shadow:inset 0 2px 6px #674d3044,inset 0 0 0 2px #bf9d6166}
+#view[data-atlas=catalog] .pair-group[aria-pressed=true]{outline:2px solid #256942}
+#view[data-atlas=catalog] .species-card:not(.pair-selected){border:1px solid #c8bb9d;background:#fffcf3;box-shadow:0 3px #d3c7aa,0 7px 12px -8px #442c198c}
+#view[data-atlas=catalog] .species-visual:after{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(#ffffff6e,#fffddeaa),url(./window.webp) center/cover;opacity:.5}
+#view[data-atlas=catalog] .species-visual .owned-stamp{bottom:35px}
+.hb-link{position:absolute;z-index:3;bottom:4px;right:5px;min-height:30px;padding:0 8px;background:#244337f2;color:#fff8d6;border-radius:10px;border:1px solid #efd296;font-size:12px;font-weight:750}
+@media(max-width:1050px){
+ .hb-case{grid-template-columns:minmax(0,1fr) minmax(302px,1.05fr)}
+ .hb-desk{padding:13px}
+ .hb-keys i{width:21px}
+}
+@media(max-width:820px){
+ .hb-case{display:block}
+ .hb-dome{min-height:clamp(212px,59vw,294px)}
+ .hb-desk{gap:8px;padding:12px}
+ .hb-pot{width:55%;height:85%}
+}
+@media(max-width:370px){
+ .hb-keys i{width:18px;font-size:10px}
+ .hb-picker select,.hb-picker select:first-child{padding:0 2px;font-size:12px}
+ .hb-desk{padding:9px}
+ .hb-actions button{font-size:13px}
+}
+

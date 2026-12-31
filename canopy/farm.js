@@ -1,4 +1,4 @@
-import {visitPond,doneToday} from './pond.js?v=219';
+import {visitPond,doneToday} from './pond.js?v=220';
 // A single self-contained scene keeps the saved photograph and the playable map in sync.
 export function installFarm({state,ui,show,play,save,render,xp,log,weather,season,seasonDay,esc,navigate,plants,animals,animalArt,rawArt,pot,decorArt,acc,openSeed,name,zone,thirsty,mature,mood,cropArt,cropStage}) {
   let image;

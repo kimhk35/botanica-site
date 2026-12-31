@@ -1,4 +1,4 @@
-import {installViewer} from './look.js?v=219';
+import {installViewer} from './look.js?v=220';
 // All controls read the active garden. The original game owns every save and transaction.
 const glyphs = {
   water:'M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13ZM8 15q0 3 3 3',
